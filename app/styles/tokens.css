@@ -51,9 +51,11 @@
   --ak-color-focus: var(--ak-signal-700);
 
   /* ── Tipografia ──────────────────────────────────── */
-  --ak-font-sans: var(--font-ak-sans), "Geist", system-ui, sans-serif;
-  --ak-font-serif: var(--font-ak-serif), "Source Serif 4", Georgia, serif;
-  --ak-font-mono: var(--font-ak-mono), "Geist Mono", ui-monospace, monospace;
+  /* Nomes de família diretos (definidos pelo @font-face do next/font). Não usar var(--font-ak-*):
+     no build webpack o hash da classe pode divergir e uma var indefinida invalida a declaração inteira. */
+  --ak-font-sans: "Geist", "Geist Fallback", system-ui, sans-serif;
+  --ak-font-serif: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif;
+  --ak-font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 
   /* escala fluida 375 → 1440 px */
   --ak-text-display: clamp(2.75rem, 1.78rem + 4.13vw, 5.5rem);  /* 44 → 88 */
