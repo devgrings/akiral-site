@@ -28,7 +28,7 @@ Todas as 25 páginas são estáticas (SSG); só o envio do formulário roda no s
 
 ## Limitações conhecidas
 
-- `<html lang>` é sempre `pt-BR`; as páginas em inglês marcam o idioma no bloco principal (`lang="en"`). Trocar exige layouts raiz separados — avaliar no Marco 8.
+- ~~`<html lang>` sempre `pt-BR`~~ — resolvido no Marco 8 com dois layouts raiz (`app/(pt)`, `app/(en)`).
 - Fontes ainda são as substitutas (Geist, Source Serif 4, Geist Mono) até a licença (I6).
 
 ## Pendências de conteúdo (não bloqueiam a revisão)

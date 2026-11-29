@@ -44,7 +44,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <section className={s.section} style={{ marginTop: "var(--ak-space-16)" }}>
         <Container>
           <div className={s.split}>
-            <div className={s.splitLabel}><Caption>{t.case.context}</Caption></div>
+            <div className={s.splitLabel}><Caption as="h2">{t.case.context}</Caption></div>
             <div className={s.splitBody}><p className={s.prose}>{c.context[locale]}</p></div>
           </div>
         </Container>
@@ -53,7 +53,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <section className={s.section}>
         <Container>
           <div className={s.split}>
-            <div className={s.splitLabel}><Caption>{t.case.built}</Caption></div>
+            <div className={s.splitLabel}><Caption as="h2">{t.case.built}</Caption></div>
             <div className={s.splitBody}>
               <div className={s.builtGrid}>
                 {c.built.map((b) => (
@@ -68,9 +68,9 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <section className={s.section}>
         <Container>
           <div className={s.split}>
-            <div className={s.splitLabel}><Caption>{t.case.how}</Caption></div>
+            <div className={s.splitLabel}><Caption as="h2">{t.case.how}</Caption></div>
             <div className={s.splitBody}>
-              <h2 className={s.h2}>{c.flow.title[locale]}</h2>
+              <h3 className={s.h2}>{c.flow.title[locale]}</h3>
               <ol className={s.flow}>
                 {c.flow.steps.map((st, i) => (
                   <li key={st.pt}>
@@ -87,7 +87,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <section className={s.section}>
         <Container>
           <div className={s.split}>
-            <div className={s.splitLabel}><Caption>{t.case.stack}</Caption></div>
+            <div className={s.splitLabel}><Caption as="h2">{t.case.stack}</Caption></div>
             <div className={s.splitBody}><ul className={s.stackList}>{c.stack.map((x) => <li key={x}>{x}</li>)}</ul></div>
           </div>
         </Container>
@@ -96,7 +96,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <section className={s.section}>
         <Container>
           <div className={s.next}>
-            <div><Caption>{t.case.next}</Caption><a className={s.nextName} href={caseHref(next.slug, locale)}>{next.name} →</a></div>
+            <div><Caption as="h2">{t.case.next}</Caption><a className={s.nextName} href={caseHref(next.slug, locale)}>{next.name} →</a></div>
             <Button href={c.url} variant="secondary" external>{t.case.live} ↗</Button>
           </div>
         </Container>

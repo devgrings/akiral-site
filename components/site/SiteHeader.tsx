@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Button, Container } from "@/components/ui/primitives";
 import { Logo } from "./Logo";
 import type { Dictionary } from "@/content/dictionary";
-import { href, type Locale } from "@/lib/i18n";
+import { href, homeAnchor, type Locale } from "@/lib/i18n";
 import { whatsappUrl } from "@/content/config";
 import s from "./layout.module.css";
 
@@ -13,8 +13,8 @@ export function SiteHeader({ locale, nav, waMessage, altHref, current }: { local
   const home = href("home", locale);
   const links = [
     { key: "work", label: t.nav.work, to: href("work", locale) },
-    { key: "capabilities", label: t.nav.capabilities, to: `${home === "/" ? "" : home}/#competencias` },
-    { key: "approach", label: t.nav.approach, to: `${home === "/" ? "" : home}/#abordagem` },
+    { key: "capabilities", label: t.nav.capabilities, to: homeAnchor("competencias", locale) },
+    { key: "approach", label: t.nav.approach, to: homeAnchor("abordagem", locale) },
     { key: "about", label: t.nav.about, to: href("about", locale) },
   ];
 
@@ -36,7 +36,7 @@ export function SiteHeader({ locale, nav, waMessage, altHref, current }: { local
             ))}
           </nav>
           <div className={s.actions}>
-            <a className={s.lang} href={altHref} hrefLang={locale === "pt" ? "en" : "pt-BR"} aria-label={t.nav.switchLabel}>{t.nav.switchTo}</a>
+            <a className={s.lang} href={altHref} hrefLang={locale === "pt" ? "en" : "pt-BR"} aria-label={`${t.nav.switchTo} — ${t.nav.switchLabel}`}>{t.nav.switchTo}</a>
             <span className={s.ctaDesktop}><Button href={href("contact", locale)} size="sm">{t.nav.cta}</Button></span>
             <button className={s.menuBtn} aria-expanded={open} aria-controls="menu-movel" onClick={() => setOpen((v) => !v)}>
               {open ? t.nav.close : t.nav.menu}

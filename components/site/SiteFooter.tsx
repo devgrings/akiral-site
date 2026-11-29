@@ -2,12 +2,11 @@ import { Container } from "@/components/ui/primitives";
 import { ApiceMark } from "./Logo";
 import type { Dictionary } from "@/content/dictionary";
 import { config, whatsappUrl } from "@/content/config";
-import { href, type Locale } from "@/lib/i18n";
+import { href, homeAnchor, type Locale } from "@/lib/i18n";
 import s from "./layout.module.css";
 
 export function SiteFooter({ locale, t, altHref }: { locale: Locale; t: Dictionary; altHref: string }) {
   const home = href("home", locale);
-  const base = home === "/" ? "" : home;
   return (
     <footer className={s.footer}>
       <Container>
@@ -22,8 +21,8 @@ export function SiteFooter({ locale, t, altHref }: { locale: Locale; t: Dictiona
             <p className={s.footTitle}>Akiral</p>
             <ul className={s.footList}>
               <li><a href={href("work", locale)}>{t.nav.work}</a></li>
-              <li><a href={`${base}/#competencias`}>{t.nav.capabilities}</a></li>
-              <li><a href={`${base}/#abordagem`}>{t.nav.approach}</a></li>
+              <li><a href={homeAnchor("competencias", locale)}>{t.nav.capabilities}</a></li>
+              <li><a href={homeAnchor("abordagem", locale)}>{t.nav.approach}</a></li>
               <li><a href={href("about", locale)}>{t.nav.about}</a></li>
             </ul>
           </div>

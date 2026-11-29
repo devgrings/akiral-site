@@ -57,7 +57,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 /* ── Legenda técnica "fig." ─────────────────────────── */
-export function Caption({ index, title, children, as: Tag = "p" }: { index?: string | number; title?: string; children?: ReactNode; as?: "p" | "span" }) {
+export function Caption({ index, title, children, as: Tag = "p" }: { index?: string | number; title?: string; children?: ReactNode; as?: "p" | "span" | "h2" }) {
   return (
     <Tag className={s.caption}>
       {index !== undefined && <>fig. {String(index).padStart(2, "0")} — </>}

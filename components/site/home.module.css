@@ -4,8 +4,8 @@
 /* contexto escuro: redefine os tokens semânticos */
 .dark {
   background: var(--ak-color-panel); color: var(--ak-color-on-panel);
-  --ak-color-text: var(--ak-color-on-panel); --ak-color-text-2: var(--ak-color-on-panel-2); --ak-color-text-3: #8b929c;
-  --ak-color-border: var(--ak-color-panel-border); --ak-color-border-strong: #3a414b;
+  --ak-color-text: var(--ak-color-on-panel); --ak-color-text-2: var(--ak-color-on-panel-2); --ak-color-text-3: var(--ak-neutral-400);
+  --ak-color-border: var(--ak-color-panel-border); --ak-color-border-strong: var(--ak-neutral-600);
   --ak-color-accent-text: var(--ak-color-accent); --ak-color-focus: var(--ak-color-accent); --ak-color-bg: var(--ak-color-panel);
 }
 

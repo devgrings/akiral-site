@@ -5,7 +5,9 @@
   transition: opacity var(--ak-dur-slow) var(--ak-ease-standard), box-shadow var(--ak-dur-slow) var(--ak-ease-standard), transform var(--ak-dur-slow) var(--ak-ease-standard);
 }
 .dark { background: var(--ak-color-panel); border-color: var(--ak-color-panel); color: var(--ak-color-on-panel); }
-.dim { opacity: 0.45; }
+/* "apagado" sem perder contraste do texto (WCAG 1.4.3): tira profundidade, mantém legibilidade */
+.dim { background: transparent; box-shadow: none; border-style: dashed; }
+.dark.dim { background: var(--ak-color-panel-2); border-color: var(--ak-color-panel-border); }
 .active { box-shadow: 0 0 0 2px var(--ak-color-accent), var(--ak-shadow-2); }
 .cardHead { display: flex; justify-content: space-between; align-items: center; gap: var(--ak-space-3); margin-bottom: var(--ak-space-3); font: 400 var(--ak-text-mono)/1.4 var(--ak-font-mono); color: var(--ak-color-text-3); }
 .dark .cardHead { color: var(--ak-color-on-panel-2); }
@@ -20,9 +22,9 @@
 /* ── Painel de execução ────────────────── */
 .log { background: var(--ak-color-panel-2); color: var(--ak-color-on-panel); border: 1px solid var(--ak-color-panel-border); border-radius: var(--ak-radius-lg); padding: var(--ak-space-4); font: 400 var(--ak-text-mono)/1.9 var(--ak-font-mono); }
 .logHead { display: flex; justify-content: space-between; color: var(--ak-color-on-panel-2); padding-bottom: var(--ak-space-2); margin-bottom: var(--ak-space-2); border-bottom: 1px solid var(--ak-color-panel-border); }
-.logLine { transition: opacity var(--ak-dur-base); }
-.logHidden { opacity: 0; }
-.logTime { color: #6b737e; margin-right: var(--ak-space-2); }
+/* revelação sem fade: nenhum estado intermediário de baixo contraste */
+.logHidden { visibility: hidden; }
+.logTime { color: var(--ak-neutral-400); margin-right: var(--ak-space-2); } /* 5,4:1 no painel 2 */
 .logOk { color: var(--ak-color-accent); }
 
 /* ── Molduras ──────────────────────────── */

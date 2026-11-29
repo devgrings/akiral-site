@@ -8,6 +8,12 @@
       "port": 3000
     },
     {
+      "name": "akiral-prod",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "start", "-p", "3100"],
+      "port": 3100
+    },
+    {
       "name": "explorations",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
       "runtimeArgs": ["scripts/serve-explorations.mjs"],
