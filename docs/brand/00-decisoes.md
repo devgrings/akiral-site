@@ -16,6 +16,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P10 | Marco 8 (QA) aprovado — Lighthouse móvel 96–98 / a11y 100 / BP 100 / SEO 100; correções em `08-qa.md` | ✅ | 2026-11-29 |
 | P11 | Publicação autorizada pelo cliente: substituir o akiral.com antigo pelo novo site via GitHub → Hostinger | ✅ | 2026-11-29 |
 | P12 | **Site publicado** em akiral.com (deploy `6a4cd98`, Node 22, auto-deploy de `devgrings/akiral-site` main). Conta GitHub da Hostinger trocada de devHoff para devgrings por decisão do cliente | ✅ | 2026-11-29 |
+| P13 | **Sem "cara de IA"** (pedido do cliente): removidas as demonstrações de agente (capa e seção "Em funcionamento"), selos "Demonstração", ponto pulsante, nota de IA, ênfases em serifa itálica, numeração "01 —" nos rótulos, setas decorativas e travessões em série. Capa passa a mostrar trabalho real (Rotta Garage + Garagem Clean Car). Revisa I7 e o uso da serifa em I6 | ✅ | 2026-11-29 |
 | T7 | Build compatível com a Hostinger (glibc antiga, sem SWC nativo): `next.config.mjs` + `next build --webpack`; tokens de fonte com nomes de família diretos | ✅ | 2026-11-29 |
 | A2 | Efeito da troca de conta: **sulmotor.com ficou sem provedor Git** (site no ar, deploy automático do `devHoff/sulmotors` desligado). Reconectar exige ação do Arthur | ⏳ | 2026-11-29 |
 | T5 | Dois layouts raiz (`app/(pt)`, `app/(en)`) + `experimental.globalNotFound` para `<html lang>` correto | ✅ | 2026-11-29 |

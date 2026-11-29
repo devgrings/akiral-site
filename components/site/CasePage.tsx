@@ -23,8 +23,8 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
             <h1 className={s.pageTitle}>{c.name}</h1>
             <p className={s.pageLede}>{c.summary[locale]}</p>
             <div className={s.actions}>
-              <Button href={c.url} external>{t.case.live} ↗</Button>
-              <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next} →</Button>
+              <Button href={c.url} external>{t.case.live}</Button>
+              <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next}</Button>
             </div>
           </div>
           <dl className={s.facts}>
@@ -96,8 +96,8 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <section className={s.section}>
         <Container>
           <div className={s.next}>
-            <div><Caption as="h2">{t.case.next}</Caption><a className={s.nextName} href={caseHref(next.slug, locale)}>{next.name} →</a></div>
-            <Button href={c.url} variant="secondary" external>{t.case.live} ↗</Button>
+            <div><Caption as="h2">{t.case.next}</Caption><a className={s.nextName} href={caseHref(next.slug, locale)}>{next.name}</a></div>
+            <Button href={c.url} variant="secondary" external>{t.case.live}</Button>
           </div>
         </Container>
       </section>

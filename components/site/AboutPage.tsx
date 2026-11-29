@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Caption, Container, Em, TextLink } from "@/components/ui/primitives";
+import { Caption, Container, TextLink } from "@/components/ui/primitives";
 import { PageShell } from "./PageShell";
 import { ContactBand } from "./HomePage";
 import { getDictionary } from "@/content/dictionary";
@@ -15,7 +15,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <Container>
         <header className={s.pageHead}>
           <Caption>{a.label}</Caption>
-          <h1 className={s.pageTitle}>{a.titleStart}<Em>{a.titleEm}</Em></h1>
+          <h1 className={s.pageTitle}>{a.title}</h1>
           <p className={s.pageLede}>{a.lede}</p>
         </header>
       </Container>
@@ -61,7 +61,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <Container>
           <div className={s.split}>
             <div className={s.splitLabel}><Caption as="h2">{a.howTitle}</Caption></div>
-            <div className={s.splitBody}><p className={s.prose}>{a.howText}</p><TextLink href={homeAnchor("abordagem", locale)}>{a.howLink} →</TextLink></div>
+            <div className={s.splitBody}><p className={s.prose}>{a.howText}</p><TextLink href={homeAnchor("abordagem", locale)}>{a.howLink}</TextLink></div>
           </div>
         </Container>
       </section>

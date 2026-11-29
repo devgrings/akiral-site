@@ -1,4 +1,4 @@
-import { Caption, Container, Em } from "@/components/ui/primitives";
+import { Caption, Container } from "@/components/ui/primitives";
 import { PageShell } from "./PageShell";
 import { ContactForm } from "./ContactForm";
 import { getDictionary } from "@/content/dictionary";
@@ -15,7 +15,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
       <Container>
         <header className={s.pageHead}>
           <Caption>{c.label}</Caption>
-          <h1 className={s.pageTitle}>{c.titleStart}<Em>{c.titleEm}</Em></h1>
+          <h1 className={s.pageTitle}>{c.title}</h1>
           <p className={s.pageLede}>{c.lede}</p>
         </header>
         <div className={s.contactGrid}>

@@ -11,24 +11,18 @@
 
 /* ── Capa ──────────────────────────────── */
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(3.5rem, 2rem + 6vw, 6.5rem) 0 var(--ak-space-section); }
-.heroTitle { font: 600 var(--ak-text-display)/var(--ak-leading-tight) var(--ak-font-sans); letter-spacing: var(--ak-tracking-display); margin-top: var(--ak-space-6); text-wrap: balance; }
+.heroTitle { font: 600 var(--ak-text-display)/var(--ak-leading-tight) var(--ak-font-sans); letter-spacing: var(--ak-tracking-display); margin-top: var(--ak-space-4); text-wrap: balance; }
 .heroLede { margin-top: var(--ak-space-6); font-size: var(--ak-text-lead); color: var(--ak-color-text-2); max-width: 44ch; }
 .heroCta { margin-top: var(--ak-space-8); display: flex; flex-wrap: wrap; gap: var(--ak-space-3); }
 
-/* ── Demonstração ──────────────────────── */
-.demo { display: grid; gap: var(--ak-space-4); }
-.demoTop { display: flex; justify-content: space-between; align-items: center; gap: var(--ak-space-3); flex-wrap: wrap; }
-.demoStack { display: grid; gap: var(--ak-space-4); }
-.demoGrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--ak-space-5); align-items: start; }
-.stepsStack { list-style: none; display: grid; }
-.stepsGrid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ak-space-3); }
-.stepItem { display: grid; }
-.stepTitle { font-weight: 500; letter-spacing: -0.01em; }
-.stepDetail { font: 400 var(--ak-text-mono)/1.5 var(--ak-font-mono); color: var(--ak-color-text-3); margin-top: 2px; }
-[class*="dark"] .stepDetail { color: inherit; opacity: 0.7; }
-.connector { justify-self: center; width: 1.5px; height: 18px; background: var(--ak-color-border-strong); transition: background-color var(--ak-dur-base); }
-.connectorOn { background: var(--ak-color-accent); }
-.demoNote { font: 400 var(--ak-text-mono)/1.5 var(--ak-font-mono); color: var(--ak-color-text-3); }
+.kicker { font-size: var(--ak-text-small); font-weight: 500; color: var(--ak-color-text-2); }
+
+/* ── Trabalho real na capa ─────────────── */
+.heroWork { position: relative; padding: 0 var(--ak-space-12) var(--ak-space-12) 0; margin: 0; }
+.heroDesk, .heroPhone { display: block; border-radius: var(--ak-radius-lg); }
+.heroDesk:focus-visible, .heroPhone:focus-visible { outline: none; box-shadow: var(--ak-ring); }
+.heroPhone { position: absolute; right: 0; bottom: var(--ak-space-6); width: clamp(110px, 15vw, 190px); }
+.heroCaption { margin-top: var(--ak-space-3); max-width: 60%; }
 
 /* ── Vitrine de projetos ───────────────── */
 .showcase { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
@@ -49,7 +43,6 @@
 .cap + .cap { padding-left: var(--ak-space-8); border-left: 1px solid var(--ak-color-border); }
 .capTitle { font: 600 var(--ak-text-h3)/1.15 var(--ak-font-sans); letter-spacing: -0.03em; }
 .capText { color: var(--ak-color-text-2); }
-.aiNote { margin-top: var(--ak-space-8); display: flex; gap: var(--ak-space-3); align-items: baseline; color: var(--ak-color-text-2); max-width: 70ch; }
 
 /* ── Abordagem ─────────────────────────── */
 .phases { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--ak-grid-gap); counter-reset: phase; }
@@ -72,14 +65,13 @@
 .ctaActions { display: flex; flex-wrap: wrap; gap: var(--ak-space-3); }
 
 @media (max-width: 1000px) {
-  .hero, .showcase, .cta, .demoGrid { grid-template-columns: 1fr; }
-  .stepsGrid { grid-template-columns: repeat(2, 1fr); }
+  .hero, .showcase, .cta { grid-template-columns: 1fr; }
   .caps { grid-template-columns: 1fr; }
   .cap, .cap + .cap { padding: var(--ak-space-6) 0; border-left: 0; border-bottom: 1px solid var(--ak-color-border); }
   .phases { grid-template-columns: repeat(2, 1fr); }
   .teaserLabel, .teaserBody { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
-  .stepsGrid, .phases { grid-template-columns: 1fr; }
-  .devices { padding-right: var(--ak-space-6); }
+  .phases { grid-template-columns: 1fr; }
+  .devices, .heroWork { padding-right: var(--ak-space-6); }
 }

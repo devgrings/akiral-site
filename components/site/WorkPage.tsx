@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Badge, Button, Caption, Container, Em } from "@/components/ui/primitives";
+import { Badge, Button, Caption, Container } from "@/components/ui/primitives";
 import { PageShell } from "./PageShell";
 import { ContactBand } from "./HomePage";
 import { getDictionary } from "@/content/dictionary";
@@ -14,7 +14,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
       <Container>
         <header className={s.pageHead}>
           <Caption>{t.projects.label}</Caption>
-          <h1 className={s.pageTitle}>{t.work.title} <Em>{t.work.titleEm}</Em></h1>
+          <h1 className={s.pageTitle}>{t.work.title}</h1>
           <p className={s.pageLede}>{t.work.description}</p>
         </header>
         <ol className={s.workList}>
@@ -30,7 +30,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
                 <p><Badge>{c.segment[locale]}</Badge>{c.location && <span className={s.muted} style={{ marginLeft: 10, fontSize: "var(--ak-text-small)" }}>{c.location}</span>}</p>
                 <div className={s.actions}>
                   <Button href={caseHref(c.slug, locale)}>{t.projects.caseStudy}</Button>
-                  <Button href={c.url} variant="secondary" external>{t.projects.live} ↗</Button>
+                  <Button href={c.url} variant="secondary" external>{t.projects.live}</Button>
                 </div>
               </div>
             </li>

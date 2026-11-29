@@ -43,7 +43,7 @@ export const cases: Case[] = [
       { pt: "WhatsApp com mensagem pronta", en: "WhatsApp with pre-filled message" },
     ],
     built: [
-      { title: { pt: "Catálogo de trabalhos filtrável", en: "Filterable work catalogue" }, text: { pt: "64 carros organizados por serviço — polimento, vitrificação, PPF, interior e clássicos — cada um com suas fotos e o que foi feito.", en: "64 cars organised by service — paint correction, coating, PPF, interior and classics — each with its photos and the work done." } },
+      { title: { pt: "Catálogo de trabalhos filtrável", en: "Filterable work catalogue" }, text: { pt: "64 carros organizados por serviço (polimento, vitrificação, PPF, interior e clássicos), cada um com suas fotos e o que foi feito.", en: "64 cars organised by service (paint correction, coating, PPF, interior and classics), each with its photos and the work done." } },
       { title: { pt: "Arquivo 2019–2023", en: "2019–2023 archive" }, text: { pt: "Uma foto de cada post antigo, 517 no total, navegáveis por ano.", en: "One photo from each older post, 517 in total, browsable by year." } },
       { title: { pt: "Seção de clássicos", en: "Classic cars section" }, text: { pt: "Página dedicada a carros antigos, com casos reais como um Fusca 1961 e uma Kombi 1974.", en: "A dedicated section for vintage cars, with real cases such as a 1961 Beetle and a 1974 VW Bus." } },
       { title: { pt: "Contato direto", en: "Direct contact" }, text: { pt: "Botões de WhatsApp com mensagens prontas para agendar ou pedir orçamento, avaliações do Google e mapa.", en: "WhatsApp buttons with pre-filled messages to book or request a quote, Google reviews and map." } },
@@ -109,8 +109,8 @@ export const cases: Case[] = [
       en: "Booking with email confirmation, rescheduling and optional vehicle pickup.",
     },
     context: {
-      pt: "Estética automotiva em Santa Maria (RS) para carros, motos e camionetes — e também tapetes residenciais. Atende com hora marcada e oferece buscar e devolver o veículo.",
-      en: "A car detailing business in Santa Maria, Brazil, serving cars, motorcycles and pickups — and also household rugs. Works by appointment and offers vehicle pickup and return.",
+      pt: "Estética automotiva em Santa Maria (RS) para carros, motos e camionetes, que também lava tapetes residenciais. Atende com hora marcada e oferece buscar e devolver o veículo.",
+      en: "A car detailing business in Santa Maria, Brazil, serving cars, motorcycles and pickups, which also cleans household rugs. Works by appointment and offers vehicle pickup and return.",
     },
     highlights: [
       { pt: "Agendamento com confirmação", en: "Booking with confirmation" },
@@ -162,7 +162,7 @@ export const cases: Case[] = [
       { title: { pt: "Painel de receita", en: "Revenue dashboard" }, text: { pt: "Um painel que mostra quanto entrou.", en: "A dashboard that shows how much came in." } },
     ],
     flow: {
-      title: { pt: "Três passos, nas palavras do produto", en: "Three steps, in the product's words" },
+      title: { pt: "Os três passos do produto", en: "The product's three steps" },
       steps: [
         { pt: "Importa a planilha", en: "Import the spreadsheet" },
         { pt: "Liga pelo WhatsApp", en: "Call via WhatsApp" },
