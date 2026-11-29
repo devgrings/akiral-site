@@ -13,6 +13,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | ✅ | 2026-11-29 |
 | P6 | Marco 4 (Visual Identity) aprovado com a paleta P1 | ✅ | 2026-11-29 |
 | P7 | Marco 5 (Design System) aprovado — tokens, componentes e `/sistema` (T4 ✅) | ✅ | 2026-11-29 |
+| P8 | Marco 6 (Digital Architecture) aprovado — sitemap PT na raiz / EN em `/en`, ordem da home, modelo de caso, jornadas, SEO (`06-arquitetura.md`) | ✅ | 2026-11-29 |
 | P5 | Marco 3 aprovado: **Território B · Sistema Vivo como estrutura + toques do A · Caderno** (contenção tipográfica, anotações técnicas, legendas "fig.") — `explorations/territorios/` | ✅ | 2026-11-29 |
 
 ## Estratégia
