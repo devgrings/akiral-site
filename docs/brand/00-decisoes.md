@@ -9,6 +9,8 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 |---|---|---|---|
 | P1 | Projeto em 8 marcos; cada marco só começa após aprovação do anterior | ✅ | 2026-11-29 |
 | P2 | Marco 1 (Discovery & Audit) aprovado | ✅ | 2026-11-29 |
+| P3 | Marco 2 (Brand Strategy) aprovado — `02-estrategia-de-marca.md` | ✅ | 2026-11-29 |
+| P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | 🟡 | 2026-11-29 |
 
 ## Estratégia
 
@@ -19,6 +21,11 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | E3 | Site é instrumento de apoio à prospecção ativa, não funil de vendas: sem preços, pacotes, descontos, urgência ou pop-ups | ✅ | 2026-11-29 |
 | E4 | Idiomas: **português (principal) + inglês** | ✅ | 2026-11-29 |
 | E5 | Seção Sobre mostra **pessoas reais** (nomes, papéis, fotos) | ✅ (⏳ nomes e fotos) | 2026-11-29 |
+| E6 | Ideia central: **"A Akiral transforma trabalho manual em sistemas."** | ✅ | 2026-11-29 |
+| E7 | Descritor: **Engenharia digital aplicada** / *Applied digital engineering* | ✅ | 2026-11-29 |
+| E8 | Título da capa: **"Transformamos trabalho manual em sistemas."** | ✅ | 2026-11-29 |
+| E9 | Competências: Automação (carro-chefe), Plataformas e sites, Software sob medida; IA como capacidade dentro delas | ✅ | 2026-11-29 |
+| E10 | Navegação: Projetos · Competências · Abordagem · Sobre · Contato / Work · Capabilities · Approach · About · Contact; CTA "Converse conosco" | ✅ | 2026-11-29 |
 
 ## Portfólio
 

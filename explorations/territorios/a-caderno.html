@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Território A · Caderno de Engenharia — Akiral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1EFE9; --paper-2:#E8E5DD; --ink:#14161A; --ink-2:#4B4F57; --ink-3:#666A70; --line:#D3D0C7;
+  --accent:#2438FF; --accent-soft:#8E9BFF;
+  --serif:"Newsreader",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-3)}
+.label{position:fixed;top:12px;right:12px;z-index:50;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;padding:6px 10px;border-radius:6px}
+/* grid de caderno, discreto */
+.grid-paper{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:21px;letter-spacing:-.035em}
+.links{display:flex;gap:30px;font-size:15px;color:var(--ink-2)}
+.right{display:flex;gap:18px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:88px 0 96px;align-items:center}
+.eyebrow{display:flex;gap:10px;align-items:center;margin-bottom:28px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--ink)}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,6.2vw,92px);line-height:.98;letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{margin-top:28px;font-size:19px;color:var(--ink-2);max-width:40ch}
+.cta{margin-top:36px;display:flex;gap:12px}
+
+.sheet{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:28px 24px 20px;box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(20,22,26,.35)}
+.sheet-head{display:flex;justify-content:space-between;margin-bottom:12px}
+svg .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.2s cubic-bezier(.6,0,.2,1) forwards}
+svg .fade{opacity:0;animation:fade .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+svg text{font-family:var(--mono)}
+.strike{text-decoration:line-through;text-decoration-color:var(--accent)}
+
+/* seções */
+section{padding:112px 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px;align-items:baseline}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.4vw,60px);line-height:1.02;letter-spacing:-.02em;max-width:20ch}
+h2 em{font-style:italic}
+
+/* projetos como figuras */
+.fig{display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:end}
+.frame{border:1px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+.frame img{display:block;width:100%}
+.caption .mono{display:block;margin-bottom:10px}
+.caption h3{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:-.015em;line-height:1.05}
+.caption p{color:var(--ink-2);font-size:15px;margin-top:12px}
+.caption ul{list-style:none;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-2);display:grid;gap:6px}
+.caption li::before{content:"— "}
+.caption a{display:inline-block;margin-top:20px;border-bottom:1px solid var(--accent);font-weight:500}
+.figs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.mini .frame{aspect-ratio:16/10}
+.mini .frame img{height:100%;object-fit:cover;object-position:top}
+.mini p{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.mini b{color:var(--ink);font-weight:600}
+
+/* demo esquemática */
+.demo{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.demo-note{color:var(--ink-2);max-width:42ch}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 10px;font-family:var(--mono);font-size:11px;margin-bottom:18px}
+.steps{list-style:none;border-left:1px solid var(--ink);margin-left:8px}
+.steps li{position:relative;padding:0 0 22px 28px;opacity:.25;animation:step 9s infinite}
+.steps li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--ink)}
+.steps li b{display:block;font-weight:600}
+.steps li span{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.steps li:nth-child(1){animation-delay:0s}.steps li:nth-child(2){animation-delay:1s}.steps li:nth-child(3){animation-delay:2s}.steps li:nth-child(4){animation-delay:3s}.steps li:nth-child(5){animation-delay:4s}.steps li:nth-child(6){animation-delay:5s}
+@keyframes step{0%{opacity:.25}4%,80%{opacity:1}90%,100%{opacity:.25}}
+.steps li{animation-fill-mode:both}
+
+/* especificação */
+.spec{display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw{border:1px solid var(--line);border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:11px}
+.sw div{height:72px}
+.sw p{padding:8px 10px;background:#fff;color:var(--ink-2)}
+.type p{margin-bottom:18px}
+.t-serif{font-family:var(--serif);font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.t-sans{font-size:18px}
+.t-mono{font-family:var(--mono);font-size:13px}
+.type small{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:4px}
+.elements{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.el{border:1px solid var(--line);border-radius:6px;height:110px;display:grid;place-items:center;background:#fff;position:relative}
+.el span{position:absolute;bottom:6px;left:8px;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px}
+
+@media (prefers-reduced-motion:reduce){svg .draw{animation:none;stroke-dashoffset:0}svg .fade{animation:none;opacity:1}.steps li{animation:none;opacity:1}}
+@media (max-width:900px){.hero,.fig,.demo,.spec,.sh{grid-template-columns:1fr}.figs-row{grid-template-columns:1fr}.links{display:none}.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+<span class="label">Território A · Caderno de Engenharia</span>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><svg width="24" height="24" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" fill="#2438FF"/></svg>akiral</a>
+  <div class="links"><a>Projetos</a><a>Competências</a><a>Abordagem</a><a>Sobre</a></div>
+  <div class="right"><span class="mono">PT / EN</span><a class="btn btn-ink">Converse conosco</a></div>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow mono">Engenharia digital aplicada</div>
+    <h1>Transformamos trabalho manual em <em>sistemas.</em></h1>
+    <p class="lede">A Akiral projeta, constrói e mantém plataformas, automações e software sob medida para empresas que cresceram além das planilhas.</p>
+    <div class="cta"><a class="btn btn-ink">Converse conosco</a><a class="btn">Ver projetos</a></div>
+  </div>
+  <figure class="sheet grid-paper" aria-label="Ilustração: uma lista de tarefas manuais se transforma em um fluxo automatizado">
+    <div class="sheet-head"><span class="mono">fig. 00 — do processo ao sistema</span><span class="mono">esquema</span></div>
+    <svg viewBox="0 0 520 330" width="100%">
+      <g font-size="11.5" fill="#4B4F57">
+        <text x="6" y="22" fill="#14161A" font-size="11">HOJE · MANUAL</text>
+        <text x="6" y="58">☐ responder no WhatsApp</text>
+        <text x="6" y="92">☐ copiar para a planilha</text>
+        <text x="6" y="126">☐ conferir a agenda</text>
+        <text x="6" y="160">☐ mandar confirmação</text>
+        <text x="6" y="194">☐ lembrar na véspera</text>
+        <line class="draw" style="--len:150;animation-delay:.3s" x1="22" y1="54" x2="172" y2="54" stroke="#2438FF" stroke-width="1.2"/>
+        <line class="draw" style="--len:150;animation-delay:.5s" x1="22" y1="88" x2="172" y2="88" stroke="#2438FF" stroke-width="1.2"/>
+        <line class="draw" style="--len:130;animation-delay:.7s" x1="22" y1="122" x2="152" y2="122" stroke="#2438FF" stroke-width="1.2"/>
+        <line class="draw" style="--len:150;animation-delay:.9s" x1="22" y1="156" x2="172" y2="156" stroke="#2438FF" stroke-width="1.2"/>
+        <line class="draw" style="--len:140;animation-delay:1.1s" x1="22" y1="190" x2="162" y2="190" stroke="#2438FF" stroke-width="1.2"/>
+      </g>
+      <path class="draw" style="--len:60;animation-delay:1.3s" d="M200 125 h48" stroke="#14161A" stroke-width="1" fill="none" marker-end="url(#ar)"/>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#14161A"/></marker></defs>
+      <g class="fade" style="animation-delay:1.5s" font-size="11" fill="#14161A">
+        <text x="270" y="22">SISTEMA · AUTOMÁTICO</text>
+        <rect x="270" y="40" width="200" height="30" rx="3" fill="#fff" stroke="#14161A"/><text x="282" y="59">mensagem recebida</text>
+        <rect x="270" y="88" width="200" height="30" rx="3" fill="#fff" stroke="#14161A"/><text x="282" y="107">interpreta e qualifica</text>
+        <rect x="270" y="136" width="200" height="30" rx="3" fill="#2438FF" stroke="#2438FF"/><text x="282" y="155" fill="#fff">agenda e confirma</text>
+        <rect x="270" y="184" width="200" height="30" rx="3" fill="#fff" stroke="#14161A"/><text x="282" y="203">registra no sistema</text>
+        <rect x="270" y="232" width="200" height="30" rx="3" fill="#fff" stroke="#14161A"/><text x="282" y="251">lembra na véspera</text>
+        <path d="M370 70v18M370 118v18M370 166v18M370 214v18" stroke="#14161A"/>
+        <path d="M486 40v222" stroke="#8A8D93" stroke-dasharray="2 3"/><path d="M482 40h8M482 262h8" stroke="#8A8D93"/>
+        <text x="494" y="155" fill="#8A8D93" font-size="10" transform="rotate(90 494 155)">sem intervenção</text>
+      </g>
+      <text class="fade" style="animation-delay:1.8s" x="6" y="300" font-size="10.5" fill="#8A8D93">nota: cada tarefa manual vira uma etapa do sistema. esquema ilustrativo.</text>
+    </svg>
+  </figure>
+</header>
+
+<section><div class="wrap">
+  <div class="sh"><span class="mono">01 — Projetos</span><h2>Sistemas em uso, <em>feitos para cada operação.</em></h2></div>
+  <div class="fig">
+    <div class="frame"><img src="img/max-desktop.jpg" alt="Página inicial do site Max Estética Automotiva"></div>
+    <div class="caption">
+      <span class="mono">fig. 01 · cliente · São José dos Pinhais/PR</span>
+      <h3>Max Estética Automotiva</h3>
+      <p>Site e catálogo de trabalhos para um estúdio de detalhamento automotivo.</p>
+      <ul><li>galeria com 64 carros filtráveis por serviço</li><li>arquivo de 517 fotos alimentado pelo Instagram</li><li>agendamento e orçamento pelo WhatsApp</li></ul>
+      <a>Estudo de caso ↗</a>
+    </div>
+  </div>
+  <div class="figs-row">
+    <div class="mini"><div class="frame"><img src="img/rotta-desktop.jpg" alt="Site Rotta Garage"></div><p><span class="mono">fig. 02</span><br><b>Rotta Garage</b> — agenda online integrada e horário de funcionamento ao vivo.</p></div>
+    <div class="mini"><div class="frame"><img src="img/cleancar-desktop.jpg" alt="Site Garagem Clean Car"></div><p><span class="mono">fig. 03</span><br><b>Garagem Clean Car</b> — agendamento com confirmação, remarcação e busca do veículo.</p></div>
+    <div class="mini"><div class="frame"><img src="img/discaai-desktop.jpg" alt="Tela inicial do Discaaí"></div><p><span class="mono">fig. 04</span><br><b>Discaaí</b> — software de vendas por telefone: da planilha ao painel de receita.</p></div>
+  </div>
+</div></section>
+
+<section class="grid-paper" style="background-color:var(--paper)"><div class="wrap">
+  <div class="demo">
+    <div>
+      <span class="badge">● Demonstração</span>
+      <h2>Como um atendimento <em>vira processo.</em></h2>
+      <p class="demo-note" style="margin-top:20px">O mesmo fluxo que hoje depende de alguém lembrar de cada passo, desenhado como sistema. Simulação conceitual, não é operação de cliente.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Cliente envia mensagem</b><span>whatsapp · 09:41</span></li>
+      <li><b>Agente interpreta a solicitação</b><span>intenção: agendar · serviço: polimento</span></li>
+      <li><b>Qualificação</b><span>veículo, região, urgência</span></li>
+      <li><b>Consulta de disponibilidade</b><span>agenda · 3 horários livres</span></li>
+      <li><b>Agendamento confirmado</b><span>e-mail + whatsapp ao cliente</span></li>
+      <li><b>Registro da informação</b><span>sistema atualizado · equipe avisada</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><span class="mono">Especificação</span><h2>O território em <em>partes.</em></h2></div>
+  <div class="spec">
+    <div>
+      <div class="swatches">
+        <div class="sw"><div style="background:#F1EFE9"></div><p>Papel · #F1EFE9</p></div>
+        <div class="sw"><div style="background:#14161A"></div><p>Tinta · #14161A<br>15,8:1 no papel</p></div>
+        <div class="sw"><div style="background:#2438FF"></div><p>Cobalto · #2438FF<br>5,9:1 no papel</p></div>
+        <div class="sw"><div style="background:#E8E5DD"></div><p>Papel 2 · #E8E5DD</p></div>
+        <div class="sw"><div style="background:#4B4F57"></div><p>Grafite · #4B4F57<br>7,1:1 no papel</p></div>
+        <div class="sw"><div style="background:#8E9BFF"></div><p>Cobalto claro · #8E9BFF<br>só sobre tinta</p></div>
+      </div>
+      <div class="elements">
+        <div class="el grid-paper"><span>grid de caderno</span></div>
+        <div class="el"><svg width="120" height="40"><path d="M10 20h100M10 14v12M110 14v12" stroke="#14161A"/><text x="44" y="12" font-family="IBM Plex Mono" font-size="10" fill="#8A8D93">240 px</text></svg><span>cota</span></div>
+        <div class="el"><span class="mono" style="position:static;font-size:12px;color:#14161A"><s style="text-decoration-color:#2438FF">tarefa manual</s> → etapa</span><span>anotação</span></div>
+      </div>
+    </div>
+    <div class="type">
+      <p class="t-serif">Transformamos <i>trabalho</i></p><small>Display serifado · amostra: Newsreader · alvo licenciado: Tiempos Headline ou Signifier (Klim)</small>
+      <p class="t-sans" style="margin-top:24px">Projetamos, construímos e mantemos sistemas sob medida.</p><small>Texto · amostra: Hanken Grotesk · alvo: Untitled Sans (Klim)</small>
+      <p class="t-mono" style="margin-top:24px">09:41:03 agente → agenda.confirmar()</p><small>Técnica · amostra: IBM Plex Mono · alvo: Berkeley Mono</small>
+      <p style="margin-top:28px;color:var(--ink-2);font-size:15px"><b style="color:var(--ink)">Movimento:</b> traço que se desenha, itens que se riscam, etapas que acendem em sequência. Lento e explicativo.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Território A · exploração do Marco 3 · imagens dos projetos são capturas reais; esquemas e demonstrações são ilustrativos.</div></footer>
+</body>
+</html>
