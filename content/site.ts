@@ -109,14 +109,9 @@ export const site = {
       url: "https://discaai.arthur-renck3x.workers.dev/",
       image: "/cases/discaai.jpg",
     },
-    items: [
-      {
-        name: "SulMotor",
-        kind: "Marketplace",
-        text: "Marketplace de revenda de carros.",
-        url: "", // TODO: link do projeto, se for público
-      },
-    ],
+    // Demais cases, exibidos em grade abaixo do destaque.
+    // Exemplo: { name: "Projeto", kind: "Marketplace", text: "O que foi feito.", url: "https://..." }
+    items: [] as { name: string; kind: string; text: string; url: string }[],
     // Cartão tracejado exibido enquanto não houver mais cases confirmados.
     placeholder: {
       kind: "A confirmar",

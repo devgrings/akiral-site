@@ -1,9 +1,20 @@
-/** Marca Akiral: círculo de tinta com um "a" recortado em azul. */
-export function LogoMark({ size = 22 }: { size?: number }) {
+/**
+ * Marca Akiral — "Ápice": um A de dois traços em que a barra do meio
+ * vira um ponto azul (o agente trabalhando no centro da estrutura).
+ * Os traços usam a cor do texto; o ponto usa --logo-dot.
+ */
+export function LogoMark({ size = 24 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="16" fill="currentColor" />
-      <path d="M16 8.5a7.5 7.5 0 1 1 0 15z" fill="#2438FF" />
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+      <path
+        d="M7 35 20 6l13 29"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="20" cy="25.5" r="4.6" style={{ fill: "var(--logo-dot, #2438FF)" }} />
     </svg>
   );
 }

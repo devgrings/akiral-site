@@ -154,6 +154,7 @@ export function Projects() {
       <div className="wrap">
         <SectionHead label={projects.label} title={projects.title} />
         <FeaturedCase />
+        {projects.items.length > 0 && (
         <div className="cases">
           {projects.items.map((p) => {
             const body = (
@@ -188,6 +189,7 @@ export function Projects() {
             </article>
           )}
         </div>
+        )}
       </div>
     </section>
   );
