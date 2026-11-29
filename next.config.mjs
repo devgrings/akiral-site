@@ -1,4 +1,5 @@
-import type { NextConfig } from "next";
+// JavaScript puro (sem TypeScript): o servidor da Hostinger tem glibc antiga, o SWC nativo
+// não carrega e o fallback em WebAssembly não consegue transpilar next.config.ts.
 
 /** Cabeçalhos de segurança aplicados a todas as respostas (Marco 8). */
 const securityHeaders = [
@@ -10,7 +11,8 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
 ];
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   poweredByHeader: false,
   experimental: {
     // Dois layouts raiz (PT e EN) para <html lang> correto; o 404 global vem de app/global-not-found.tsx.
