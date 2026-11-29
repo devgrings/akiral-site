@@ -10,7 +10,8 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P1 | Projeto em 8 marcos; cada marco só começa após aprovação do anterior | ✅ | 2026-11-29 |
 | P2 | Marco 1 (Discovery & Audit) aprovado | ✅ | 2026-11-29 |
 | P3 | Marco 2 (Brand Strategy) aprovado — `02-estrategia-de-marca.md` | ✅ | 2026-11-29 |
-| P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | 🟡 | 2026-11-29 |
+| P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | ✅ | 2026-11-29 |
+| P5 | Marco 3 aprovado: **Território B · Sistema Vivo como estrutura + toques do A · Caderno** (contenção tipográfica, anotações técnicas, legendas "fig.") — `explorations/territorios/` | ✅ | 2026-11-29 |
 
 ## Estratégia
 

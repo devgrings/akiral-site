@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akiral — Marco 4 · Identidade visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* paleta ativa (trocada pelo seletor) */
+  --bg:#F7F7F4; --surface:#FFFFFF; --ink:#111418; --ink-2:#4D545E; --ink-3:#666D76; --line:#E3E4E0;
+  --dark:#111418; --dark-2:#1B2026; --line-d:#2A3038; --acc:#0B7A4F; --acc-dark:#16C47F; --btn:#16C47F; --on-btn:#062A1B;
+  --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace; --serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F4F4F1;color:#111418;font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-size:12px;color:#666D76}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+header{padding:64px 0 40px}
+h1{font-size:52px;letter-spacing:-.045em;font-weight:600;line-height:1;margin-top:10px}
+.sub{color:#4D545E;max-width:68ch;margin-top:14px}
+section{padding:72px 0;border-top:1px solid #E1E2DE}
+.sh{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:36px}
+h2{font-size:34px;letter-spacing:-.04em;font-weight:600;line-height:1.05}
+.sh p{color:#4D545E;margin-top:10px;max-width:62ch}
+.box{background:#fff;border:1px solid #E1E2DE;border-radius:14px;position:relative}
+.cap{position:absolute;left:14px;top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* símbolo */
+.construct{min-height:380px;display:grid;place-items:center}
+.lockup{display:flex;align-items:center;gap:14px}
+.wm{font-weight:600;letter-spacing:-.045em;line-height:1}
+.ver{min-height:170px;display:grid;place-items:center}
+.ver.d{background:#111418;border-color:#111418;color:#F7F7F4}
+.ver.ph{background:linear-gradient(135deg,#3A4048,#14171B);border-color:#14171B;color:#fff}
+.rules li{list-style:none;padding:10px 0;border-bottom:1px solid #EEE;font-size:14.5px;display:flex;gap:10px}
+.rules b{min-width:22px}
+.dont{opacity:.9}
+
+/* paletas */
+.seg{display:inline-flex;background:#fff;border:1px solid #E1E2DE;border-radius:999px;padding:4px;gap:4px;margin-bottom:20px}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;color:#4D545E}
+.seg button[aria-pressed=true]{background:#111418;color:#fff}
+.pal{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:44px 16px 16px}
+.sw{font-family:var(--mono);font-size:10.5px;color:#4D545E}
+.sw div{height:62px;border-radius:8px;border:1px solid rgba(0,0,0,.08);margin-bottom:6px}
+.why{padding:44px 18px 18px;font-size:14.5px;color:#4D545E}
+.why h3{font-size:22px;letter-spacing:-.03em;color:#111418;margin-bottom:8px}
+.why p+p{margin-top:8px}
+table.cr{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+table.cr td{padding:6px 0;border-bottom:1px solid #EEE}
+table.cr td:last-child{text-align:right;font-family:var(--mono)}
+.ok{color:#0B7A4F}
+/* prévia que recebe a paleta */
+.preview{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pv-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.pv-body{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:36px 22px}
+.pv-body h4{font-size:40px;letter-spacing:-.045em;line-height:1;font-weight:600}
+.pv-body p{color:var(--ink-2);margin:14px 0 18px;font-size:15px}
+.pv-btn{display:inline-flex;height:38px;align-items:center;padding:0 14px;border-radius:10px;background:var(--dark);color:var(--bg);font-size:14px;font-weight:500;margin-right:8px}
+.pv-link{color:var(--acc);font-weight:500;font-size:14px;border-bottom:1px solid var(--acc)}
+.pv-panel{background:var(--dark);color:#E6E8EB;border-radius:12px;padding:16px;font-family:var(--mono);font-size:12px;line-height:1.9}
+.pv-panel .a{color:var(--acc-dark)}
+.pv-panel .t{opacity:.5}
+.pv-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 9px;font-family:var(--mono);font-size:11px;margin-bottom:12px}
+.pv-node{display:inline-block;border-radius:8px;padding:6px 10px;margin:8px 6px 0 0;font-size:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.pv-node.on{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+
+/* tipografia */
+.type-row{display:grid;grid-template-columns:220px 1fr 260px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #E1E2DE}
+.type-row .meta{font-size:13px;color:#4D545E}
+.scale{display:grid;gap:4px;margin-top:20px}
+.scale div{display:grid;grid-template-columns:80px 1fr;align-items:baseline;gap:16px;border-bottom:1px dashed #E1E2DE;padding:6px 0}
+.scale span:first-child{font-family:var(--mono);font-size:11px;color:#666D76}
+
+/* linguagem gráfica */
+.el{min-height:200px;padding:44px 18px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.el .purpose{font-size:13.5px;color:#4D545E;margin-top:14px}
+.flow{stroke:#16C47F;stroke-width:1.5;fill:none;stroke-dasharray:5 7;animation:f 1s linear infinite}
+@keyframes f{to{stroke-dashoffset:-24}}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid #0B7A4F;color:#0B7A4F;border-radius:999px;padding:3px 10px;font-family:var(--mono);font-size:11px;width:max-content}
+.dot{width:8px;height:8px;border-radius:50%;background:#16C47F;box-shadow:0 0 0 4px #16C47F22;display:inline-block}
+.card{background:#fff;border:1px solid #E1E2DE;border-radius:12px;padding:12px;box-shadow:0 18px 36px -22px rgba(17,20,24,.35);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:70px}
+.cols i{background:#16C47F1F;border-left:1px solid #16C47F55;border-right:1px solid #16C47F55}
+footer{padding:40px 0 64px;color:#666D76;font-size:13px;border-top:1px solid #E1E2DE}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+@media (max-width:920px){.sh,.pal,.grid2,.grid3,.grid4,.pv-body,.type-row{grid-template-columns:1fr}.wrap{padding:0 20px}.swatches{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="mono">Akiral · Marco 4 · Visual Identity · base: Território B + toques do A</span>
+  <h1>Identidade visual.</h1>
+  <p class="sub">Símbolo e assinatura aprovados (Ápice), três propostas de paleta para escolha, sistema tipográfico e linguagem gráfica. Fontes exibidas são substitutas gratuitas das licenciadas indicadas.</p>
+</header>
+
+<!-- ─────────── 1. Símbolo ─────────── -->
+<section><div class="wrap">
+  <div class="sh"><span class="mono">01 — Símbolo e assinatura</span><div><h2>Ápice: o ponto <em>no centro</em> da estrutura.</h2><p>Dois traços formam o A; a barra horizontal é substituída por um ponto — o sistema trabalhando no centro da operação. Funciona sozinho como favicon, avatar e elemento gráfico.</p></div></div>
+  <div class="grid2">
+    <div class="box construct"><span class="cap mono">construção · grade de 40 unidades</span>
+      <svg width="300" height="300" viewBox="-4 -4 48 48" aria-label="Construção do símbolo Ápice sobre grade">
+        <g stroke="#E1E2DE" stroke-width=".1">
+          <path d="M0 0h40M0 5h40M0 10h40M0 15h40M0 20h40M0 25h40M0 30h40M0 35h40M0 40h40M0 0v40M5 0v40M10 0v40M15 0v40M20 0v40M25 0v40M30 0v40M35 0v40M40 0v40"/>
+        </g>
+        <path d="M7 35 20 6l13 29" fill="none" stroke="#111418" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="25.5" r="4.6" fill="#16C47F"/>
+        <g stroke="#2438FF" stroke-width=".18" fill="none" stroke-dasharray=".6 .5">
+          <circle cx="20" cy="25.5" r="4.6"/><path d="M20 3v40M3 25.5h34"/>
+        </g>
+        <g font-family="Geist Mono" font-size="1.5" fill="#2438FF">
+          <text x="21" y="4.5">ápice 20,6</text><text x="25.4" y="24.6">ponto r 4,6</text><text x="0" y="38.6">traço 6u · pontas arredondadas</text>
+        </g>
+      </svg>
+    </div>
+    <div class="box" style="padding:44px 22px 22px"><span class="cap mono">regras</span>
+      <ul class="rules">
+        <li><b>↔</b> Área de proteção mínima = diâmetro do ponto (≈ 9 u) em todos os lados.</li>
+        <li><b>▫</b> Tamanho mínimo: símbolo 16 px · assinatura 88 px de largura.</li>
+        <li><b>●</b> O ponto usa a cor de acento da paleta; em versões monocromáticas, a mesma cor do traço.</li>
+        <li><b>A</b> Assinatura: "akiral" em minúsculas, sans da marca, peso 600, espaçamento −4,5%.</li>
+        <li class="dont"><b>✕</b> Não girar, contornar, aplicar sombra, gradiente ou trocar a proporção do ponto.</li>
+        <li class="dont"><b>✕</b> Não usar o ponto em cor fora da paleta nem sobre fundo de baixo contraste.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid4" style="margin-top:16px">
+    <div class="box ver"><span class="cap mono">assinatura · claro</span><div class="lockup"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="#111418" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" fill="#16C47F"/></svg><span class="wm" style="font-size:30px">akiral</span></div></div>
+    <div class="box ver d"><span class="cap mono" style="color:#8B929C">assinatura · escuro</span><div class="lockup"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="#F7F7F4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" fill="#16C47F"/></svg><span class="wm" style="font-size:30px">akiral</span></div></div>
+    <div class="box ver"><span class="cap mono">monocromático</span><div class="lockup"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="#111418" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" fill="#111418"/></svg><span class="wm" style="font-size:30px">akiral</span></div></div>
+    <div class="box ver ph"><span class="cap mono" style="color:#C9CED6">sobre imagem</span><div class="lockup"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" fill="#fff"/></svg><span class="wm" style="font-size:30px">akiral</span></div></div>
+    <div class="box ver"><span class="cap mono">ícone de app</span><svg width="96" height="96" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#111418"/><path d="M11 31 20 11l9 20" fill="none" stroke="#F7F7F4" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.4" r="3.6" fill="#16C47F"/></svg></div>
+    <div class="box ver"><span class="cap mono">avatar</span><svg width="96" height="96" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#111418"/><path d="M12 30 20 12l8 18" fill="none" stroke="#F7F7F4" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24" r="3.3" fill="#16C47F"/></svg></div>
+    <div class="box ver"><span class="cap mono">favicon · 32 / 16 px</span><div style="display:flex;gap:16px;align-items:end"><svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#111418"/><path d="M11 31 20 11l9 20" fill="none" stroke="#F7F7F4" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.4" r="3.6" fill="#16C47F"/></svg><svg width="16" height="16" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#111418"/><path d="M11 31 20 11l9 20" fill="none" stroke="#F7F7F4" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.4" r="4" fill="#16C47F"/></svg></div></div>
+    <div class="box ver"><span class="cap mono">elemento gráfico</span><svg width="150" height="90" viewBox="0 0 150 90"><path d="M10 80 45 10l35 70" fill="none" stroke="#E1E2DE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="56" r="8" fill="#16C47F"/><path class="flow" d="M53 56 H140"/></svg></div>
+  </div>
+  <p class="mono" style="margin-top:14px">Exibido com o acento da paleta P1. A cor do ponto acompanha a paleta escolhida.</p>
+</div></section>
+
+<!-- ─────────── 2. Paletas ─────────── -->
+<section><div class="wrap">
+  <div class="sh"><span class="mono">02 — Paleta</span><div><h2>Três propostas. <em>Uma escolha.</em></h2><p>Todas com fundos claros neutros, painéis grafite para as demonstrações e um único acento. Os valores de contraste foram calculados (WCAG 2.2); todos os pares de uso previsto passam AA.</p></div></div>
+  <div class="seg" role="group" aria-label="Aplicar paleta à prévia">
+    <button aria-pressed="true" data-p="P1">P1 · Grafite &amp; Sinal</button>
+    <button aria-pressed="false" data-p="P2">P2 · Tinta &amp; Cobalto</button>
+    <button aria-pressed="false" data-p="P3">P3 · Mineral &amp; Cobre</button>
+  </div>
+  <div class="pal">
+    <div class="box"><span class="cap mono" id="palName">P1 · Grafite &amp; Sinal</span><div class="swatches" id="swatches"></div></div>
+    <div class="box why"><span class="cap mono">justificativa · contraste</span><div id="why"></div><table class="cr" id="cr"></table></div>
+  </div>
+  <div class="preview" aria-label="Prévia da paleta aplicada">
+    <div class="pv-nav"><span class="lockup"><svg width="22" height="22" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" style="fill:var(--acc-dark)"/></svg><span class="wm" style="font-size:18px">akiral</span></span><span class="mono" style="color:var(--ink-3)">Projetos · Competências · Abordagem · Sobre</span></div>
+    <div class="pv-body">
+      <div><span class="pv-chip">● Engenharia digital aplicada</span><h4>Transformamos trabalho manual em <em>sistemas.</em></h4><p>Plataformas, automações e software sob medida para empresas que cresceram além das planilhas.</p><span class="pv-btn">Converse conosco</span><span class="pv-link">Ver projetos</span></div>
+      <div><div class="pv-panel"><span class="t">09:41:02</span> mensagem recebida<br><span class="t">09:41:03</span> intenção: <span class="a">agendar</span><br><span class="t">09:41:22</span> <span class="a">✓ sáb 10:00 confirmado</span></div>
+        <span class="pv-node">mensagem</span><span class="pv-node">agente</span><span class="pv-node on">agenda</span><span class="pv-node">registro</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ─────────── 3. Tipografia ─────────── -->
+<section><div class="wrap">
+  <div class="sh"><span class="mono">03 — Tipografia</span><div><h2>Sans protagonista, <em>serifa como voz,</em> mono como prova.</h2><p>Do Território B vem a sans precisa; do A, a serifa itálica para ênfase e as legendas técnicas em mono.</p></div></div>
+  <div class="type-row"><span class="mono">Sans · títulos, texto, interface</span><span style="font-size:40px;font-weight:600;letter-spacing:-.045em;line-height:1">Sistemas sob medida</span><span class="meta"><b>Licenciada:</b> ABC Diatype (Dinamo)<br><b>Substituta:</b> Geist<br>400 · 500 · 600</span></div>
+  <div class="type-row"><span class="mono">Serifa itálica · ênfase</span><span style="font-family:var(--serif);font-style:italic;font-size:40px;letter-spacing:-.02em;line-height:1">trabalho manual</span><span class="meta"><b>Licenciada:</b> GT Super Text Italic (Grilli Type)<br><b>Substituta:</b> Source Serif 4 Italic<br>só em 1–3 palavras por título</span></div>
+  <div class="type-row"><span class="mono">Mono · demonstrações, legendas, dados</span><span style="font-family:var(--mono);font-size:22px">fig. 02 — 09:41:22 ✓ confirmado</span><span class="meta"><b>Licenciada:</b> ABC Diatype Mono (Dinamo)<br><b>Substituta:</b> Geist Mono<br>400 · 500</span></div>
+  <div class="scale">
+    <div><span>display · 88</span><span style="font-size:88px;font-weight:600;letter-spacing:-.05em;line-height:.95">Akiral</span></div>
+    <div><span>h1 · 64</span><span style="font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:1">Projetos</span></div>
+    <div><span>h2 · 44</span><span style="font-size:44px;font-weight:600;letter-spacing:-.04em">Competências</span></div>
+    <div><span>h3 · 28</span><span style="font-size:28px;font-weight:600;letter-spacing:-.03em">Automação de processos</span></div>
+    <div><span>lead · 20</span><span style="font-size:20px">Projetamos, construímos e mantemos.</span></div>
+    <div><span>body · 16</span><span>Texto corrido com até 68 caracteres por linha para leitura confortável.</span></div>
+    <div><span>small · 14</span><span style="font-size:14px">Legendas, rótulos de formulário, notas.</span></div>
+    <div><span>mono · 12</span><span style="font-family:var(--mono);font-size:12px">09:41:03 intenção: agendar</span></div>
+  </div>
+  <p class="mono" style="margin-top:18px">Escala fluida via clamp() entre 375 e 1440 px. Licenças web de Dinamo e Grilli: orçamento a confirmar antes do Marco 7; até lá, as substitutas gratuitas mantêm métricas próximas.</p>
+</div></section>
+
+<!-- ─────────── 4. Linguagem gráfica ─────────── -->
+<section><div class="wrap">
+  <div class="sh"><span class="mono">04 — Linguagem gráfica</span><div><h2>Cada elemento <em>tem função.</em></h2><p>Nada decorativo: todo elemento explica, organiza ou sinaliza estado.</p></div></div>
+  <div class="grid3">
+    <div class="box el"><span class="cap mono">cartão de sistema</span><div class="card"><span class="mono">agenda · sáb</span><div style="margin-top:6px;font-weight:500">10:00 confirmado</div></div><p class="purpose">Representa um módulo ou etapa. Profundidade sutil indica camada.</p></div>
+    <div class="box el"><span class="cap mono">conexão com fluxo</span><svg width="100%" height="60" viewBox="0 0 300 60"><rect x="4" y="18" width="70" height="26" rx="6" fill="#fff" stroke="#E1E2DE"/><rect x="226" y="18" width="70" height="26" rx="6" fill="#fff" stroke="#E1E2DE"/><path class="flow" d="M74 31 C130 31 170 31 226 31"/></svg><p class="purpose">Mostra dados passando entre sistemas. Só anima quando a etapa está ativa.</p></div>
+    <div class="box el"><span class="cap mono">ponto de status</span><div style="display:flex;gap:10px;align-items:center;font-size:14px"><span class="dot"></span> sistema ativo</div><p class="purpose">Deriva do ponto do Ápice. Indica "funcionando", nunca decora.</p></div>
+    <div class="box el"><span class="cap mono">selo de demonstração</span><span class="badge">● Demonstração</span><p class="purpose">Obrigatório em toda simulação. Garante que nada fictício pareça caso real.</p></div>
+    <div class="box el"><span class="cap mono">legenda técnica (do A)</span><span class="mono" style="color:#111418">fig. 02 — Rotta Garage · agenda online integrada</span><p class="purpose">Identifica capturas e esquemas como numa publicação técnica.</p></div>
+    <div class="box el"><span class="cap mono">grid de 12 colunas</span><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="purpose">Estrutura assimétrica: títulos em 8 colunas, legendas em 4.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Marco 4 · exploração para aprovação · contraste calculado com a fórmula WCAG 2.2 · fontes exibidas são substitutas das licenciadas.</div></footer>
+
+<script>
+const PAL={
+ P1:{name:'P1 · Grafite & Sinal',vars:{'--bg':'#F7F7F4','--surface':'#FFFFFF','--ink':'#111418','--ink-2':'#4D545E','--ink-3':'#666D76','--line':'#E3E4E0','--dark':'#111418','--dark-2':'#1B2026','--acc':'#0B7A4F','--acc-dark':'#16C47F','--btn':'#16C47F','--on-btn':'#062A1B'},
+  sw:[['Fundo','#F7F7F4'],['Superfície','#FFFFFF'],['Texto','#111418'],['Texto 2','#4D545E'],['Texto 3','#666D76'],['Painel','#1B2026'],['Sinal (texto)','#0B7A4F'],['Sinal (escuro)','#16C47F']],
+  why:'<h3>Grafite &amp; Sinal</h3><p>O acento só aparece quando algo está funcionando: status, etapa ativa, confirmação. Leitura direta de "sistema ligado", coerente com a ideia central.</p><p><b>Risco:</b> verde é associado a "sucesso" em interfaces e a fintechs; exige disciplina para não virar cor de botão em todo lugar.</p>',
+  cr:[['Texto / fundo','17,2:1'],['Texto 2 / fundo','7,1:1'],['Texto 3 / fundo','4,9:1'],['Sinal (texto) / fundo','5,0:1'],['Sinal / painel','7,2:1'],['Texto escuro / botão sinal','6,8:1']]},
+ P2:{name:'P2 · Tinta & Cobalto',vars:{'--bg':'#F2F1EC','--surface':'#FFFFFF','--ink':'#14161A','--ink-2':'#4B4F57','--ink-3':'#666A70','--line':'#DAD8D0','--dark':'#14161A','--dark-2':'#1D2026','--acc':'#2438FF','--acc-dark':'#8E9BFF','--btn':'#2438FF','--on-btn':'#FFFFFF'},
+  sw:[['Fundo','#F2F1EC'],['Superfície','#FFFFFF'],['Tinta','#14161A'],['Texto 2','#4B4F57'],['Texto 3','#666A70'],['Painel','#1D2026'],['Cobalto','#2438FF'],['Cobalto (escuro)','#8E9BFF']],
+  why:'<h3>Tinta &amp; Cobalto</h3><p>Continuidade com o que já foi construído e com o Território A: papel, tinta e um azul elétrico com cara de caneta técnica. O mais editorial dos três.</p><p><b>Risco:</b> azul é a cor mais comum em tecnologia; a distinção depende da tipografia e da contenção no uso.</p>',
+  cr:[['Tinta / fundo','16,0:1'],['Texto 2 / fundo','7,3:1'],['Texto 3 / fundo','4,8:1'],['Cobalto / fundo','6,0:1'],['Cobalto claro / painel','6,4:1'],['Branco / botão cobalto','6,8:1']]},
+ P3:{name:'P3 · Mineral & Cobre',vars:{'--bg':'#EFEDE7','--surface':'#FAF9F6','--ink':'#17191C','--ink-2':'#4E5257','--ink-3':'#676B70','--line':'#D6D2C8','--dark':'#17191C','--dark-2':'#22252A','--acc':'#A8501F','--acc-dark':'#E0A27C','--btn':'#A8501F','--on-btn':'#FFFFFF'},
+  sw:[['Fundo','#EFEDE7'],['Superfície','#FAF9F6'],['Texto','#17191C'],['Texto 2','#4E5257'],['Texto 3','#676B70'],['Painel','#22252A'],['Cobre','#A8501F'],['Cobre (escuro)','#E0A27C']],
+  why:'<h3>Mineral &amp; Cobre</h3><p>Evolui o cobre da paleta preliminar de vocês para uma versão acessível. Neutros minerais e um acento material, quente e pouco usado em tecnologia — o mais distinto.</p><p><b>Risco:</b> cobre pode lembrar o laranja do site antigo se usado em excesso; pede aplicação pontual.</p>',
+  cr:[['Texto / fundo','15,1:1'],['Texto 2 / fundo','6,7:1'],['Texto 3 / fundo','4,6:1'],['Cobre / fundo','4,7:1'],['Cobre claro / painel','7,1:1'],['Branco / botão cobre','5,5:1']]}};
+const root=document.documentElement;
+function apply(k){const p=PAL[k];Object.entries(p.vars).forEach(([v,c])=>root.style.setProperty(v,c));
+  palName.textContent=p.name;swatches.innerHTML=p.sw.map(([n,c])=>`<div class="sw"><div style="background:${c}"></div>${n}<br>${c}</div>`).join('');
+  why.innerHTML=p.why;cr.innerHTML=p.cr.map(([a,b])=>`<tr><td>${a}</td><td class="ok">${b} ✓</td></tr>`).join('');
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>apply(b.dataset.p));
+apply('P1');
+</script>
+</body>
+</html>
