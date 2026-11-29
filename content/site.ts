@@ -12,8 +12,12 @@ export const site = {
   description:
     "A Akiral projeta, constrói e mantém agentes de IA e automações sob medida, conectados aos sistemas que sua empresa já usa.",
 
-  // TODO: trocar pelo link real de agendamento (Calendly, Cal.com, WhatsApp…)
-  bookingUrl: "#contato",
+  // Agendamento: WhatsApp da Akiral, com mensagem já preenchida.
+  whatsapp: "5551998841412",
+  whatsappDisplay: "+55 51 99884-1412",
+  bookingUrl:
+    "https://wa.me/5551998841412?text=" +
+    encodeURIComponent("Olá! Vim pelo site da Akiral e quero agendar um diagnóstico."),
   // TODO: confirmar e-mail de contato
   email: "contato@akiral.com",
 
@@ -140,6 +144,7 @@ export const site = {
     titleEnd: " na sua empresa.",
     cta: "Agendar diagnóstico",
     meta: [
+      { label: "Agendamento", value: "Pelo WhatsApp" },
       { label: "Formato", value: "Chamada online" },
       { label: "Duração", value: "30 minutos" },
       { label: "Custo", value: "Sem custo" },

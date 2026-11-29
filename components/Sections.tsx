@@ -1,6 +1,15 @@
 import { site } from "@/content/site";
 import { Logo } from "./Logo";
 
+/** Botão que abre o WhatsApp de agendamento em nova aba. */
+function BookingButton({ label, arrow = false }: { label: string; arrow?: boolean }) {
+  return (
+    <a className="btn btn-ink" href={site.bookingUrl} target="_blank" rel="noopener">
+      {label}{arrow && " →"}
+    </a>
+  );
+}
+
 export function Nav() {
   return (
     <nav className="nav" aria-label="Principal">
@@ -11,7 +20,7 @@ export function Nav() {
             <a key={l.href} href={l.href}>{l.label}</a>
           ))}
         </div>
-        <a className="btn btn-ink" href={site.bookingUrl}>{site.hero.primaryCta}</a>
+        <BookingButton label={site.hero.primaryCta} />
       </div>
     </nav>
   );
@@ -53,7 +62,7 @@ export function Hero() {
         </h1>
         <p className="lede">{hero.lede}</p>
         <div className="cta-row">
-          <a className="btn btn-ink" href={site.bookingUrl}>{hero.primaryCta} →</a>
+          <BookingButton label={hero.primaryCta} arrow />
           <a className="btn btn-line" href="#processo">{hero.secondaryCta}</a>
         </div>
       </div>
@@ -186,7 +195,7 @@ export function FinalCta() {
           <h2>
             {finalCta.titleStart}<em>{finalCta.titleAccent}</em>{finalCta.titleEnd}
           </h2>
-          <a className="btn btn-ink" href={site.bookingUrl}>{finalCta.cta} →</a>
+          <BookingButton label={finalCta.cta} arrow />
         </div>
         <div className="final-meta mono">
           {finalCta.meta.map((m) => (
@@ -203,6 +212,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap">
         <Logo />
+        <a href={site.bookingUrl} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <span>© {new Date().getFullYear()} Akiral</span>
       </div>
