@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akiral — Conceitos de logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F3F0E8;--paper-2:#EAE6DB;--ink:#121212;--ink-2:#4A4740;--line:#D6D1C4;--blue:#2438FF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;padding:56px 32px 96px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:56px;letter-spacing:-.02em;line-height:1}
+  .sub{color:var(--ink-2);margin:12px 0 48px;max-width:60ch}
+  .concept{border-top:1px solid var(--ink);padding:32px 0 56px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:24px}
+  .head h2{font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .head p{color:var(--ink-2);max-width:62ch;font-size:15px}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  .row{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:16px}
+  .tile{border-radius:18px;min-height:220px;display:grid;place-items:center;position:relative}
+  .tile .mono{position:absolute;left:16px;top:14px}
+  .light{background:#fff;border:1px solid var(--line)}
+  .dark{background:var(--ink);color:var(--paper)}
+  .dark .mono{color:#8C887E}
+  .small{background:var(--paper-2);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:40px 24px 24px}
+  .favs{display:flex;align-items:end;gap:18px}
+  .tab{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 12px;font-size:12px;width:max-content}
+  .lockup{display:flex;align-items:center;gap:14px}
+  .wm{font-weight:600;font-size:44px;letter-spacing:-.035em;line-height:1}
+  .wm-sm{font-weight:600;font-size:19px;letter-spacing:-.02em}
+  /* conceito 3 — wordmark serifado */
+  .serif-wm{font-family:"Instrument Serif",serif;font-weight:400;font-size:72px;letter-spacing:-.02em;line-height:1}
+  .serif-wm .i{position:relative;display:inline-block}
+  .serif-wm .i b{position:absolute;left:50%;top:.1em;width:.17em;height:.17em;border-radius:50%;background:var(--blue);transform:translateX(-50%)}
+  .serif-sm{font-size:28px}
+  .rec{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;margin-left:10px;vertical-align:middle;letter-spacing:.02em}
+  @media(max-width:900px){.row{grid-template-columns:1fr}.head{flex-direction:column}}
+</style>
+</head>
+<body><div class="wrap">
+
+<span class="mono">Akiral · identidade</span>
+<h1 style="margin-top:12px">Quatro caminhos para o logo.</h1>
+<p class="sub">Todos seguem a direção Editorial: tinta, papel e um único azul. Cada conceito aparece em fundo claro, fundo escuro e em tamanho pequeno (ícone de aba e de app), que é onde logo fraco costuma quebrar.</p>
+
+<!-- ───────── 1 · Ápice ───────── -->
+<section class="concept">
+  <div class="head">
+    <div><span class="mono">01</span><h2>Ápice <span class="rec">recomendado</span></h2></div>
+    <p>Um "A" de dois traços em que a barra do meio vira um ponto azul: o agente de IA trabalhando no centro da estrutura. É forte, simples e fica legível até em 16 px.</p>
+  </div>
+  <div class="row">
+    <div class="tile light"><span class="mono">claro</span>
+      <div class="lockup">
+        <svg width="56" height="56" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="#121212" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" fill="#2438FF"/></svg>
+        <span class="wm">akiral</span>
+      </div>
+    </div>
+    <div class="tile dark"><span class="mono">escuro</span>
+      <div class="lockup">
+        <svg width="56" height="56" viewBox="0 0 40 40"><path d="M7 35 20 6l13 29" fill="none" stroke="#F3F0E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25.5" r="4.6" fill="#7F8CFF"/></svg>
+        <span class="wm">akiral</span>
+      </div>
+    </div>
+    <div class="tile small"><span class="mono">pequeno</span>
+      <div class="favs">
+        <svg width="64" height="64" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><path d="M11 31 20 11l9 20" fill="none" stroke="#F3F0E8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.4" r="3.4" fill="#7F8CFF"/></svg>
+        <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><path d="M11 31 20 11l9 20" fill="none" stroke="#F3F0E8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.4" r="3.4" fill="#7F8CFF"/></svg>
+        <svg width="16" height="16" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><path d="M11 31 20 11l9 20" fill="none" stroke="#F3F0E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.4" r="3.8" fill="#7F8CFF"/></svg>
+      </div>
+      <div class="tab"><svg width="14" height="14" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><path d="M11 31 20 11l9 20" fill="none" stroke="#F3F0E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.4" r="3.8" fill="#7F8CFF"/></svg>Akiral — IA que trabalha…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 2 · Dentro ───────── -->
+<section class="concept">
+  <div class="head">
+    <div><span class="mono">02</span><h2>Dentro</h2></div>
+    <p>Um anel (a sua operação) com um ponto azul do lado de dentro (a Akiral). Traduz literalmente a frase da capa, "IA que trabalha dentro da sua operação". É minimalista e lembra um botão de gravar, de "ligado".</p>
+  </div>
+  <div class="row">
+    <div class="tile light"><span class="mono">claro</span>
+      <div class="lockup">
+        <svg width="52" height="52" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15.5" fill="none" stroke="#121212" stroke-width="5"/><circle cx="24.5" cy="24.5" r="5.5" fill="#2438FF"/></svg>
+        <span class="wm">akiral</span>
+      </div>
+    </div>
+    <div class="tile dark"><span class="mono">escuro</span>
+      <div class="lockup">
+        <svg width="52" height="52" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15.5" fill="none" stroke="#F3F0E8" stroke-width="5"/><circle cx="24.5" cy="24.5" r="5.5" fill="#7F8CFF"/></svg>
+        <span class="wm">akiral</span>
+      </div>
+    </div>
+    <div class="tile small"><span class="mono">pequeno</span>
+      <div class="favs">
+        <svg width="64" height="64" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#F3F0E8" stroke-width="4"/><circle cx="23.2" cy="23.2" r="3.8" fill="#7F8CFF"/></svg>
+        <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#F3F0E8" stroke-width="4"/><circle cx="23.2" cy="23.2" r="3.8" fill="#7F8CFF"/></svg>
+        <svg width="16" height="16" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#F3F0E8" stroke-width="5"/><circle cx="23.2" cy="23.2" r="4.2" fill="#7F8CFF"/></svg>
+      </div>
+      <div class="tab"><svg width="14" height="14" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#F3F0E8" stroke-width="5"/><circle cx="23.2" cy="23.2" r="4.2" fill="#7F8CFF"/></svg>Akiral — IA que trabalha…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 3 · Editorial ───────── -->
+<section class="concept">
+  <div class="head">
+    <div><span class="mono">03</span><h2>Editorial</h2></div>
+    <p>Só a palavra, na mesma serifa dos títulos do site, com o pingo do "i" em azul. Tem cara de marca de consultoria ou revista. Como ícone pequeno vira um "a" serifado. É o mais elegante, mas o menos marcante como símbolo isolado.</p>
+  </div>
+  <div class="row">
+    <div class="tile light"><span class="mono">claro</span>
+      <span class="serif-wm">ak<span class="i">ı<b></b></span>ral</span>
+    </div>
+    <div class="tile dark"><span class="mono">escuro</span>
+      <span class="serif-wm" style="--blue:#7F8CFF">ak<span class="i">ı<b></b></span>ral</span>
+    </div>
+    <div class="tile small"><span class="mono">pequeno</span>
+      <div class="favs">
+        <svg width="64" height="64" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><text x="19" y="30" text-anchor="middle" font-family="Instrument Serif, serif" font-size="32" fill="#F3F0E8">a</text><circle cx="30" cy="27.5" r="2.6" fill="#7F8CFF"/></svg>
+        <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><text x="19" y="30" text-anchor="middle" font-family="Instrument Serif, serif" font-size="32" fill="#F3F0E8">a</text><circle cx="30" cy="27.5" r="2.6" fill="#7F8CFF"/></svg>
+        <svg width="16" height="16" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><text x="19" y="30" text-anchor="middle" font-family="Instrument Serif, serif" font-size="34" fill="#F3F0E8">a</text><circle cx="30" cy="27.5" r="3" fill="#7F8CFF"/></svg>
+      </div>
+      <div class="tab"><svg width="14" height="14" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><text x="19" y="30" text-anchor="middle" font-family="Instrument Serif, serif" font-size="34" fill="#F3F0E8">a</text><circle cx="30" cy="27.5" r="3" fill="#7F8CFF"/></svg>Akiral — IA que trabalha…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 4 · Monograma ───────── -->
+<section class="concept">
+  <div class="head">
+    <div><span class="mono">04</span><h2>Monograma</h2></div>
+    <p>Um "a" minúsculo geométrico: o anel em tinta e a haste em azul, como uma barra de progresso subindo. Conversa com o nome todo em minúsculas e funciona bem como ícone de app e foto de perfil.</p>
+  </div>
+  <div class="row">
+    <div class="tile light"><span class="mono">claro</span>
+      <div class="lockup">
+        <svg width="52" height="52" viewBox="0 0 40 40"><circle cx="17" cy="23" r="10.5" fill="none" stroke="#121212" stroke-width="5"/><rect x="28" y="8" width="5.5" height="27" rx="2.75" fill="#2438FF"/></svg>
+        <span class="wm">akiral</span>
+      </div>
+    </div>
+    <div class="tile dark"><span class="mono">escuro</span>
+      <div class="lockup">
+        <svg width="52" height="52" viewBox="0 0 40 40"><circle cx="17" cy="23" r="10.5" fill="none" stroke="#F3F0E8" stroke-width="5"/><rect x="28" y="8" width="5.5" height="27" rx="2.75" fill="#7F8CFF"/></svg>
+        <span class="wm">akiral</span>
+      </div>
+    </div>
+    <div class="tile small"><span class="mono">pequeno</span>
+      <div class="favs">
+        <svg width="64" height="64" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="18" cy="22.5" r="7" fill="none" stroke="#F3F0E8" stroke-width="3.6"/><rect x="26" y="11" width="4" height="18.5" rx="2" fill="#7F8CFF"/></svg>
+        <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="18" cy="22.5" r="7" fill="none" stroke="#F3F0E8" stroke-width="3.6"/><rect x="26" y="11" width="4" height="18.5" rx="2" fill="#7F8CFF"/></svg>
+        <svg width="16" height="16" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="18" cy="22.5" r="7" fill="none" stroke="#F3F0E8" stroke-width="4.4"/><rect x="26" y="11" width="4.6" height="18.5" rx="2.3" fill="#7F8CFF"/></svg>
+      </div>
+      <div class="tab"><svg width="14" height="14" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#121212"/><circle cx="18" cy="22.5" r="7" fill="none" stroke="#F3F0E8" stroke-width="4.4"/><rect x="26" y="11" width="4.6" height="18.5" rx="2.3" fill="#7F8CFF"/></svg>Akiral — IA que trabalha…</div>
+    </div>
+  </div>
+</section>
+
+</div></body>
+</html>
