@@ -13,7 +13,8 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | ✅ | 2026-11-29 |
 | P6 | Marco 4 (Visual Identity) aprovado com a paleta P1 | ✅ | 2026-11-29 |
 | P7 | Marco 5 (Design System) aprovado — tokens, componentes e `/sistema` (T4 ✅) | ✅ | 2026-11-29 |
-| P10 | Marco 8 (QA) concluído — Lighthouse móvel 96–98 / a11y 100 / BP 100 / SEO 100; correções em `08-qa.md` | 🟡 | 2026-11-29 |
+| P10 | Marco 8 (QA) aprovado — Lighthouse móvel 96–98 / a11y 100 / BP 100 / SEO 100; correções em `08-qa.md` | ✅ | 2026-11-29 |
+| P11 | Publicação autorizada pelo cliente: substituir o akiral.com antigo pelo novo site via GitHub → Hostinger | ✅ | 2026-11-29 |
 | T5 | Dois layouts raiz (`app/(pt)`, `app/(en)`) + `experimental.globalNotFound` para `<html lang>` correto | ✅ | 2026-11-29 |
 | T6 | Cabeçalhos de segurança em `next.config.ts`; CSP de scripts não aplicada para manter SSG | ✅ | 2026-11-29 |
 | P9 | Marco 7 (Design & Development) aprovado — `07-implementacao.md` | ✅ | 2026-11-29 |
