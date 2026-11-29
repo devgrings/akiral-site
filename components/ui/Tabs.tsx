@@ -5,8 +5,10 @@ import s from "./interactive.module.css";
 export type TabItem = { id: string; label: string; content: ReactNode };
 
 /** Abas acessíveis (WAI-ARIA): setas ←/→, Home/End, foco itinerante. */
-export function Tabs({ items, label, onDark = false }: { items: TabItem[]; label: string; onDark?: boolean }) {
-  const [active, setActive] = useState(0);
+export function Tabs({ items, label, onDark = false, index, onIndexChange }: { items: TabItem[]; label: string; onDark?: boolean; index?: number; onIndexChange?: (i: number) => void }) {
+  const [internal, setInternal] = useState(0);
+  const active = index ?? internal;
+  const setActive = (i: number) => { onIndexChange?.(i); if (index === undefined) setInternal(i); };
   const base = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 

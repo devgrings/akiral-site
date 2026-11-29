@@ -10,7 +10,7 @@
 .tab:focus-visible, .panel:focus-visible { outline: none; box-shadow: var(--ak-ring); }
 .onDark .tab { background: transparent; border-color: var(--ak-color-panel-border); color: var(--ak-color-on-panel-2); }
 .onDark .tab:hover { color: var(--ak-color-on-panel); }
-.onDark .tab[aria-selected="true"] { background: var(--ak-color-surface); border-color: var(--ak-color-surface); color: var(--ak-color-text); }
+.onDark .tab[aria-selected="true"] { background: var(--ak-color-surface); border-color: var(--ak-color-surface); color: var(--ak-color-panel); }
 .panel { border-radius: var(--ak-radius-sm); }
 
 /* ── Campo ─────────────────────────────── */

@@ -24,7 +24,8 @@
 .accent:hover { background: color-mix(in srgb, var(--ak-color-accent) 88%, black); }
 /* sobre painel escuro */
 .onDark.secondary { background: transparent; color: var(--ak-color-on-panel); border-color: var(--ak-color-panel-border); }
-.onDark.primary { background: var(--ak-color-surface); color: var(--ak-color-text); }
+.onDark.primary { background: var(--ak-color-surface); color: var(--ak-color-panel); }
+.onDark.primary:hover { background: var(--ak-neutral-50); }
 
 /* ── Link de texto ─────────────────────── */
 .link { color: var(--ak-color-accent-text); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--ak-dur-fast); }

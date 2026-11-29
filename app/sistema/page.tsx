@@ -144,8 +144,8 @@ export default function DesignSystem() {
 
           <h3 className={s.h3}>Molduras (captura real)</h3>
           <div className={s.devices}>
-            <BrowserFrame url="max-d5i.pages.dev" src="/cases/max-desktop.jpg" alt="Página inicial do site Max Estética Automotiva" width={722} height={451} />
-            <PhoneFrame src="/cases/max-mobile.jpg" alt="Versão mobile do site Max Estética Automotiva" width={433} height={394} />
+            <BrowserFrame url="max-d5i.pages.dev" src="/cases/max-desktop.jpg" alt="Página inicial do site Max Estética Automotiva" width={2880} height={1800} />
+            <PhoneFrame src="/cases/max-mobile.jpg" alt="Versão mobile do site Max Estética Automotiva" width={1000} height={2166} />
           </div>
 
           <h3 className={s.h3}>Abas (teclado: ← → Home End)</h3>

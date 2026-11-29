@@ -1,18 +1,16 @@
-import { Nav, Hero, Services, Process, Projects, Faq, FinalCta, Footer } from "@/components/Sections";
+import { HomePage } from "@/components/site/HomePage";
+import { getDictionary } from "@/content/dictionary";
+import { organizationJsonLd, pageMeta } from "@/lib/seo";
+import { routes } from "@/lib/i18n";
 
-export default function Home() {
+const t = getDictionary("pt");
+export const metadata = pageMeta({ locale: "pt", title: t.meta.homeTitle, description: t.meta.homeDescription, paths: routes.home });
+
+export default function Page() {
   return (
     <>
-      <Nav />
-      <main>
-        <Hero />
-        <Services />
-        <Process />
-        <Projects />
-        <Faq />
-        <FinalCta />
-      </main>
-      <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd("pt")) }} />
+      <HomePage locale="pt" />
     </>
   );
 }

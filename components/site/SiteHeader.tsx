@@ -1,0 +1,58 @@
+"use client";
+import { useEffect, useState } from "react";
+import { Button, Container } from "@/components/ui/primitives";
+import { Logo } from "./Logo";
+import type { Dictionary } from "@/content/dictionary";
+import { href, type Locale } from "@/lib/i18n";
+import { whatsappUrl } from "@/content/config";
+import s from "./layout.module.css";
+
+export function SiteHeader({ locale, nav, waMessage, altHref, current }: { locale: Locale; nav: Dictionary["nav"]; waMessage: string; altHref: string; current?: "work" | "about" | "contact" }) {
+  const [open, setOpen] = useState(false);
+  const t = { nav, contactCta: { waMessage } };
+  const home = href("home", locale);
+  const links = [
+    { key: "work", label: t.nav.work, to: href("work", locale) },
+    { key: "capabilities", label: t.nav.capabilities, to: `${home === "/" ? "" : home}/#competencias` },
+    { key: "approach", label: t.nav.approach, to: `${home === "/" ? "" : home}/#abordagem` },
+    { key: "about", label: t.nav.about, to: href("about", locale) },
+  ];
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className={s.header}>
+      <Container>
+        <div className={s.bar}>
+          <Logo href={home} />
+          <nav className={s.nav} aria-label={locale === "pt" ? "Principal" : "Main"}>
+            {links.map((l) => (
+              <a key={l.key} href={l.to} aria-current={current === l.key ? "page" : undefined}>{l.label}</a>
+            ))}
+          </nav>
+          <div className={s.actions}>
+            <a className={s.lang} href={altHref} hrefLang={locale === "pt" ? "en" : "pt-BR"} aria-label={t.nav.switchLabel}>{t.nav.switchTo}</a>
+            <span className={s.ctaDesktop}><Button href={href("contact", locale)} size="sm">{t.nav.cta}</Button></span>
+            <button className={s.menuBtn} aria-expanded={open} aria-controls="menu-movel" onClick={() => setOpen((v) => !v)}>
+              {open ? t.nav.close : t.nav.menu}
+            </button>
+          </div>
+        </div>
+        <div id="menu-movel" className={s.panel} hidden={!open}>
+          <ul>
+            {links.map((l) => <li key={l.key}><a href={l.to} onClick={() => setOpen(false)}>{l.label}</a></li>)}
+          </ul>
+          <div className={s.panelActions}>
+            <Button href={href("contact", locale)}>{t.nav.cta}</Button>
+            <Button href={whatsappUrl(t.contactCta.waMessage)} variant="secondary" external>WhatsApp</Button>
+          </div>
+        </div>
+      </Container>
+    </header>
+  );
+}

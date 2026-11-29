@@ -13,6 +13,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | ✅ | 2026-11-29 |
 | P6 | Marco 4 (Visual Identity) aprovado com a paleta P1 | ✅ | 2026-11-29 |
 | P7 | Marco 5 (Design System) aprovado — tokens, componentes e `/sistema` (T4 ✅) | ✅ | 2026-11-29 |
+| P9 | Marco 7 (Design & Development) implementado — `07-implementacao.md` | 🟡 | 2026-11-29 |
 | P8 | Marco 6 (Digital Architecture) aprovado — sitemap PT na raiz / EN em `/en`, ordem da home, modelo de caso, jornadas, SEO (`06-arquitetura.md`) | ✅ | 2026-11-29 |
 | P5 | Marco 3 aprovado: **Território B · Sistema Vivo como estrutura + toques do A · Caderno** (contenção tipográfica, anotações técnicas, legendas "fig.") — `explorations/territorios/` | ✅ | 2026-11-29 |
 
@@ -61,6 +62,18 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | T2 | Deploy via GitHub (`devgrings/akiral-site`, branch `main`) → Hostinger, conectado só no lançamento | ✅ | 2026-11-29 |
 | T3 | Agendamento de reuniões via Cal.com (coerente com os projetos de clientes) | 🟡 | 2026-11-29 |
 | T4 | Design system em código: tokens `--ak-*` (`app/styles/tokens.css`), componentes em `components/ui/`, documentação viva em `/sistema` (noindex, oculta em produção) — `05-design-system.md` | ✅ | 2026-11-29 |
+
+## Decisões para o Marco 7 (respondidas por recomendação, a pedido do cliente — 2026-11-29)
+
+| # | Decisão | Resposta aplicada | Status |
+|---|---|---|---|
+| D1 | Sitemap e ordem da home | Conforme `06-arquitetura.md` | ✅ |
+| D2 | Contexto dos casos | "Contexto" escrito só com informação pública dos próprios sites; "O que precisava mudar" **omitido** até haver relato do cliente | ✅ (⏳ relatos) |
+| D3 | Crédito do Discaaí | Apresentado como "Software · vendas por telefone", sem frase de autoria até confirmação | ✅ (⏳ crédito) |
+| D4 | Pessoas no Sobre | Seção pronta, exibida só quando houver nomes, papéis e fotos confirmados | ⏳ |
+| D5 | Formulário | Server Action pronta; envia via Resend se `RESEND_API_KEY`, `CONTACT_TO` e `CONTACT_FROM` existirem; sem configuração, orienta para WhatsApp | ✅ (⏳ provedor) |
+| D6 | Estatísticas de visita | Nenhuma por enquanto (sem cookies, sem banner) | ✅ |
+| D7 | Prazo de resposta | Não prometer | ✅ |
 
 ## Institucional (no lançamento público)
 
