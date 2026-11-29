@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akiral — Marco 6 · Wireframes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#ECECE8;color:#1B1D20;padding:48px 28px 80px;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto}
+.k{font:12px ui-monospace,monospace;color:#5F6368;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:38px;letter-spacing:-.03em;margin:6px 0 8px}
+.sub{color:#4A4D52;max-width:76ch;margin-bottom:36px}
+h2{font-size:22px;letter-spacing:-.02em;margin:48px 0 14px}
+.pair{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+.screen{background:#fff;border:1px solid #CFCFCA;border-radius:12px;padding:14px;display:grid;gap:10px}
+.screen.mobile{padding:10px;gap:8px}
+.b{background:#F1F1EE;border:1px dashed #B9B9B3;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#3D4045;position:relative}
+.b b{display:block;font-size:13px;color:#1B1D20;margin-bottom:3px}
+.b small{display:block;font:11px ui-monospace,monospace;color:#6A6D72;margin-top:4px}
+.dark{background:#2A2E33;border-color:#4A4F55;color:#C9CED6}.dark b{color:#fff}.dark small{color:#9AA2AD}
+.acc{border:1.5px solid #16C47F}
+.row{display:grid;gap:10px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c84{grid-template-columns:2fr 1fr}.c48{grid-template-columns:1fr 2fr}
+.h{min-height:70px}.hh{min-height:140px}.hhh{min-height:220px}
+.num{position:absolute;right:8px;top:6px;font:11px ui-monospace,monospace;color:#8A8D92}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#4A4D52;margin-bottom:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:#F1F1EE;border:1px dashed #B9B9B3}
+.legend .l2::before{background:#2A2E33;border-color:#4A4F55}
+.legend .l3::before{background:#fff;border:1.5px solid #16C47F}
+@media(max-width:900px){.pair,.c2,.c3,.c4,.c84,.c48{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<span class="k">Akiral · Marco 6 · Digital Architecture</span>
+<h1>Wireframes de baixa fidelidade.</h1>
+<p class="sub">Estrutura, hierarquia e ordem — sem estilo final. Desktop à esquerda, celular (375 px) à direita, porque a primeira visita deve acontecer no telefone. Especificação completa em <code>docs/brand/06-arquitetura.md</code>.</p>
+<div class="legend"><span>conteúdo</span><span class="l2">painel escuro</span><span class="l3">demonstração / ação de sistema</span></div>
+
+<h2>Home · /</h2>
+<div class="pair">
+  <div class="screen">
+    <div class="b"><b>Nav</b>Ápice akiral · Projetos · Competências · Abordagem · Sobre · PT/EN · [Converse conosco]</div>
+    <div class="row c2">
+      <div class="b hhh"><span class="num">1</span><b>Capa</b>Eyebrow "Engenharia digital aplicada"<br>H1 "Transformamos trabalho manual em sistemas."<br>Subtítulo · [Converse conosco] [Ver projetos]</div>
+      <div class="b hhh acc"><span class="num">1</span><b>Demonstração · Atendimento</b>mensagem → agente → agenda → registro<br>cartões + conexões + painel de execução · [▶ Executar]<small>selo "Demonstração"</small></div>
+    </div>
+    <div class="b dark hhh"><span class="num">2</span><b>Projetos selecionados #projetos</b>Abas: Max · Rotta · Clean Car · Discaaí<br>
+      <div class="row c84" style="margin-top:8px"><div class="b dark hh"><b>Desktop + celular (capturas reais)</b></div><div class="b dark hh"><b>Info</b>segmento · cidade · 3–4 recursos · [Estudo de caso] [Ver no ar]</div></div><small>link "Todos os projetos" → /projetos</small></div>
+    <div class="b"><span class="num">3</span><b>Competências #competencias</b>
+      <div class="row c3" style="margin-top:8px"><div class="b h"><b>Automação</b>carro-chefe → demo §4</div><div class="b h"><b>Plataformas e sites</b>→ agenda Clean Car</div><div class="b h"><b>Software sob medida</b>→ Discaaí</div></div><small>nota: IA aplicada dentro das frentes</small></div>
+    <div class="b acc hh"><span class="num">4</span><b>Em funcionamento #demonstracoes</b>Abas: Automação comercial · Integração<br>fluxo de nós + painel de execução · [▶ Executar]<small>selo "Demonstração"</small></div>
+    <div class="b"><span class="num">5</span><b>Abordagem #abordagem</b>
+      <div class="row c4" style="margin-top:8px"><div class="b">01 Entender<small>discovery · estratégia</small></div><div class="b">02 Projetar<small>arquitetura · design</small></div><div class="b">03 Construir<small>desenvolvimento · validação</small></div><div class="b">04 Evoluir<small>implementação · evolução</small></div></div></div>
+    <div class="row c48"><div class="b hh"><span class="num">6</span><b>Sobre (prévia)</b>manifesto em 3–4 linhas · [Conheça a Akiral]</div><div class="b hh"><span class="num">6</span><b>Pessoas</b>foto · nome · papel (×2–4)</div></div>
+    <div class="b dark h"><span class="num">7</span><b>Contato</b>"Vamos conversar sobre o seu processo." · [WhatsApp] [E-mail] [Agendar conversa]</div>
+    <div class="b"><span class="num">8</span><b>Rodapé</b>assinatura · navegação · canais · idioma · © · CNPJ</div>
+  </div>
+  <div class="screen mobile">
+    <div class="b"><b>Nav</b>Ápice · [☰] · [Conversar]</div>
+    <div class="b hh"><span class="num">1</span><b>Capa</b>H1 em 3–4 linhas · subtítulo · [Converse conosco] largura total</div>
+    <div class="b acc hh"><span class="num">1</span><b>Demo empilhada</b>cartões em sequência vertical · [▶ Executar]</div>
+    <div class="b dark hh"><span class="num">2</span><b>Projetos</b>abas roláveis horizontalmente · celular em destaque · info abaixo</div>
+    <div class="b h"><span class="num">3</span><b>Competências</b>3 blocos empilhados</div>
+    <div class="b acc h"><span class="num">4</span><b>Em funcionamento</b>passos em lista vertical estática</div>
+    <div class="b h"><span class="num">5</span><b>Abordagem</b>4 fases em lista</div>
+    <div class="b h"><span class="num">6</span><b>Sobre + pessoas</b>carrossel simples</div>
+    <div class="b dark h"><span class="num">7</span><b>Contato</b>WhatsApp primeiro</div>
+    <div class="b"><span class="num">8</span><b>Rodapé</b></div>
+  </div>
+</div>
+
+<h2>Estudo de caso · /projetos/[slug]</h2>
+<div class="pair">
+  <div class="screen">
+    <div class="b"><b>Nav</b></div>
+    <div class="row c84"><div class="b hh"><b>Cabeçalho</b>Caption "fig. 02 · cliente" · nome · segmento · cidade · ano<br>[Ver no ar] [Próximo projeto]</div><div class="b hh"><b>Ficha</b>tipo · stack · integrações</div></div>
+    <div class="b dark hhh"><b>Captura principal</b>BrowserFrame grande + PhoneFrame sobreposto</div>
+    <div class="row c48"><div class="b"><b>Contexto</b><small>pendente: texto de vocês</small></div><div class="b"><b>O que precisava mudar</b><small>pendente — omitido se não houver informação</small></div></div>
+    <div class="b hh"><b>O que construímos</b>recursos verificáveis, cada um com captura (grid 2 colunas)</div>
+    <div class="b acc h"><b>Como funciona</b>diagrama do fluxo principal (ex.: escolher horário → confirmação → remarcação)</div>
+    <div class="b h"><b>Tecnologias</b>lista com legenda mono</div>
+    <div class="b dark h"><b>Rodapé do caso</b>[Ver no ar] · próximo projeto · CTA contato</div>
+  </div>
+  <div class="screen mobile">
+    <div class="b"><b>Nav</b></div>
+    <div class="b h"><b>Cabeçalho</b>nome · ficha resumida · [Ver no ar]</div>
+    <div class="b dark hh"><b>Captura mobile primeiro</b></div>
+    <div class="b h"><b>Contexto / mudança</b></div>
+    <div class="b hh"><b>O que construímos</b>1 coluna</div>
+    <div class="b acc h"><b>Como funciona</b>lista vertical</div>
+    <div class="b h"><b>Tecnologias</b></div>
+    <div class="b dark h"><b>Próximo projeto</b></div>
+  </div>
+</div>
+
+<h2>Sobre · /sobre &nbsp;&nbsp;·&nbsp;&nbsp; Contato · /contato</h2>
+<div class="row c2">
+  <div class="screen">
+    <div class="b"><b>Nav</b></div>
+    <div class="b hh"><b>Manifesto</b>H1 + propósito · visão · missão (texto editorial, uma coluna larga)</div>
+    <div class="b h"><b>Princípios</b>"o que a Akiral nunca faz" em lista</div>
+    <div class="row c3"><div class="b h"><b>Pessoa</b>foto · nome · papel</div><div class="b h"><b>Pessoa</b></div><div class="b h"><b>Pessoa</b></div></div>
+    <div class="b h"><b>Como trabalhamos</b>→ /#abordagem · onde estamos</div>
+    <div class="b dark h"><b>Contato</b></div>
+  </div>
+  <div class="screen">
+    <div class="b"><b>Nav</b></div>
+    <div class="row c2">
+      <div class="b hhh"><b>Conversa</b>H1 "Vamos conversar sobre o seu processo."<br>canais: [WhatsApp] [E-mail] [Agendar conversa]<small>prazo de resposta: só se puder ser cumprido</small></div>
+      <div class="b hhh"><b>Formulário curto</b>nome · e-mail · empresa · mensagem<br>[Enviar]<small>Server Action · campo isca anti-spam · sem CAPTCHA</small></div>
+    </div>
+    <div class="b h"><b>Privacidade</b>aviso curto + link /privacidade</div>
+  </div>
+</div>
+</div></body>
+</html>

@@ -12,6 +12,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P3 | Marco 2 (Brand Strategy) aprovado — `02-estrategia-de-marca.md` | ✅ | 2026-11-29 |
 | P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | ✅ | 2026-11-29 |
 | P6 | Marco 4 (Visual Identity) aprovado com a paleta P1 | ✅ | 2026-11-29 |
+| P7 | Marco 5 (Design System) aprovado — tokens, componentes e `/sistema` (T4 ✅) | ✅ | 2026-11-29 |
 | P5 | Marco 3 aprovado: **Território B · Sistema Vivo como estrutura + toques do A · Caderno** (contenção tipográfica, anotações técnicas, legendas "fig.") — `explorations/territorios/` | ✅ | 2026-11-29 |
 
 ## Estratégia
@@ -58,7 +59,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | T1 | Manter Next.js (App Router) — sem migração; hospedagem Node na Hostinger | ✅ | 2026-11-29 |
 | T2 | Deploy via GitHub (`devgrings/akiral-site`, branch `main`) → Hostinger, conectado só no lançamento | ✅ | 2026-11-29 |
 | T3 | Agendamento de reuniões via Cal.com (coerente com os projetos de clientes) | 🟡 | 2026-11-29 |
-| T4 | Design system em código: tokens `--ak-*` (`app/styles/tokens.css`), componentes em `components/ui/`, documentação viva em `/sistema` (noindex, oculta em produção) — `05-design-system.md` | 🟡 | 2026-11-29 |
+| T4 | Design system em código: tokens `--ak-*` (`app/styles/tokens.css`), componentes em `components/ui/`, documentação viva em `/sistema` (noindex, oculta em produção) — `05-design-system.md` | ✅ | 2026-11-29 |
 
 ## Institucional (no lançamento público)
 
