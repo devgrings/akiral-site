@@ -101,13 +101,13 @@ export const site = {
     title: "O que já colocamos no ar.",
     // Case em destaque: aparece grande, acima dos demais.
     featured: {
-      name: "Wizzisaunas",
-      kind: "Site institucional · Vendas B2B",
-      market: "Estados Unidos",
-      text: "Site da Wizzisaunas, marca americana de saunas infravermelhas. Reúne catálogo de modelos, programa de revenda e dropshipping, pedidos de orçamento e blog, tudo em inglês e voltado a captar revendedores.",
-      highlights: ["Catálogo de produtos", "Captação de revendedores", "Pedidos de orçamento", "Blog e SEO"],
-      url: "https://wizzisaunas.com",
-      image: "/cases/wizzisaunas.jpg",
+      name: "Discaaí",
+      kind: "Produto SaaS · Vendas por telefone",
+      market: "Brasil",
+      text: "Plataforma para times de vendas que vivem de ligação. Importa a planilha de contatos, organiza uma fila inteligente, liga e manda WhatsApp em um clique e mostra num painel quanto cada ligação trouxe de receita.",
+      highlights: ["Fila inteligente de ligações", "WhatsApp em um clique", "Importação de planilhas", "Painel de receita"],
+      url: "https://discaai.arthur-renck3x.workers.dev/",
+      image: "/cases/discaai.jpg",
     },
     items: [
       {

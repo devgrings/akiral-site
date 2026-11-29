@@ -123,7 +123,7 @@ export function Process() {
 
 function FeaturedCase() {
   const f = site.projects.featured;
-  const host = f.url.replace(/^https?:\/\//, "");
+  const host = f.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
     <a className="featured" href={f.url} target="_blank" rel="noopener">
       <div className="featured-info">
