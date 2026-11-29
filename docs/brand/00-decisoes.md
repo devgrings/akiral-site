@@ -15,6 +15,9 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P7 | Marco 5 (Design System) aprovado — tokens, componentes e `/sistema` (T4 ✅) | ✅ | 2026-11-29 |
 | P10 | Marco 8 (QA) aprovado — Lighthouse móvel 96–98 / a11y 100 / BP 100 / SEO 100; correções em `08-qa.md` | ✅ | 2026-11-29 |
 | P11 | Publicação autorizada pelo cliente: substituir o akiral.com antigo pelo novo site via GitHub → Hostinger | ✅ | 2026-11-29 |
+| P12 | **Site publicado** em akiral.com (deploy `6a4cd98`, Node 22, auto-deploy de `devgrings/akiral-site` main). Conta GitHub da Hostinger trocada de devHoff para devgrings por decisão do cliente | ✅ | 2026-11-29 |
+| T7 | Build compatível com a Hostinger (glibc antiga, sem SWC nativo): `next.config.mjs` + `next build --webpack`; tokens de fonte com nomes de família diretos | ✅ | 2026-11-29 |
+| A2 | Efeito da troca de conta: **sulmotor.com ficou sem provedor Git** (site no ar, deploy automático do `devHoff/sulmotors` desligado). Reconectar exige ação do Arthur | ⏳ | 2026-11-29 |
 | T5 | Dois layouts raiz (`app/(pt)`, `app/(en)`) + `experimental.globalNotFound` para `<html lang>` correto | ✅ | 2026-11-29 |
 | T6 | Cabeçalhos de segurança em `next.config.ts`; CSP de scripts não aplicada para manter SSG | ✅ | 2026-11-29 |
 | P9 | Marco 7 (Design & Development) aprovado — `07-implementacao.md` | ✅ | 2026-11-29 |
@@ -92,4 +95,4 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 
 | # | Item | Status |
 |---|---|---|
-| A1 | Remover depoimentos e métricas falsas imediatamente | ✅ aprovado · ⏳ bloqueado: a versão no ar não corresponde a nenhuma branch do repositório `devgrings/Akiral-s-Software` (provável upload manual). Requer verificar no hPanel como o site é publicado. |
+| A1 | Remover depoimentos e métricas falsas imediatamente | ✅ resolvido com a publicação do novo site (o antigo vinha de `devHoff/gensite`) |
