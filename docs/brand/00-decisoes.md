@@ -11,6 +11,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P2 | Marco 1 (Discovery & Audit) aprovado | ✅ | 2026-11-29 |
 | P3 | Marco 2 (Brand Strategy) aprovado — `02-estrategia-de-marca.md` | ✅ | 2026-11-29 |
 | P4 | Marco 3 explora três territórios **dentro da base Editorial aprovada (I1)**, variando a expressão da camada de sistemas, cor e tipografia | ✅ | 2026-11-29 |
+| P6 | Marco 4 (Visual Identity) aprovado com a paleta P1 | ✅ | 2026-11-29 |
 | P5 | Marco 3 aprovado: **Território B · Sistema Vivo como estrutura + toques do A · Caderno** (contenção tipográfica, anotações técnicas, legendas "fig.") — `explorations/territorios/` | ✅ | 2026-11-29 |
 
 ## Estratégia
@@ -46,7 +47,9 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | I2 | Símbolo: **Ápice** (A de dois traços, ponto como barra). Cor final do ponto depende da paleta (Marco 4) | ✅ | 2026-11-29 |
 | I3 | Tipografia **pode ser licenciada** (não limitada a Google Fonts) | ✅ | 2026-11-29 |
 | I4 | Violeta/lavanda não serão cor principal (clichê de IA, contraste ruim, sobreposição com a Automa) | 🟡 | 2026-11-29 |
-| I5 | Paleta e tipografia definitivas | ⏳ Marco 4 | — |
+| I5 | Paleta definitiva: **P1 · Grafite & Sinal** (fundo #F7F7F4, texto #111418, painel #1B2026, sinal #16C47F / #0B7A4F) — `04-identidade-visual.md` | ✅ | 2026-11-29 |
+| I6 | Tipografia: ABC Diatype + GT Super Italic + ABC Diatype Mono (licenciadas); substitutas Geist, Source Serif 4 Italic, Geist Mono até a compra | ✅ (⏳ orçamento das licenças) | 2026-11-29 |
+| I7 | Linguagem gráfica: cartão de sistema, conexão com fluxo, ponto de status, selo "Demonstração", legenda "fig.", grid 12 colunas, moldura de dispositivo | ✅ | 2026-11-29 |
 
 ## Técnica
 
@@ -55,6 +58,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | T1 | Manter Next.js (App Router) — sem migração; hospedagem Node na Hostinger | ✅ | 2026-11-29 |
 | T2 | Deploy via GitHub (`devgrings/akiral-site`, branch `main`) → Hostinger, conectado só no lançamento | ✅ | 2026-11-29 |
 | T3 | Agendamento de reuniões via Cal.com (coerente com os projetos de clientes) | 🟡 | 2026-11-29 |
+| T4 | Design system em código: tokens `--ak-*` (`app/styles/tokens.css`), componentes em `components/ui/`, documentação viva em `/sistema` (noindex, oculta em produção) — `05-design-system.md` | 🟡 | 2026-11-29 |
 
 ## Institucional (no lançamento público)
 

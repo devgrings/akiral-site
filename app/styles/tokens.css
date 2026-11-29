@@ -1,0 +1,130 @@
+/* ─────────────────────────────────────────────────────────────
+   Akiral · Design tokens  (Marco 5)
+   Paleta P1 · Grafite & Sinal — decisões em docs/brand/00-decisoes.md
+   Prefixo --ak- para não colidir com estilos legados.
+   Camadas: primitivos → semânticos. Componentes usam só semânticos.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Primitivos de cor ───────────────────────────── */
+  --ak-neutral-0: #ffffff;
+  --ak-neutral-25: #f7f7f4;
+  --ak-neutral-50: #efefeb;
+  --ak-neutral-100: #e3e4e0;
+  --ak-neutral-200: #c9ccc6;
+  --ak-neutral-400: #8b929c;
+  --ak-neutral-500: #666d76;
+  --ak-neutral-600: #4d545e;
+  --ak-neutral-700: #2a3038;
+  --ak-neutral-800: #1b2026;
+  --ak-neutral-900: #111418;
+
+  --ak-signal-100: #d4f6e7;
+  --ak-signal-500: #16c47f;
+  --ak-signal-700: #0b7a4f;
+  --ak-signal-950: #062a1b;
+
+  --ak-red-600: #b42318;
+
+  /* ── Cores semânticas ────────────────────────────── */
+  --ak-color-bg: var(--ak-neutral-25);
+  --ak-color-surface: var(--ak-neutral-0);
+  --ak-color-surface-sunken: var(--ak-neutral-50);
+  --ak-color-text: var(--ak-neutral-900);          /* 17,2:1 no bg */
+  --ak-color-text-2: var(--ak-neutral-600);        /* 7,1:1 */
+  --ak-color-text-3: var(--ak-neutral-500);        /* 4,9:1 — só ≥ 14px */
+  --ak-color-border: var(--ak-neutral-100);
+  --ak-color-border-strong: var(--ak-neutral-200);
+
+  --ak-color-panel: var(--ak-neutral-900);
+  --ak-color-panel-2: var(--ak-neutral-800);
+  --ak-color-panel-border: var(--ak-neutral-700);
+  --ak-color-on-panel: #e9ecef;
+  --ak-color-on-panel-2: #9aa2ad;
+
+  --ak-color-accent: var(--ak-signal-500);         /* fundos, status, sobre painel (7,2:1) */
+  --ak-color-accent-text: var(--ak-signal-700);    /* texto/links sobre claro (5,0:1) */
+  --ak-color-on-accent: var(--ak-signal-950);      /* texto sobre accent (6,8:1) */
+  --ak-color-accent-subtle: color-mix(in srgb, var(--ak-signal-500) 14%, transparent);
+
+  --ak-color-danger: var(--ak-red-600);
+  --ak-color-focus: var(--ak-signal-700);
+
+  /* ── Tipografia ──────────────────────────────────── */
+  --ak-font-sans: var(--font-ak-sans), "Geist", system-ui, sans-serif;
+  --ak-font-serif: var(--font-ak-serif), "Source Serif 4", Georgia, serif;
+  --ak-font-mono: var(--font-ak-mono), "Geist Mono", ui-monospace, monospace;
+
+  /* escala fluida 375 → 1440 px */
+  --ak-text-display: clamp(3.25rem, 2.45rem + 3.4vw, 5.5rem);   /* 52 → 88 */
+  --ak-text-h1: clamp(2.5rem, 1.97rem + 2.25vw, 4rem);          /* 40 → 64 */
+  --ak-text-h2: clamp(2rem, 1.74rem + 1.13vw, 2.75rem);         /* 32 → 44 */
+  --ak-text-h3: clamp(1.375rem, 1.24rem + 0.56vw, 1.75rem);     /* 22 → 28 */
+  --ak-text-lead: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);   /* 18 → 20 */
+  --ak-text-body: 1rem;
+  --ak-text-small: 0.875rem;
+  --ak-text-mono: 0.75rem;
+
+  --ak-leading-tight: 1;
+  --ak-leading-snug: 1.15;
+  --ak-leading-body: 1.6;
+  --ak-tracking-display: -0.05em;
+  --ak-tracking-heading: -0.04em;
+  --ak-tracking-mono: 0.01em;
+  --ak-measure: 68ch;
+
+  /* ── Espaçamento (base 4px) ──────────────────────── */
+  --ak-space-1: 0.25rem;
+  --ak-space-2: 0.5rem;
+  --ak-space-3: 0.75rem;
+  --ak-space-4: 1rem;
+  --ak-space-5: 1.25rem;
+  --ak-space-6: 1.5rem;
+  --ak-space-8: 2rem;
+  --ak-space-10: 2.5rem;
+  --ak-space-12: 3rem;
+  --ak-space-16: 4rem;
+  --ak-space-20: 5rem;
+  --ak-space-24: 6rem;
+  --ak-space-section: clamp(5rem, 3.6rem + 6vw, 8rem);
+
+  /* ── Layout ──────────────────────────────────────── */
+  --ak-container: 1240px;
+  --ak-gutter: clamp(1.25rem, 0.8rem + 1.9vw, 2.5rem);
+  --ak-grid-gap: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  /* breakpoints (documentação; media queries usam valores literais): 640 · 900 · 1200 */
+
+  /* ── Forma ───────────────────────────────────────── */
+  --ak-radius-xs: 6px;
+  --ak-radius-sm: 8px;
+  --ak-radius-md: 10px;
+  --ak-radius-lg: 14px;
+  --ak-radius-xl: 20px;
+  --ak-radius-pill: 999px;
+
+  --ak-shadow-1: 0 1px 2px rgb(17 20 24 / 0.05);
+  --ak-shadow-2: 0 1px 2px rgb(17 20 24 / 0.04), 0 24px 48px -24px rgb(17 20 24 / 0.25);
+  --ak-shadow-3: 0 40px 80px -30px rgb(0 0 0 / 0.55);
+  --ak-ring: 0 0 0 2px var(--ak-color-bg), 0 0 0 4px var(--ak-color-focus);
+
+  /* ── Movimento ───────────────────────────────────── */
+  --ak-dur-fast: 150ms;
+  --ak-dur-base: 250ms;
+  --ak-dur-slow: 500ms;
+  --ak-dur-flow: 1000ms;
+  --ak-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ak-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── Camadas ─────────────────────────────────────── */
+  --ak-z-nav: 50;
+  --ak-z-overlay: 80;
+  --ak-z-toast: 90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ak-dur-fast: 0ms;
+    --ak-dur-base: 0ms;
+    --ak-dur-slow: 0ms;
+  }
+}
