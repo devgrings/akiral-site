@@ -99,6 +99,16 @@ export const site = {
   projects: {
     label: "03 — Projetos",
     title: "O que já colocamos no ar.",
+    // Case em destaque: aparece grande, acima dos demais.
+    featured: {
+      name: "Wizzisaunas",
+      kind: "Site institucional · Vendas B2B",
+      market: "Estados Unidos",
+      text: "Site da Wizzisaunas, marca americana de saunas infravermelhas. Reúne catálogo de modelos, programa de revenda e dropshipping, pedidos de orçamento e blog, tudo em inglês e voltado a captar revendedores.",
+      highlights: ["Catálogo de produtos", "Captação de revendedores", "Pedidos de orçamento", "Blog e SEO"],
+      url: "https://wizzisaunas.com",
+      image: "/cases/wizzisaunas.jpg",
+    },
     items: [
       {
         name: "SulMotor",

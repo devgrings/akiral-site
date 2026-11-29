@@ -121,6 +121,31 @@ export function Process() {
   );
 }
 
+function FeaturedCase() {
+  const f = site.projects.featured;
+  const host = f.url.replace(/^https?:\/\//, "");
+  return (
+    <a className="featured" href={f.url} target="_blank" rel="noopener">
+      <div className="featured-info">
+        <span className="featured-badge mono"><span className="dot" />Destaque</span>
+        <h3>{f.name}</h3>
+        <span className="mono">{f.kind} · {f.market}</span>
+        <p>{f.text}</p>
+        <ul>{f.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+        <span className="featured-link">Ver o site no ar ↗</span>
+      </div>
+      <div className="browser">
+        <div className="browser-bar">
+          <i /><i /><i />
+          <span>{host}</span>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={f.image} alt={`Página inicial do site ${f.name}`} width={800} height={499} loading="lazy" />
+      </div>
+    </a>
+  );
+}
+
 export function Projects() {
   const { projects } = site;
   const showPlaceholder = projects.items.length % 2 === 1;
@@ -128,6 +153,7 @@ export function Projects() {
     <section className="section" id="projetos">
       <div className="wrap">
         <SectionHead label={projects.label} title={projects.title} />
+        <FeaturedCase />
         <div className="cases">
           {projects.items.map((p) => {
             const body = (

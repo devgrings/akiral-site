@@ -101,6 +101,26 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 
 .step h3 { font-size: 22px; font-weight: 600; margin: auto 0 10px; }
 .step p { color: var(--ink-2); }
 
+.featured {
+  display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center;
+  background: var(--ink); color: var(--paper); border-radius: 24px; padding: 48px;
+  margin-bottom: 24px; transition: transform 0.2s;
+}
+.featured:hover { transform: translateY(-3px); }
+.featured-badge { display: inline-flex; gap: 8px; align-items: center; color: var(--accent-soft); margin-bottom: 20px; }
+.featured h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -0.015em; margin-bottom: 14px; }
+.featured .mono { color: #9a968c; }
+.featured p { color: #c9c5bb; margin: 20px 0 24px; max-width: 46ch; }
+.featured ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.featured li { border: 1px solid #3a3933; border-radius: 999px; padding: 4px 12px; font-size: 13px; color: #d9d5cb; }
+.featured-link { font-weight: 500; border-bottom: 1px solid var(--accent-soft); padding-bottom: 2px; }
+.featured:hover .featured-link { color: var(--accent-soft); }
+.browser { border-radius: 12px; overflow: hidden; background: #1f1e1b; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #2c2b27; }
+.browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3933; }
+.browser-bar span { margin-left: 12px; font-family: var(--mono); font-size: 11px; color: #8c887e; }
+.browser img { display: block; width: 100%; height: auto; }
+
 .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .case { border: 1px solid var(--ink); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
 a.case:hover { transform: translateY(-3px); }
@@ -150,6 +170,8 @@ a.case:hover { transform: translateY(-3px); }
   .sec-head { gap: 16px; margin-bottom: 40px; }
   .section { padding: 80px 0; }
   .services, .steps { grid-template-columns: 1fr; }
+  .featured { grid-template-columns: 1fr; gap: 32px; padding: 28px; }
+  .featured .browser { order: -1; }
   .svc, .svc + .svc { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .step { min-height: 220px; }
   .nav-links { display: none; }
