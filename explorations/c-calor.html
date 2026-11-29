@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akiral — Direção C · Calor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#FBF3E7; --sand-2:#F3E6D2; --green:#0F3B2E; --green-2:#1C5443; --terra:#E4572E; --sun:#F6B841;
+    --ink:#1D1A16; --ink-2:#5C554B;
+    --display:"Bricolage Grotesque", system-ui, sans-serif; --body:"DM Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--sand);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.03em;color:var(--green)}
+  .logo-mark{width:28px;height:28px;border-radius:9px;background:var(--terra);position:relative}
+  .logo-mark::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--sand);right:5px;top:5px}
+  .links{display:flex;gap:6px;background:#fff;padding:6px;border-radius:999px;font-weight:500;font-size:15px}
+  .links a{padding:8px 16px;border-radius:999px}
+  .links a:hover{background:var(--sand-2)}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-terra{background:var(--terra);color:#fff}
+  .btn-green{background:var(--green);color:var(--sand)}
+  .btn-soft{background:#fff;color:var(--green)}
+
+  .hero{margin:8px 28px 0;background:var(--green);color:var(--sand);border-radius:36px;overflow:hidden;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:88px;padding-bottom:88px}
+  .pill{display:inline-block;background:var(--green-2);color:var(--sun);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,6.8vw,96px);line-height:.95;letter-spacing:-.045em;margin-top:24px}
+  h1 em{font-style:normal;color:var(--sun)}
+  .lede{margin-top:24px;font-size:20px;color:#CFE0D7;max-width:36ch}
+  .cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+  .blob{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--terra);right:-120px;bottom:-180px;opacity:.9}
+
+  .chat{position:relative;z-index:1;background:var(--sand);color:var(--ink);border-radius:28px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);transform:rotate(1.5deg)}
+  .chat-top{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--sand-2);margin-bottom:14px}
+  .av{width:38px;height:38px;border-radius:50%;background:var(--terra);display:grid;place-items:center;color:#fff;font-weight:700;font-family:var(--display)}
+  .chat-top b{display:block;font-size:15px}.chat-top small{color:var(--ink-2);font-size:12px}
+  .msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:14.5px;margin-bottom:8px;line-height:1.45}
+  .in{background:#fff;border-bottom-left-radius:6px}
+  .out{background:var(--green);color:var(--sand);margin-left:auto;border-bottom-right-radius:6px}
+  .chat-note{font-size:11px;color:var(--ink-2);text-align:center;margin-top:8px}
+
+  section{padding:112px 0}
+  .kicker{font-weight:600;color:var(--terra);font-size:15px}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,4.8vw,64px);line-height:1;letter-spacing:-.04em;margin-top:12px;max-width:16ch;color:var(--green)}
+  .sh{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:56px}
+  .sh p{max-width:36ch;color:var(--ink-2)}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tile{border-radius:28px;padding:36px 32px;min-height:340px;display:flex;flex-direction:column}
+  .tile:nth-child(1){background:var(--sun)}
+  .tile:nth-child(2){background:#fff}
+  .tile:nth-child(3){background:var(--terra);color:#fff}
+  .tile .big{font-family:var(--display);font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .tile h3{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:auto 0 12px}
+  .tile p{opacity:.85}
+
+  .how{background:var(--sand-2);border-radius:36px;margin:0 28px}
+  .rows{display:grid;gap:12px}
+  .row{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:32px;align-items:center;background:var(--sand);border-radius:24px;padding:28px 32px}
+  .row .num{font-family:var(--display);font-weight:800;font-size:56px;color:var(--terra);letter-spacing:-.04em;line-height:1}
+  .row h3{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--green)}
+  .row p{color:var(--ink-2)}
+
+  .work{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .w{border-radius:28px;overflow:hidden;background:#fff}
+  .w .img{aspect-ratio:16/10;background:var(--green);display:grid;place-items:center;color:var(--sun);font-family:var(--display);font-weight:800;font-size:52px;letter-spacing:-.04em}
+  .w .body{padding:24px 28px 28px}
+  .w h3{font-family:var(--display);font-size:24px;font-weight:700}
+  .w p{color:var(--ink-2)}
+  .w.todo{background:transparent;border:2px dashed #D9C9B0;display:grid;place-items:center;text-align:center;padding:32px;color:var(--ink-2)}
+
+  .final{margin:0 28px 28px;background:var(--terra);color:#fff;border-radius:36px;padding:96px 0;text-align:center}
+  .final h2{color:#fff;margin:0 auto;max-width:15ch;font-size:clamp(44px,6vw,84px)}
+  .final p{margin:20px auto 36px;max-width:40ch;opacity:.9}
+
+  footer .wrap{display:flex;justify-content:space-between;padding-bottom:40px;color:var(--ink-2);font-size:14px}
+
+  @media (max-width:900px){.hero .wrap,.work{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}.links{display:none}.sh{flex-direction:column;align-items:start}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><span class="logo-mark"></span>akiral</a>
+  <div class="links"><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#projetos">Projetos</a></div>
+  <a class="btn btn-green" href="#contato">Conversar</a>
+</div></nav>
+
+<header class="hero">
+  <div class="blob"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill">IA para empresas brasileiras</span>
+      <h1>Menos planilha. <em>Mais cliente.</em></h1>
+      <p class="lede">A Akiral coloca agentes de IA para atender, vender e organizar a rotina da sua empresa, no WhatsApp e nos sistemas que você já usa.</p>
+      <div class="cta"><a class="btn btn-terra" href="#contato">Quero um diagnóstico →</a><a class="btn btn-soft" href="#como">Como funciona</a></div>
+    </div>
+    <div class="chat" aria-label="Exemplo ilustrativo de conversa com um agente de IA no WhatsApp">
+      <div class="chat-top"><div class="av">A</div><div><b>Atendimento · Sua empresa</b><small>agente de IA · online</small></div></div>
+      <div class="msg in">Oi! Vocês atendem sábado? Queria marcar um horário.</div>
+      <div class="msg out">Oi, Marina! Atendemos sim, das 9h às 13h. Tenho 9h30 ou 11h livres neste sábado. Qual fica melhor?</div>
+      <div class="msg in">11h perfeito</div>
+      <div class="msg out">Pronto, agendado para sábado às 11h ✅ Te mando um lembrete na sexta.</div>
+      <div class="chat-note">exemplo ilustrativo</div>
+    </div>
+  </div>
+</header>
+
+<section id="servicos"><div class="wrap">
+  <div class="sh"><div><span class="kicker">O que fazemos</span><h2>IA no dia a dia, não em apresentação.</h2></div><p>Soluções sob medida, feitas para o jeito que sua empresa já trabalha.</p></div>
+  <div class="tiles">
+    <div class="tile"><span class="big">💬</span><h3>Atendimento e vendas no WhatsApp</h3><p>Um agente que responde na hora, qualifica o cliente e marca o horário.</p></div>
+    <div class="tile"><span class="big">⚙️</span><h3>Rotina no automático</h3><p>Cobranças, cadastros e relatórios rodando sozinhos, sem copiar e colar.</p></div>
+    <div class="tile"><span class="big">🧩</span><h3>Sistemas do seu jeito</h3><p>Sites, painéis e plataformas construídos para o seu negócio.</p></div>
+  </div>
+</div></section>
+
+<section class="how" id="como"><div class="wrap">
+  <div class="sh"><div><span class="kicker">Como funciona</span><h2>Simples assim.</h2></div></div>
+  <div class="rows">
+    <div class="row"><span class="num">01</span><h3>A gente conversa</h3><p>Você conta como funciona sua rotina. A gente aponta onde a IA ajuda e onde não vale a pena.</p></div>
+    <div class="row"><span class="num">02</span><h3>A gente constrói</h3><p>Montamos a solução ligada às suas ferramentas, e você acompanha e aprova cada etapa.</p></div>
+    <div class="row"><span class="num">03</span><h3>A gente cuida</h3><p>Depois de ir para o ar, seguimos medindo e ajustando. Você não fica sozinho.</p></div>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <div class="sh"><div><span class="kicker">Projetos</span><h2>Feito pela Akiral.</h2></div></div>
+  <div class="work">
+    <article class="w"><div class="img">SulMotor</div><div class="body"><h3>SulMotor</h3><p>Marketplace de revenda de carros.</p></div></article>
+    <article class="w todo"><div><b>Próximo case</b><br>Entra aqui quando você confirmar os projetos reais.</div></article>
+  </div>
+</div></section>
+
+<section class="final" id="contato"><div class="wrap">
+  <h2>Bora ver o que dá pra automatizar?</h2>
+  <p>Uma conversa de 30 minutos, online e sem custo. Você sai com um plano, mesmo que não feche com a gente.</p>
+  <a class="btn btn-green" href="#">Agendar conversa →</a>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#"><span class="logo-mark"></span>akiral</a><span>© 2026 Akiral</span></div></footer>
+
+</body>
+</html>

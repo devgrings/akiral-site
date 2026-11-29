@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akiral — Direção A · Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E8; --paper-2:#EAE6DB; --ink:#121212; --ink-2:#4A4740; --line:#D6D1C4;
+    --accent:#2438FF; --accent-ink:#fff;
+    --serif:"Instrument Serif", Georgia, serif;
+    --sans:"Inter Tight", system-ui, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.02em}
+  .logo-mark{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative}
+  .logo-mark::after{content:"";position:absolute;inset:6px 6px 6px 11px;background:var(--accent);border-radius:0 8px 8px 0}
+  .links{display:flex;gap:32px;font-size:15px;color:var(--ink-2)}
+  .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .15s,background .15s}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ink:hover{background:var(--accent)}
+  .btn-line{border:1px solid var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  .hero{padding:96px 0 72px;display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:end}
+  .eyebrow{color:var(--ink-2);display:flex;gap:10px;align-items:center;margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,7.4vw,104px);line-height:.95;letter-spacing:-.02em}
+  h1 em{color:var(--accent)}
+  .lede{margin-top:32px;font-size:20px;color:var(--ink-2);max-width:34ch}
+  .cta-row{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+
+  .log{background:var(--ink);color:#E9E6DD;border-radius:16px;padding:22px;font-family:var(--mono);font-size:12.5px;line-height:1.9;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+  .log-head{display:flex;justify-content:space-between;color:#8C887E;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #2A2925}
+  .log .ok{color:#8BE28B}.log .ag{color:#9AA4FF}.log .t{color:#6E6B63}
+  .log-note{margin-top:12px;color:#6E6B63;font-size:11px}
+
+  /* sections */
+  section{padding:112px 0;border-top:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-bottom:64px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.015em;max-width:18ch}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+  .svc{padding:32px 32px 40px 0;border-right:1px solid var(--line)}
+  .svc + .svc{padding-left:32px}
+  .svc:last-child{border-right:0}
+  .svc h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:20px 0 12px}
+  .svc p{color:var(--ink-2)}
+  .svc ul{list-style:none;margin-top:20px;display:grid;gap:8px;font-size:15px}
+  .svc li::before{content:"→ ";color:var(--accent)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:var(--paper-2);border-radius:20px;padding:32px;min-height:300px;display:flex;flex-direction:column}
+  .step .n{font-family:var(--serif);font-size:72px;line-height:1;color:var(--accent)}
+  .step h3{font-size:22px;font-weight:600;margin:auto 0 10px}
+  .step p{color:var(--ink-2)}
+
+  .case{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .case-card{border:1px solid var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .case-visual{aspect-ratio:16/10;background:linear-gradient(135deg,#1B1B1B,#2C2C2C);display:grid;place-items:center;color:#F3F0E8;font-family:var(--serif);font-size:56px;letter-spacing:-.01em}
+  .case-body{padding:28px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+  .case-body h3{font-size:24px;font-weight:600}
+  .case-body p{color:var(--ink-2)}
+  .case-card.empty{border-style:dashed;border-color:var(--line)}
+  .case-card.empty .case-visual{background:var(--paper-2);color:var(--ink-2);font-size:28px}
+
+  .final{background:var(--ink);color:var(--paper);border-top:0}
+  .final h2{font-size:clamp(48px,6.4vw,92px);max-width:16ch}
+  .final h2 em{color:#8E9BFF}
+  .final .row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+  .final .btn-ink{background:var(--paper);color:var(--ink)}
+  .final .btn-ink:hover{background:var(--accent);color:#fff}
+  .final .meta{display:flex;gap:40px;margin-top:64px;padding-top:24px;border-top:1px solid #2C2B27;color:#9A968C}
+  .final .meta b{display:block;color:var(--paper);font-weight:500;margin-top:6px;font-size:15px;text-transform:none;letter-spacing:0;font-family:var(--sans)}
+
+  footer{background:var(--ink);color:#8C887E;font-size:14px;padding:32px 0 40px;border-top:1px solid #2C2B27}
+  footer .wrap{display:flex;justify-content:space-between}
+  footer .logo{color:var(--paper)}
+
+  @media (max-width:900px){
+    .hero,.sec-head,.case{grid-template-columns:1fr}
+    .services,.steps{grid-template-columns:1fr}
+    .svc,.svc + .svc{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}
+    .links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><span class="logo-mark"></span>akiral</a>
+  <div class="links"><a href="#servicos">Serviços</a><a href="#processo">Como trabalhamos</a><a href="#projetos">Projetos</a></div>
+  <a class="btn btn-ink" href="#contato">Agendar diagnóstico</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow mono"><span class="dot"></span>Infraestrutura de IA para empresas</div>
+    <h1>IA que trabalha <em>dentro</em> da sua operação.</h1>
+    <p class="lede">Projetamos, construímos e mantemos agentes de IA e automações sob medida, conectados aos sistemas que sua empresa já usa.</p>
+    <div class="cta-row">
+      <a class="btn btn-ink" href="#contato">Agendar diagnóstico →</a>
+      <a class="btn btn-line" href="#processo">Como trabalhamos</a>
+    </div>
+  </div>
+  <div class="log" aria-label="Exemplo ilustrativo de um agente em execução">
+    <div class="log-head"><span>agente · atendimento</span><span>● em execução</span></div>
+    <div><span class="t">09:41:02</span> <span class="ag">lead</span> nova mensagem via WhatsApp</div>
+    <div><span class="t">09:41:03</span> <span class="ag">agente</span> qualifica: orçamento, prazo, região</div>
+    <div><span class="t">09:41:05</span> <span class="ag">crm</span> cria oportunidade · etapa 2</div>
+    <div><span class="t">09:41:06</span> <span class="ag">agenda</span> propõe 3 horários ao cliente</div>
+    <div><span class="t">09:42:18</span> <span class="ok">✓ reunião confirmada</span> · time avisado</div>
+    <div class="log-note">// exemplo ilustrativo de fluxo</div>
+  </div>
+</header>
+
+<section id="servicos"><div class="wrap">
+  <div class="sec-head"><span class="mono">01 — Serviços</span><h2>Três formas de colocar IA para trabalhar.</h2></div>
+  <div class="services">
+    <div class="svc"><span class="mono">Agentes</span><h3>Agentes de atendimento e vendas</h3><p>Respondem, qualificam e agendam no WhatsApp, site e e-mail, com passagem para humanos quando precisa.</p><ul><li>Qualificação de leads</li><li>Agendamento automático</li><li>Integração com CRM</li></ul></div>
+    <div class="svc"><span class="mono">Automação</span><h3>Automação de processos</h3><p>Fluxos que tiram do time o trabalho repetitivo: cadastros, cobranças, relatórios e integrações.</p><ul><li>Back-office e financeiro</li><li>Relatórios automáticos</li><li>Integração entre sistemas</li></ul></div>
+    <div class="svc"><span class="mono">Software</span><h3>Sistemas sob medida</h3><p>Plataformas, painéis e marketplaces construídos para o seu modelo de negócio, com IA onde faz diferença.</p><ul><li>Marketplaces e portais</li><li>Painéis de gestão</li><li>Produtos com IA</li></ul></div>
+  </div>
+</div></section>
+
+<section id="processo"><div class="wrap">
+  <div class="sec-head"><span class="mono">02 — Processo</span><h2>Do diagnóstico à operação, sem enrolação.</h2></div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Diagnóstico</h3><p>Uma conversa para mapear seus processos e apontar onde a IA gera retorno de verdade e onde não vale a pena.</p></div>
+    <div class="step"><span class="n">02</span><h3>Construção</h3><p>Desenvolvemos e integramos a solução em ciclos curtos, com você validando cada entrega.</p></div>
+    <div class="step"><span class="n">03</span><h3>Operação</h3><p>Colocamos em produção, medimos o resultado e seguimos ajustando. A solução continua com a gente.</p></div>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <div class="sec-head"><span class="mono">03 — Projetos</span><h2>O que já colocamos no ar.</h2></div>
+  <div class="case">
+    <article class="case-card">
+      <div class="case-visual">SulMotor</div>
+      <div class="case-body"><div><span class="mono">Marketplace</span><h3>SulMotor</h3><p>Marketplace de revenda de carros.</p></div><span>↗</span></div>
+    </article>
+    <article class="case-card empty">
+      <div class="case-visual">Próximo projeto</div>
+      <div class="case-body"><div><span class="mono">A confirmar</span><h3>Espaço para o próximo case</h3><p>Entra aqui assim que você confirmar os projetos reais.</p></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="final" id="contato"><div class="wrap">
+  <div class="row">
+    <h2>Vamos achar onde a IA <em>paga a conta</em> na sua empresa.</h2>
+    <a class="btn btn-ink" href="#">Agendar diagnóstico →</a>
+  </div>
+  <div class="meta mono">
+    <div>Formato<b>Chamada online</b></div>
+    <div>Duração<b>30 minutos</b></div>
+    <div>Custo<b>Sem custo</b></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#"><span class="logo-mark"></span>akiral</a>
+  <span>© 2026 Akiral</span>
+</div></footer>
+
+</body>
+</html>
