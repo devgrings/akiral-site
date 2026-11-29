@@ -1,0 +1,64 @@
+# Akiral — Registro de decisões
+
+Fonte única das decisões aprovadas no rebranding. Não reabrir sem justificativa registrada aqui.
+Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de informação
+
+## Processo
+
+| # | Decisão | Status | Data |
+|---|---|---|---|
+| P1 | Projeto em 8 marcos; cada marco só começa após aprovação do anterior | ✅ | 2026-11-29 |
+| P2 | Marco 1 (Discovery & Audit) aprovado | ✅ | 2026-11-29 |
+
+## Estratégia
+
+| # | Decisão | Status | Data |
+|---|---|---|---|
+| E1 | Posicionamento central: **engenharia digital aplicada** (lidera pelo que é comprovável; IA entra como capacidade, não como rótulo) | ✅ | 2026-11-29 |
+| E2 | Frente carro-chefe: **automação que elimina processos manuais** | ✅ | 2026-11-29 |
+| E3 | Site é instrumento de apoio à prospecção ativa, não funil de vendas: sem preços, pacotes, descontos, urgência ou pop-ups | ✅ | 2026-11-29 |
+| E4 | Idiomas: **português (principal) + inglês** | ✅ | 2026-11-29 |
+| E5 | Seção Sobre mostra **pessoas reais** (nomes, papéis, fotos) | ✅ (⏳ nomes e fotos) | 2026-11-29 |
+
+## Portfólio
+
+| # | Decisão | Status | Data |
+|---|---|---|---|
+| F1 | Max Estética Automotiva, Rotta Garage e Garagem Clean Car entram como **projetos de clientes**, em uso, com permissão de exibição, desenvolvidos pela Akiral | ✅ | 2026-11-29 |
+| F2 | **Discaaí** entra no portfólio | ✅ | 2026-11-29 |
+| F3 | Nada é inventado: sem depoimentos, métricas, resultados ou relações contratuais não confirmados. Simulações levam o selo "Demonstração" | ✅ | 2026-11-29 |
+| F4 | Domínios próprios dos três sites (hoje em pages.dev / netlify.app) | ⏳ | — |
+| F5 | Wizzisaunas e SulMotor fora do portfólio | ✅ | 2026-11-29 |
+
+## Identidade
+
+| # | Decisão | Status | Data |
+|---|---|---|---|
+| I1 | Base visual: **direção Editorial** (papel, tinta, um acento), a ser enriquecida com a camada de sistemas/demonstrações (Stripe/Automa) | ✅ | 2026-11-29 |
+| I2 | Símbolo: **Ápice** (A de dois traços, ponto como barra). Cor final do ponto depende da paleta (Marco 4) | ✅ | 2026-11-29 |
+| I3 | Tipografia **pode ser licenciada** (não limitada a Google Fonts) | ✅ | 2026-11-29 |
+| I4 | Violeta/lavanda não serão cor principal (clichê de IA, contraste ruim, sobreposição com a Automa) | 🟡 | 2026-11-29 |
+| I5 | Paleta e tipografia definitivas | ⏳ Marco 4 | — |
+
+## Técnica
+
+| # | Decisão | Status | Data |
+|---|---|---|---|
+| T1 | Manter Next.js (App Router) — sem migração; hospedagem Node na Hostinger | ✅ | 2026-11-29 |
+| T2 | Deploy via GitHub (`devgrings/akiral-site`, branch `main`) → Hostinger, conectado só no lançamento | ✅ | 2026-11-29 |
+| T3 | Agendamento de reuniões via Cal.com (coerente com os projetos de clientes) | 🟡 | 2026-11-29 |
+
+## Institucional (no lançamento público)
+
+| # | Item | Status |
+|---|---|---|
+| L1 | E-mail institucional | ⏳ |
+| L2 | CNPJ e endereço no rodapé | ⏳ |
+| L3 | Conta Cal.com da Akiral | ⏳ |
+| L4 | Página de privacidade (LGPD) | ⏳ Marco 7 |
+
+## Site antigo (akiral.com)
+
+| # | Item | Status |
+|---|---|---|
+| A1 | Remover depoimentos e métricas falsas imediatamente | ✅ aprovado · ⏳ bloqueado: a versão no ar não corresponde a nenhuma branch do repositório `devgrings/Akiral-s-Software` (provável upload manual). Requer verificar no hPanel como o site é publicado. |
