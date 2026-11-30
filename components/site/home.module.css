@@ -29,7 +29,8 @@
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.02em 0.12em; margin-bottom: -0.12em; }
 .word > span { display: inline-block; animation: wordUp 1.1s var(--ak-ease-out-expo) both; animation-delay: calc(120ms + var(--i) * 75ms); }
 /* "manual": letras chegam tortas, ficam um instante bagunçadas e se alinham */
-.messy { display: inline-block; white-space: nowrap; }
+/* "manual" em destaque na cor dos botões (laranja da paleta Akiral) */
+.messy { display: inline-block; white-space: nowrap; color: var(--ak-color-btn); }
 .messy > span { display: inline-block; animation: settle 1.7s both; animation-delay: calc(260ms + var(--j) * 40ms); }
 .dot { display: inline-block; color: var(--ak-color-accent); animation: dotPop 800ms 1.5s var(--ak-ease-spring) both; }
 @keyframes wordUp { from { transform: translateY(108%); } }
