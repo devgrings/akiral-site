@@ -89,6 +89,6 @@ export function productJsonLd(c: Case, locale: Locale, withContext = true) {
     inLanguage: locale === "pt" ? "pt-BR" : "en",
   };
   return c.kind === "product"
-    ? { ...base, "@type": "SoftwareApplication", "@id": `${url}#produto`, applicationCategory: "BusinessApplication", operatingSystem: "Web", publisher: { "@id": ORG_ID }, creator: { "@id": ORG_ID } }
+    ? { ...base, "@type": "SoftwareApplication", "@id": `${url}#produto`, applicationCategory: "BusinessApplication", operatingSystem: "Web", publisher: { "@id": ORG_ID }, creator: { "@id": ORG_ID }, ...(c.site ? { sameAs: [c.site] } : {}) }
     : { ...base, "@type": "CreativeWork", "@id": `${url}#projeto`, creator: { "@id": ORG_ID }, genre: c.segment[locale] };
 }

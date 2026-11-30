@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Badge, Button, Caption, Container } from "@/components/ui/primitives";
+import { SampleNote } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ContactBand } from "./HomePage";
 import { getDictionary } from "@/content/dictionary";
@@ -22,6 +23,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
             <li key={c.slug} className={s.workItem}>
               <a className={s.workShot} href={caseHref(c.slug, locale)} aria-label={`${t.projects.caseStudy}: ${c.name[locale]}`}>
                 <Image src={c.images.desktop} alt="" width={2880} height={1800} sizes="(max-width: 1000px) 100vw, 60vw" style={{ width: "100%", height: "auto", borderRadius: "var(--ak-radius-lg)", border: "1px solid var(--ak-color-border)" }} priority={i === 0} />
+                {c.sampleData && <SampleNote>{t.case.sample}</SampleNote>}
               </a>
               <div className={s.workInfo}>
                 <Caption index={i + 1}>{c.kind === "client" ? t.projects.client : t.projects.product}</Caption>

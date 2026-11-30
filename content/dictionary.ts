@@ -143,6 +143,9 @@ const pt = {
     client: "Projeto de cliente",
     product: "Software",
     mobile: "Versão para celular",
+    sample: "Dados de exemplo",
+    sampleNote: "Telas do produto com dados de exemplo. Não são resultados de clientes.",
+    visit: "Conhecer o",
   },
   about: {
     label: "Sobre a Akiral",
@@ -340,6 +343,9 @@ const en: Dictionary = {
     client: "Client project",
     product: "Software",
     mobile: "Mobile version",
+    sample: "Sample data",
+    sampleNote: "Product screens with sample data. These are not customer results.",
+    visit: "Visit",
   },
   about: {
     label: "About Akiral",

@@ -28,7 +28,9 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
             <p className={s.pageLede}>{c.summary[locale]}</p>
             <div className={s.actions}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
-              <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next}</Button>
+              {c.site
+                ? <Button href={c.site} variant="secondary" external>{`${t.case.visit} ${name}`}</Button>
+                : <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next}</Button>}
             </div>
           </div>
           <dl className={s.facts}>
@@ -40,10 +42,22 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
         </header>
 
         <div className={s.stage}>
-          <BrowserFrame src={c.images.desktop} alt={`${name}: ${c.summary[locale]}`} width={2880} height={1800} priority />
+          <BrowserFrame src={c.images.desktop} alt={`${name}: ${c.summary[locale]}`} width={2880} height={1800} priority note={c.sampleData ? t.case.sample : undefined} />
           <div className={s.stagePhone}><PhoneFrame src={c.images.mobile} alt={`${name}: ${t.case.mobile}`} width={1000} height={2166} /></div>
         </div>
+        {c.sampleData && <p className={s.sampleNote}>{t.case.sampleNote}</p>}
       </Container>
+
+      {c.gallery?.map((g) => (
+        <section key={g.src} className={s.section} style={{ marginTop: "var(--ak-space-16)" }}>
+          <Container>
+            <figure className={s.galleryShot}>
+              <BrowserFrame src={g.src} alt={`${name}: ${g.caption[locale]}`} width={2880} height={1800} note={c.sampleData ? t.case.sample : undefined} />
+              <figcaption><Caption as="span">{g.caption[locale]}</Caption></figcaption>
+            </figure>
+          </Container>
+        </section>
+      ))}
 
       <section className={s.section} style={{ marginTop: "var(--ak-space-16)" }}>
         <Container>

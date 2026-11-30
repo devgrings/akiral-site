@@ -45,9 +45,10 @@ export function InvestPage({ locale }: { locale: Locale }) {
           <Actions />
         </header>
         <div className={s.stage}>
-          <BrowserFrame src={product.images.desktop} alt={`${product.name[locale]}: ${product.summary[locale]}`} width={2880} height={1800} priority />
+          <BrowserFrame src={product.images.desktop} alt={`${product.name[locale]}: ${product.summary[locale]}`} width={2880} height={1800} priority note={product.sampleData ? t.case.sample : undefined} />
           <div className={s.stagePhone}><PhoneFrame src={product.images.mobile} alt={`${product.name[locale]}: ${t.case.mobile}`} width={1000} height={2166} /></div>
         </div>
+        {product.sampleData && <p className={s.sampleNote}>{t.case.sampleNote}</p>}
       </Container>
 
       <div style={{ marginTop: "var(--ak-space-16)" }}>
@@ -63,7 +64,10 @@ export function InvestPage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-        <TextLink href={caseHref(product.slug, locale)}>{v.solutionLink}</TextLink>
+        <div className={s.links}>
+          <TextLink href={caseHref(product.slug, locale)}>{v.solutionLink}</TextLink>
+          {product.site && <TextLink href={product.site} external>{`${t.case.visit} ${product.name[locale]}`}</TextLink>}
+        </div>
       </Row>
       <Row title={v.marketTitle}><p className={s.prose}>{v.market}</p></Row>
       <Row title={v.whyTitle}>

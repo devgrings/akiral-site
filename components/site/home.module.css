@@ -76,7 +76,7 @@
 }
 .cap:hover { transform: translateY(-6px); box-shadow: var(--ak-shadow-2); border-color: var(--ak-color-border-strong); }
 .cap:focus-visible { outline: none; box-shadow: var(--ak-ring); }
-.capMedia { aspect-ratio: 5 / 4; background: var(--ak-stage); padding: 11% 0 0 11%; overflow: hidden; border-bottom: 1px solid var(--ak-color-border); }
+.capMedia { position: relative; aspect-ratio: 5 / 4; background: var(--ak-stage); padding: 11% 0 0 11%; overflow: hidden; border-bottom: 1px solid var(--ak-color-border); }
 .capMedia img { width: 135%; max-width: none; height: auto; border-radius: 12px 0 0 0; box-shadow: var(--ak-shadow-2); transform-origin: top left; transition: transform 1200ms var(--ak-ease-out-expo); }
 .cap:hover .capMedia img { transform: scale(1.06) translate(-2%, -1%); }
 .capBody { padding: var(--ak-space-6); display: grid; gap: var(--ak-space-2); align-content: start; flex: 1; }

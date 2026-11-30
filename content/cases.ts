@@ -23,6 +23,12 @@ export type Case = {
   /** Nomes de produto ficam como texto; termos genéricos levam tradução. */
   stack: (string | L)[];
   images: { desktop: string; mobile: string };
+  /** Só no produto próprio: site público do produto (P22). Clientes nunca levam link (P14). */
+  site?: string;
+  /** As telas mostram dados de exemplo, não números reais; o site sinaliza isso (P22, F3). */
+  sampleData?: boolean;
+  /** Telas extras na página do projeto. */
+  gallery?: { src: string; caption: L }[];
 };
 
 const WEB_APP: L = { pt: "Aplicação web", en: "Web application" };
@@ -64,7 +70,19 @@ export const cases: Case[] = [
       ],
     },
     stack: [WEB_APP, "Cloudflare Workers"],
-    images: { desktop: "/cases/discaai-painel-desktop.jpg", mobile: "/cases/discaai-painel-mobile.jpg" },
+    // P22: telas reais do produto preenchidas com dados de exemplo só na captura (nada gravado na conta).
+    images: { desktop: "/cases/discaai-exemplo-painel-desktop.jpg", mobile: "/cases/discaai-exemplo-discar-mobile.jpg" },
+    sampleData: true,
+    site: "https://discaai-site.arthur-renck3x.workers.dev/",
+    gallery: [
+      {
+        src: "/cases/discaai-exemplo-discar-desktop.jpg",
+        caption: {
+          pt: "Tela de ligação: a fila à esquerda, o contato e o resultado no centro, o roteiro com o nome do contato à direita.",
+          en: "Calling screen: the queue on the left, the contact and outcome in the middle, the script with the contact's name on the right.",
+        },
+      },
+    ],
   },
   {
     slug: "estudio-de-detalhamento",

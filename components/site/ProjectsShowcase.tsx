@@ -7,7 +7,7 @@ import type { Case } from "@/content/cases";
 import { caseHref, type Locale } from "@/lib/i18n";
 import s from "./home.module.css";
 
-type Labels = { tabsLabel: string; client: string; product: string; caseStudy: string; mobile: string };
+type Labels = { tabsLabel: string; client: string; product: string; caseStudy: string; mobile: string; sample: string };
 
 /** Vitrine de projetos em abas. Aceita ?projeto=slug para uso em reuniões (J4). */
 export function ProjectsShowcase({ cases, locale, labels }: { cases: Case[]; locale: Locale; labels: Labels }) {
@@ -38,7 +38,7 @@ export function ProjectsShowcase({ cases, locale, labels }: { cases: Case[]; loc
         content: (
           <div className={s.showcase}>
             <div className={s.devices}>
-              <BrowserFrame src={c.images.desktop} alt={`${c.name[locale]}: ${c.summary[locale]}`} width={2880} height={1800} priority={i === 0} />
+              <BrowserFrame src={c.images.desktop} alt={`${c.name[locale]}: ${c.summary[locale]}`} width={2880} height={1800} priority={i === 0} note={c.sampleData ? labels.sample : undefined} />
               <div className={s.phoneSlot}><PhoneFrame src={c.images.mobile} alt={`${c.name[locale]}: ${labels.mobile}`} width={1000} height={2166} /></div>
             </div>
             <div className={s.info}>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Button, Caption, Container, SectionHeader, TextLink } from "@/components/ui/primitives";
-import { BrowserFrame, PhoneFrame } from "@/components/ui/system";
+import { BrowserFrame, PhoneFrame, SampleNote } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { HeroDevices } from "./HeroDevices";
@@ -16,7 +16,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const talk = talkLink(locale);
   const resolve = (target: string) => (target.startsWith("case:") ? caseHref(target.slice(5), locale) : target);
-  const imageOf = (target: string) => getCase(target.slice(5))?.images.desktop;
+  const caseOf = (target: string) => (target.startsWith("case:") ? getCase(target.slice(5)) : undefined);
   // Capa: o Discaaí, projeto principal (P14).
   const main = getCase("discaai")!;
   const mainName = main.name[locale];
@@ -43,7 +43,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <HeroDevices
             desk={
               <a href={caseHref(main.slug, locale)} className={s.deviceLink} aria-label={mainName}>
-                <BrowserFrame src={main.images.desktop} alt={`${mainName}: ${main.summary[locale]}`} width={2880} height={1800} priority />
+                <BrowserFrame src={main.images.desktop} alt={`${mainName}: ${main.summary[locale]}`} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
               </a>
             }
             phone={
@@ -60,7 +60,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">
         <Container>
           <SectionHeader id="titulo-projetos" label={t.projects.label} title={t.projects.title} description={t.projects.description} />
-          <ProjectsShowcase cases={cases} locale={locale} labels={{ ...t.projects, mobile: t.case.mobile }} />
+          <ProjectsShowcase cases={cases} locale={locale} labels={{ ...t.projects, mobile: t.case.mobile, sample: t.case.sample }} />
           <div className={s.allLink}><TextLink href={href("work", locale)}>{t.projects.all}</TextLink></div>
         </Container>
       </section>
@@ -71,11 +71,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           <SectionHeader id="titulo-competencias" label={t.capabilities.label} title={t.capabilities.title} />
           <div className={s.caps}>
             {t.capabilities.items.map((c) => {
-              const img = imageOf(c.target);
+              const target = caseOf(c.target);
               return (
                 <a key={c.title} href={resolve(c.target)} className={s.cap}>
                   <div className={s.capMedia}>
-                    {img && <Image src={img} alt="" width={2880} height={1800} sizes="(max-width: 900px) 100vw, 33vw" />}
+                    {target && <Image src={target.images.desktop} alt="" width={2880} height={1800} sizes="(max-width: 900px) 100vw, 33vw" />}
+                    {target?.sampleData && <SampleNote>{t.case.sample}</SampleNote>}
                   </div>
                   <div className={s.capBody}>
                     <span className={s.capKicker}>{c.kicker}</span>
@@ -112,7 +113,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
             </div>
             <a href={href("invest", locale)} className={s.investVisual} tabIndex={-1} aria-hidden="true">
-              <BrowserFrame src={main.images.desktop} alt="" width={2880} height={1800} />
+              <BrowserFrame src={main.images.desktop} alt="" width={2880} height={1800} note={main.sampleData ? t.case.sample : undefined} />
             </a>
           </div>
         </Container>

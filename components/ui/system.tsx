@@ -45,13 +45,23 @@ export function LogPanel({ title = "execução", meta = "demo", lines, visible }
 /* ── Molduras de dispositivo (sempre com captura real) ─ */
 type Shot = { src: string | StaticImageData; alt: string; width?: number; height?: number; priority?: boolean };
 
-export function BrowserFrame({ url, src, alt, width = 1280, height = 800, priority }: Shot & { url?: string }) {
+export function BrowserFrame({ url, src, alt, width = 1280, height = 800, priority, note }: Shot & { url?: string; note?: string }) {
   return (
     <div className={s.browser}>
       <div className={s.browserBar} aria-hidden="true"><i /><i /><i />{url && <span>{url}</span>}</div>
       <Image className={s.shot} src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 100vw, 60vw" priority={priority} />
+      {note && <SampleNote inBar>{note}</SampleNote>}
     </div>
   );
+}
+
+/**
+ * Selo avisando que os números da captura são de exemplo (P22). Na moldura de navegador fica
+ * na barra do topo, visível junto com os números; nas imagens soltas, no canto inferior
+ * esquerdo (o pai precisa de position: relative).
+ */
+export function SampleNote({ children, inBar }: { children: ReactNode; inBar?: boolean }) {
+  return <span className={cx(s.note, inBar && s.noteBar)}>{children}</span>;
 }
 
 export function PhoneFrame({ src, alt, width = 390, height = 844 }: Shot) {

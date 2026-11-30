@@ -33,6 +33,8 @@ export function GET() {
   push(
     `- [${product.name.pt}](${abs(caseHref(product.slug, "pt"))}): ${product.summary.pt} ${product.context.pt}`,
     `  - Tecnologia: ${stackOf(product, "pt").join(", ")}`,
+    ...(product.site ? [`  - Site do produto: ${product.site}`] : []),
+    ...(product.sampleData ? ["  - As telas mostradas no site usam dados de exemplo, não resultados de clientes."] : []),
     "",
     "## Projetos de clientes (nomes em sigilo)",
     "",

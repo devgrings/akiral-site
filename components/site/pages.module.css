@@ -8,13 +8,16 @@
 /* ── Índice de projetos ────────────────── */
 .workList { list-style: none; display: grid; gap: var(--ak-space-16); padding-bottom: var(--ak-space-section); }
 .workItem { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-top: var(--ak-space-10); border-top: 1px solid var(--ak-color-border); }
-.workShot { display: block; border-radius: var(--ak-radius-lg); transition: transform var(--ak-dur-base) var(--ak-ease-standard); }
+.workShot { position: relative; display: block; border-radius: var(--ak-radius-lg); transition: transform var(--ak-dur-base) var(--ak-ease-standard); }
 .workShot:hover { transform: translateY(-3px); }
 .workShot:focus-visible { outline: none; box-shadow: var(--ak-ring); }
 .workInfo { display: grid; gap: var(--ak-space-3); align-content: start; }
 .workName { font: 600 var(--ak-text-h2)/1.05 var(--ak-font-display); letter-spacing: var(--ak-tracking-heading); }
 .workName a { color: inherit; text-decoration: none; }
 .workName a:hover { color: var(--ak-color-accent-text); }
+.sampleNote { margin-top: var(--ak-space-4); color: var(--ak-color-text-2); font-size: var(--ak-text-small); }
+.links { display: flex; flex-wrap: wrap; gap: var(--ak-space-3) var(--ak-space-6); }
+.galleryShot { display: grid; gap: var(--ak-space-4); margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--ak-space-3); margin-top: var(--ak-space-2); }
 
 /* ── Estudo de caso ────────────────────── */
