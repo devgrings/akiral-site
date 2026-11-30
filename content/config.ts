@@ -18,8 +18,8 @@ export const config = {
   legal: null as { company: string; cnpj: string; city: string } | null, // L2
   /** D4 — fundadores (Sobre e Investir). `linkedin`/`photo` null = não exibe link/foto (usa iniciais). */
   people: [
-    { name: "Arthur Renck Hoffmann", role: { pt: "Cofundador", en: "Co-founder" }, linkedin: null, photo: null },
-    { name: "Luis Henrique Grings", role: { pt: "Cofundador", en: "Co-founder" }, linkedin: null, photo: null },
+    { name: "Arthur Renck Hoffmann", role: { pt: "Cofundador", en: "Co-founder" }, linkedin: "https://www.linkedin.com/in/arthur-hoffmann-923b02167/", photo: null },
+    { name: "Luis Henrique Grings", role: { pt: "Cofundador", en: "Co-founder" }, linkedin: "https://www.linkedin.com/in/luis-grings-b543423aa/", photo: null },
   ] as { name: string; role: { pt: string; en: string }; linkedin: string | null; photo: string | null }[],
 } as const;
 
