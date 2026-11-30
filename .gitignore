@@ -19,3 +19,6 @@ Thumbs.db
 
 # configurações locais do Claude
 .claude/settings.local.json
+
+# configuração local de ferramentas
+.claude/

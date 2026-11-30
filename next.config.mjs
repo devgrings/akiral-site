@@ -17,10 +17,16 @@ const nextConfig = {
   experimental: {
     // Dois layouts raiz (PT e EN) para <html lang> correto; o 404 global vem de app/global-not-found.tsx.
     globalNotFound: true,
+    // CSS embutido no HTML: o site é pequeno e assim nada bloqueia a primeira pintura.
+    inlineCss: true,
   },
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2592000 },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // arquivos de marca têm versão no nome (ex.: .v2.webp): cache de um ano
+      { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
 };
 

@@ -2,8 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * Textos do site em PT e EN (mesmo tipo: tradução faltando não compila).
- * Diretriz (2026-11-29, pedido do cliente): nada com "cara de IA" — sem demonstrações de agente,
- * sem fórmulas de landing page, sem travessões em série, frases diretas e concretas.
+ * Diretriz: frases diretas e concretas, sem fórmulas de landing page, títulos sem ponto final.
  */
 const pt = {
   meta: {
@@ -21,10 +20,10 @@ const pt = {
     privacyDescription: "Como a Akiral trata os dados enviados por este site.",
   },
   nav: { work: "Projetos", capabilities: "O que fazemos", approach: "Como trabalhamos", about: "Sobre", invest: "Investir", cta: "Fale com a gente", menu: "Menu", close: "Fechar", switchTo: "EN", switchLabel: "Read in English", skip: "Pular para o conteúdo", toDark: "Ativar tema escuro", toLight: "Ativar tema claro" },
-  descriptor: "Engenharia digital aplicada",
+  descriptor: "Software e automação para empresas",
   hero: {
     kicker: "Akiral · Startup de software",
-    title: "Transformamos trabalho manual em sistemas.",
+    title: "Transformamos trabalho manual em sistemas",
     lede: "Agendamento, cadastro, cobrança e relatórios rodando sozinhos. Software sob medida e um produto próprio, o Discaaí.",
     facts: [
       { label: "O que fazemos", text: "Software, sistemas e automações" },
@@ -32,11 +31,11 @@ const pt = {
       { label: "Para quem", text: "Empresas além das planilhas" },
     ],
     secondary: "Ver projetos",
-    caption: "Discaaí, software de vendas por telefone: fila de ligações, WhatsApp em um clique e painel de receita.",
+    caption: "Discaaí, nosso software de vendas por telefone",
   },
   projects: {
     label: "Projetos",
-    title: "Projetos em uso.",
+    title: "Projetos em uso",
     description: "Capturas reais de projetos publicados. Os nomes dos clientes ficam em sigilo.",
     tabsLabel: "Projetos selecionados",
     client: "cliente",
@@ -46,7 +45,7 @@ const pt = {
   },
   capabilities: {
     label: "O que fazemos",
-    title: "Sites, sistemas e automações sob medida.",
+    title: "Sites, sistemas e automações sob medida",
     description: "Começamos pela operação da empresa. A ferramenta vem depois.",
     items: [
       { kicker: "Automação", title: "Processos que rodam sozinhos", text: "Agenda, cadastro e cobrança sem ninguém copiar e colar.", proof: "Ver a agenda online", target: "case:garagem-com-agenda-online" },
@@ -56,8 +55,8 @@ const pt = {
   },
   approach: {
     label: "Como trabalhamos",
-    title: "Entender antes de construir.",
-    description: "Quatro fases, com você junto em cada uma.",
+    title: "Como trabalhamos",
+    description: "Quatro fases, do diagnóstico à manutenção. Você acompanha todas.",
     phases: [
       { name: "Entender", steps: "diagnóstico", text: "A operação como ela é hoje." },
       { name: "Projetar", steps: "arquitetura e design", text: "Sistema e telas antes do código." },
@@ -72,13 +71,13 @@ const pt = {
   },
   startup: {
     label: "Investidores",
-    title: "A Akiral está aberta a investidores.",
+    title: "A Akiral está aberta a investidores",
     text: "Queremos levar o Discaaí a mais equipes de venda. Veja a proposta, o estágio do produto e fale direto com os fundadores.",
     cta: "Ver a proposta",
   },
   faq: {
     label: "Perguntas frequentes",
-    title: "A Akiral em poucas respostas.",
+    title: "Perguntas frequentes",
     items: [
       { q: "O que a Akiral faz?", a: "A Akiral é uma startup brasileira de software. Desenvolve produtos próprios, como o Discaaí, e projeta, constrói e mantém sites, sistemas e automações sob medida para empresas que cresceram além das planilhas." },
       { q: "O que é o Discaaí?", a: "É a plataforma de vendas por telefone da Akiral. Importa a planilha de contatos, organiza a fila de ligações, abre o WhatsApp em um clique e mostra num painel quanto as ligações trouxeram." },
@@ -89,7 +88,7 @@ const pt = {
   },
   invest: {
     label: "Investidores",
-    title: "Software para tirar o trabalho manual de quem vende.",
+    title: "Software para tirar o trabalho manual de quem vende",
     lede: "A Akiral é uma startup brasileira de software. Nosso produto, o Discaaí, troca a planilha de contatos por uma fila de ligações organizada, com WhatsApp em um clique e um painel de receita.",
     schedule: "Agendar conversa com os fundadores",
     whatsapp: "Falar no WhatsApp",
@@ -112,12 +111,12 @@ const pt = {
       { label: "Transparência", text: "Sem números inflados: mostramos o produto funcionando e respondemos tudo na conversa." },
     ],
     foundersTitle: "Fundadores",
-    closingTitle: "Vamos conversar.",
+    closingTitle: "Vamos conversar",
     closingText: "Agende uma conversa com os fundadores ou chame no WhatsApp. Mostramos o produto funcionando.",
   },
   founders: { linkedin: "LinkedIn" },
   contactCta: {
-    title: "Vamos conversar sobre o seu processo.",
+    title: "Vamos conversar sobre o seu processo",
     text: "Conte o que hoje depende de trabalho manual. A primeira conversa serve para entender a sua operação, sem proposta pronta.",
     whatsapp: "Conversar no WhatsApp",
     email: "Enviar e-mail",
@@ -149,7 +148,7 @@ const pt = {
   },
   about: {
     label: "Sobre a Akiral",
-    title: "Tecnologia para tirar trabalho manual das pessoas.",
+    title: "Tecnologia para tirar trabalho manual das pessoas",
     lede: "A Akiral é uma startup brasileira de software. Desenvolvemos produtos próprios, como o Discaaí, e projetamos, construímos e mantemos sites, sistemas e automações sob medida.",
     blocks: [
       { title: "Propósito", text: "Devolver às pessoas o tempo que hoje vai para tarefas que um sistema faz melhor." },
@@ -170,7 +169,7 @@ const pt = {
   },
   contact: {
     label: "Contato",
-    title: "Vamos conversar sobre o seu processo.",
+    title: "Vamos conversar sobre o seu processo",
     lede: "Conte o que hoje depende de trabalho manual. A primeira conversa serve para entender a sua operação, sem proposta pronta.",
     channels: "Canais",
     formTitle: "Ou escreva aqui",
@@ -193,14 +192,14 @@ const pt = {
     title: "Privacidade",
     updated: "Atualizado em 29 de novembro de 2026",
     sections: [
-      { h: "Quem somos", p: "Este site pertence à Akiral, empresa de engenharia digital. Os dados de identificação da empresa serão publicados aqui em breve." },
+      { h: "Quem somos", p: "Este site pertence à Akiral, empresa brasileira de software. Os dados de identificação da empresa serão publicados aqui em breve." },
       { h: "Quais dados coletamos", p: "Apenas o que você envia pelo formulário de contato: nome, e-mail, empresa (opcional) e mensagem. Conversas pelo WhatsApp seguem as políticas do próprio WhatsApp." },
       { h: "Para que usamos", p: "Só para responder ao seu contato. Não vendemos, não compartilhamos para publicidade e não enviamos mensagens que você não pediu." },
       { h: "Cookies e estatísticas", p: "Este site não usa cookies de rastreamento nem ferramentas de estatística de terceiros." },
       { h: "Seus direitos (LGPD)", p: "Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelos canais da página de contato." },
     ],
   },
-  notFound: { title: "Página não encontrada.", text: "O endereço pode ter mudado. Comece pelo início ou veja os projetos.", home: "Ir para o início" },
+  notFound: { title: "Página não encontrada", text: "O endereço pode ter mudado. Comece pelo início ou veja os projetos.", home: "Ir para o início" },
 };
 
 export type Dictionary = typeof pt;
@@ -221,10 +220,10 @@ const en: Dictionary = {
     privacyDescription: "How Akiral handles data sent through this website.",
   },
   nav: { work: "Work", capabilities: "What we do", approach: "How we work", about: "About", invest: "Invest", cta: "Get in touch", menu: "Menu", close: "Close", switchTo: "PT", switchLabel: "Ler em português", skip: "Skip to content", toDark: "Switch to dark theme", toLight: "Switch to light theme" },
-  descriptor: "Applied digital engineering",
+  descriptor: "Software and automation for businesses",
   hero: {
     kicker: "Akiral · Software startup",
-    title: "We turn manual work into systems.",
+    title: "We turn manual work into systems",
     lede: "Scheduling, data entry, billing and reports that run on their own. Custom software and our own product, Discaaí.",
     facts: [
       { label: "What we do", text: "Software, systems and automations" },
@@ -232,11 +231,11 @@ const en: Dictionary = {
       { label: "Who it's for", text: "Companies past spreadsheets" },
     ],
     secondary: "See our work",
-    caption: "Discaaí, phone sales software: call queue, one-click WhatsApp and a revenue dashboard.",
+    caption: "Discaaí, our phone sales software",
   },
   projects: {
     label: "Work",
-    title: "Projects in use.",
+    title: "Projects in use",
     description: "Real screenshots of published projects. Client names are kept confidential.",
     tabsLabel: "Selected work",
     client: "client",
@@ -246,7 +245,7 @@ const en: Dictionary = {
   },
   capabilities: {
     label: "What we do",
-    title: "Custom websites, systems and automations.",
+    title: "Custom websites, systems and automations",
     description: "We start from how the company operates. The tool comes later.",
     items: [
       { kicker: "Automation", title: "Processes that run on their own", text: "Scheduling, records and billing with no copy and paste.", proof: "See the online booking", target: "case:garagem-com-agenda-online" },
@@ -256,8 +255,8 @@ const en: Dictionary = {
   },
   approach: {
     label: "How we work",
-    title: "Understand before building.",
-    description: "Four phases, with you in each one.",
+    title: "How we work",
+    description: "Four phases, from discovery to maintenance. You follow every one.",
     phases: [
       { name: "Understand", steps: "discovery", text: "The operation as it runs today." },
       { name: "Design", steps: "architecture and design", text: "System and screens before code." },
@@ -272,13 +271,13 @@ const en: Dictionary = {
   },
   startup: {
     label: "Investors",
-    title: "Akiral is open to investors.",
+    title: "Akiral is open to investors",
     text: "We want to bring Discaaí to more sales teams. See the proposal and the product's stage, and talk directly to the founders.",
     cta: "See the proposal",
   },
   faq: {
     label: "FAQ",
-    title: "Akiral in a few answers.",
+    title: "Frequently asked questions",
     items: [
       { q: "What does Akiral do?", a: "Akiral is a Brazilian software startup. It builds its own products, such as Discaaí, and designs, builds and maintains custom websites, systems and automations for companies that have outgrown spreadsheets." },
       { q: "What is Discaaí?", a: "It is Akiral's phone sales platform. It imports the contact spreadsheet, organises the call queue, opens WhatsApp in one click and shows on a dashboard how much the calls brought in." },
@@ -289,7 +288,7 @@ const en: Dictionary = {
   },
   invest: {
     label: "Investors",
-    title: "Software that takes manual work off sales teams.",
+    title: "Software that takes manual work off sales teams",
     lede: "Akiral is a Brazilian software startup. Our product, Discaaí, replaces the contact spreadsheet with an organised call queue, one-click WhatsApp and a revenue dashboard.",
     schedule: "Book a call with the founders",
     whatsapp: "Chat on WhatsApp",
@@ -312,12 +311,12 @@ const en: Dictionary = {
       { label: "Transparency", text: "No inflated numbers: we show the product working and answer everything in the conversation." },
     ],
     foundersTitle: "Founders",
-    closingTitle: "Let's talk.",
+    closingTitle: "Let's talk",
     closingText: "Book a call with the founders or message us on WhatsApp. We'll show you the product working.",
   },
   founders: { linkedin: "LinkedIn" },
   contactCta: {
-    title: "Let's talk about your process.",
+    title: "Let's talk about your process",
     text: "Tell us what still depends on manual work. The first conversation is about understanding your operation, with no ready-made proposal.",
     whatsapp: "Chat on WhatsApp",
     email: "Send an email",
@@ -349,7 +348,7 @@ const en: Dictionary = {
   },
   about: {
     label: "About Akiral",
-    title: "Technology that takes manual work off people's hands.",
+    title: "Technology that takes manual work off people's hands",
     lede: "Akiral is a Brazilian software startup. We build our own products, such as Discaaí, and design, build and maintain custom websites, systems and automations.",
     blocks: [
       { title: "Purpose", text: "Give people back the time that goes into tasks a system does better." },
@@ -370,7 +369,7 @@ const en: Dictionary = {
   },
   contact: {
     label: "Contact",
-    title: "Let's talk about your process.",
+    title: "Let's talk about your process",
     lede: "Tell us what still depends on manual work. The first conversation is about understanding your operation, with no ready-made proposal.",
     channels: "Channels",
     formTitle: "Or write to us here",
@@ -393,14 +392,14 @@ const en: Dictionary = {
     title: "Privacy",
     updated: "Updated on November 29, 2026",
     sections: [
-      { h: "Who we are", p: "This website belongs to Akiral, a digital engineering company. The company's legal details will be published here soon." },
+      { h: "Who we are", p: "This website belongs to Akiral, a Brazilian software company. The company's legal details will be published here soon." },
       { h: "What data we collect", p: "Only what you send through the contact form: name, email, company (optional) and message. WhatsApp conversations follow WhatsApp's own policies." },
       { h: "How we use it", p: "Only to reply to your message. We don't sell it, share it for advertising or send messages you didn't ask for." },
       { h: "Cookies and analytics", p: "This website uses no tracking cookies and no third-party analytics tools." },
       { h: "Your rights (LGPD)", p: "You can request access, correction or deletion of your data at any time through the channels on the contact page." },
     ],
   },
-  notFound: { title: "Page not found.", text: "The address may have changed. Start from the home page or see our work.", home: "Go to home page" },
+  notFound: { title: "Page not found", text: "The address may have changed. Start from the home page or see our work.", home: "Go to home page" },
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { pt, en };

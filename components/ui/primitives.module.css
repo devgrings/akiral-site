@@ -2,48 +2,62 @@
 .container { width: 100%; max-width: calc(var(--ak-container) + 2 * var(--ak-gutter)); margin-inline: auto; padding-inline: var(--ak-gutter); }
 
 /* ── Button ────────────────────────────
-   Pílula; ao passar o mouse sobe 1px e um brilho atravessa o botão principal. */
+   Pílula. Resposta ao toque em três tempos: a cor muda no hover, a seta anda um pouco
+   e o botão afunda ao pressionar. Nada de brilho passando nem botão "flutuando". */
 .btn {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--ak-space-2);
-  height: 46px; padding: 0 var(--ak-space-6); border-radius: var(--ak-radius-pill);
-  font: 500 0.9375rem/1 var(--ak-font-ui); letter-spacing: -0.01em; white-space: nowrap;
-  border: 1px solid transparent; cursor: pointer; text-decoration: none;
-  transition: background-color var(--ak-dur-base) var(--ak-ease-out-expo), border-color var(--ak-dur-fast), color var(--ak-dur-fast), transform var(--ak-dur-base) var(--ak-ease-out-expo), box-shadow var(--ak-dur-base) var(--ak-ease-out-expo);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding: 0 1.375rem; border-radius: var(--ak-radius-pill);
+  font: 550 0.9375rem/1 var(--ak-font-ui); letter-spacing: -0.005em; white-space: nowrap;
+  border: 1px solid transparent; cursor: pointer; text-decoration: none; user-select: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color 220ms var(--ak-ease-out-expo), border-color 220ms var(--ak-ease-out-expo), color 160ms, box-shadow 220ms var(--ak-ease-out-expo), transform 180ms var(--ak-ease-out-expo);
 }
-.btn:hover { transform: translateY(-1px); }
-.btn:focus-visible { outline: none; box-shadow: var(--ak-ring); }
-.btn:active { transform: translateY(0) scale(0.98); transition-duration: 80ms; }
+.label { display: inline-block; }
+.icon { flex: none; margin-right: -0.25rem; transition: transform 380ms var(--ak-ease-out-expo); }
+.btn:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 3px; }
+.btn:active { transform: scale(0.97); transition-duration: 70ms; }
+@media (hover: hover) {
+  .btn:hover .icon[data-kind="arrow"] { transform: translateX(3px); }
+  .btn:hover .icon[data-kind="external"] { transform: translate(2px, -2px); }
+  .btn:hover .icon[data-kind="down"] { transform: translateY(2px); }
+}
 .btn[aria-disabled="true"], .btn:disabled { opacity: 0.45; pointer-events: none; }
-.sm { height: 38px; padding: 0 var(--ak-space-4); font-size: var(--ak-text-small); }
+.sm { min-height: 40px; padding: 0 1rem; font-size: var(--ak-text-small); gap: 0.375rem; }
+.sm .icon { width: 14px; height: 14px; }
 
-.primary { background: var(--ak-color-btn); color: var(--ak-color-on-btn); }
-.primary:hover { background: var(--ak-color-btn-hover); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--ak-color-btn) 70%, transparent); }
-.primary::after, .onDark.primary::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
-  transform: translateX(-120%);
+/* principal: laranja com um fio de luz no topo, como uma tecla */
+.primary, .onDark.primary {
+  background: var(--ak-color-btn); color: var(--ak-color-on-btn);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.14);
 }
-.primary:hover::after { transform: translateX(120%); transition: transform 900ms var(--ak-ease-out-expo); }
-.secondary { background: var(--ak-color-surface); color: var(--ak-color-text); border-color: var(--ak-color-border); }
-.secondary:hover { border-color: var(--ak-color-border-strong); box-shadow: var(--ak-shadow-1); }
+.primary:hover, .onDark.primary:hover { background: var(--ak-color-btn-hover); }
+.primary:active, .onDark.primary:active { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18); }
+/* secundário: contorno; no hover ganha fundo */
+.secondary { background: transparent; color: var(--ak-color-text); border-color: var(--ak-color-border-strong); }
+.secondary:hover { background: var(--ak-color-surface-sunken); border-color: var(--ak-color-text-3); }
 .ghost { background: transparent; color: var(--ak-color-text); }
 .ghost:hover { background: var(--ak-color-surface-sunken); }
 .accent { background: var(--ak-color-accent); color: var(--ak-color-on-accent); }
 .accent:hover { background: color-mix(in srgb, var(--ak-color-accent) 88%, black); }
 /* sobre painel escuro (nos dois temas) */
 .onDark.secondary { background: transparent; color: var(--ak-color-on-panel); border-color: var(--ak-color-panel-border); }
-.onDark.secondary:hover { border-color: var(--ak-color-on-panel-2); }
-.onDark.primary { background: var(--ak-color-btn); color: var(--ak-color-on-btn); }
-.onDark.primary:hover { background: var(--ak-color-btn-hover); }
+.onDark.secondary:hover { background: rgb(255 255 255 / 0.06); border-color: var(--ak-color-on-panel-2); }
+.onDark:focus-visible { outline-color: var(--ak-color-accent); }
 
-/* ── Link de texto ─────────────────────── */
-.link { color: var(--ak-color-accent-text); font-weight: 500; font-family: var(--ak-font-ui); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--ak-dur-fast); }
-.link:hover { color: var(--ak-color-text); }
-.link:focus-visible { outline: none; box-shadow: var(--ak-ring); border-radius: 2px; }
+/* ── Link de texto: o sublinhado fica discreto e ganha cor e espaço no hover ── */
+.link {
+  color: var(--ak-color-accent-text); font-weight: 500; font-family: var(--ak-font-ui);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: color 160ms, text-decoration-color 220ms, text-underline-offset 320ms var(--ak-ease-out-expo);
+}
+.link:hover { color: var(--ak-color-text); text-decoration-color: currentColor; text-underline-offset: 5px; }
+.link:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 2px; border-radius: 2px; }
+.linkExt { display: inline-block; margin-left: 0.2em; font-size: 0.85em; text-decoration: none; transition: transform 320ms var(--ak-ease-out-expo); }
+.link:hover .linkExt { transform: translate(1px, -1px); }
 
 /* ── Badge ─────────────────────────────── */
-.badge { display: inline-flex; align-items: center; gap: var(--ak-space-2); padding: 3px 10px; border-radius: var(--ak-radius-pill); font: 400 var(--ak-text-mono)/1.4 var(--ak-font-mono); letter-spacing: var(--ak-tracking-mono); border: 1px solid; width: max-content; }
+.badge { display: inline-flex; align-items: center; gap: var(--ak-space-2); padding: 3px 10px; border-radius: var(--ak-radius-pill); font: 500 0.75rem/1.4 var(--ak-font-ui); border: 1px solid; width: max-content; }
 .demo { color: var(--ak-color-accent-text); border-color: var(--ak-color-accent-text); }
 .neutral { color: var(--ak-color-text-2); border-color: var(--ak-color-border-strong); }
 .accentTone { color: var(--ak-color-on-accent); background: var(--ak-color-accent); border-color: var(--ak-color-accent); }
@@ -60,14 +74,12 @@
 /* ── Eyebrow (pill) ────────────────────── */
 .eyebrow { display: inline-flex; align-items: center; gap: var(--ak-space-2); padding: 5px 12px 5px 9px; border-radius: var(--ak-radius-pill); background: var(--ak-color-surface); border: 1px solid var(--ak-color-border); font-size: 0.8125rem; color: var(--ak-color-text-2); }
 
-/* ── Legenda técnica ───────────────────── */
-.caption { font: 400 var(--ak-text-mono)/1.5 var(--ak-font-mono); letter-spacing: var(--ak-tracking-mono); color: var(--ak-color-text-3); }
+/* ── Rótulo curto ──────────────────────── */
+.caption { font: 500 0.8125rem/1.5 var(--ak-font-ui); color: var(--ak-color-text-2); }
 .caption b { color: var(--ak-color-text); font-weight: 500; }
 
 /* ── Cabeçalho de seção ────────────────── */
 .sectionHeader { display: grid; gap: var(--ak-space-4); max-width: 58rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
-.shLabel { display: inline-flex; align-items: center; gap: var(--ak-space-2); }
-.shLabel::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ak-color-accent); }
 .shTitle { font: 600 var(--ak-text-h1)/1.02 var(--ak-font-display); letter-spacing: var(--ak-tracking-display); text-wrap: balance; }
 .shDesc { color: var(--ak-color-text-2); font-size: var(--ak-text-lead); max-width: 48ch; text-wrap: pretty; }
 .shTitle em, .em { font-family: var(--ak-font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: inherit; }

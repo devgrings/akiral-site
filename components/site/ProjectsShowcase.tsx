@@ -50,7 +50,7 @@ export function ProjectsShowcase({ cases, locale, labels }: { cases: Case[]; loc
               <p className={s.infoText}>{c.summary[locale]}</p>
               <ul className={s.chips}>{c.highlights.map((h) => <li key={h.pt}>{h[locale]}</li>)}</ul>
               <div className={s.infoActions}>
-                <Button href={caseHref(c.slug, locale)} onDark>{labels.caseStudy}</Button>
+                <Button href={caseHref(c.slug, locale)} onDark icon="arrow">{labels.caseStudy}</Button>
               </div>
             </div>
           </div>

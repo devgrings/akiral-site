@@ -57,7 +57,7 @@ export default function DesignSystem() {
 
         {/* ── Cores ── */}
         <section className={s.section}>
-          <SectionHeader label="01 — Cor" title={<>Paleta P1 · <Em>Grafite &amp; Sinal</Em></>} description="Componentes usam apenas tokens semânticos. O sinal só aparece quando algo está funcionando." />
+          <SectionHeader title={<>Paleta P1 · <Em>Grafite &amp; Sinal</Em></>} description="Componentes usam apenas tokens semânticos. O sinal só aparece quando algo está funcionando." />
           <div className={s.grid}>
             {colors.map(([v, hex, name]) => (
               <div key={v} className={s.swatch}><div style={{ background: `var(${v})` }} /><p><b>{name}</b>{v}<br />{hex}</p></div>
@@ -67,7 +67,7 @@ export default function DesignSystem() {
 
         {/* ── Tipografia ── */}
         <section className={s.section}>
-          <SectionHeader label="02 — Tipografia" title={<>Sans, <Em>serifa</Em> e mono</>} description="Escala fluida entre 375 e 1440 px. Substitutas: Geist, Source Serif 4 Italic, Geist Mono." />
+          <SectionHeader title={<>Sans, <Em>serifa</Em> e mono</>} description="Escala fluida entre 375 e 1440 px. Substitutas: Geist, Source Serif 4 Italic, Geist Mono." />
           {type.map(([k, sample, style]) => (
             <div key={k} className={s.scaleRow}><Caption>{k}</Caption><span style={style}>{sample}</span></div>
           ))}
@@ -75,7 +75,7 @@ export default function DesignSystem() {
 
         {/* ── Espaço, forma, elevação ── */}
         <section className={s.section}>
-          <SectionHeader label="03 — Espaço e forma" title="Base de 4 px" />
+          <SectionHeader title="Base de 4 px" />
           {spaces.map((n) => (
             <div key={n} className={s.scaleRow}><Caption>--ak-space-{n}</Caption><div className={s.spaceBar} style={{ width: `var(--ak-space-${n})` }} /></div>
           ))}
@@ -88,13 +88,13 @@ export default function DesignSystem() {
 
         {/* ── Movimento ── */}
         <section className={s.section}>
-          <SectionHeader label="04 — Movimento" title={<>Movimento <Em>explica,</Em> não decora</>} description="fast 150 ms (hover) · base 250 ms (estados) · slow 500 ms (entrada de cartões) · flow 1 s (dados). Com redução de movimento, tudo vira instantâneo e os fluxos param." />
+          <SectionHeader title={<>Movimento <Em>explica,</Em> não decora</>} description="fast 150 ms (hover) · base 250 ms (estados) · slow 500 ms (entrada de cartões) · flow 1 s (dados). Com redução de movimento, tudo vira instantâneo e os fluxos param." />
           <div className={s.motionWrap}><div className={s.motionDemo} /><p className={s.note} style={{ marginTop: 12 }}>Passe o mouse: --ak-dur-slow + --ak-ease-standard</p></div>
         </section>
 
         {/* ── Componentes ── */}
         <section className={s.section}>
-          <SectionHeader label="05 — Componentes" title="Base com estados" />
+          <SectionHeader title="Base com estados" />
 
           <h3 className={s.h3}>Botões</h3>
           <div className={s.row}>
@@ -124,8 +124,8 @@ export default function DesignSystem() {
           </div>
 
           <h3 className={s.h3}>Cabeçalho de seção e legenda</h3>
-          <SectionHeader label="01 — Projetos" title={<>Projetos em produção, <Em>cada um com sua identidade.</Em></>} description="Capturas reais dos sistemas que construímos." />
-          <Caption index={2} title="Garagem com agenda online">agenda online integrada</Caption>
+          <SectionHeader title={<>Projetos em produção, <Em>cada um com sua identidade.</Em></>} description="Capturas reais dos sistemas que construímos." />
+          <Caption title="Garagem com agenda online">agenda online integrada</Caption>
 
           <h3 className={s.h3}>Cartões de sistema, conexão e execução</h3>
           <div className={s.grid2}>

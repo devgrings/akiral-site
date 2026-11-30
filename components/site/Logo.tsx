@@ -2,15 +2,25 @@ import s from "./layout.module.css";
 
 /**
  * Logo original da Akiral (P20): "Akiral" com o arco e o quadrado laranja.
- * Duas versões do mesmo arquivo: letras claras (tema escuro) e escuras (tema claro).
+ * Duas versões do mesmo desenho: letras claras (tema escuro) e escuras (tema claro).
+ * Arquivos em WebP no tamanho de uso (3x a altura exibida); o nome tem versão porque
+ * /brand é servido com cache longo.
  */
-export function LogoImage({ className, onDark = false }: { className?: string; onDark?: boolean }) {
+const srcs = (tone: "light" | "dark") => ({
+  src: `/brand/akiral-logo-${tone}-68.v2.webp`,
+  // base de 34 px de altura (o maior uso, no rodapé): 1x, 2x e 3x
+  srcSet: `/brand/akiral-logo-${tone}-34.v2.webp 1x, /brand/akiral-logo-${tone}-68.v2.webp 2x, /brand/akiral-logo-${tone}-102.v2.webp 3x`,
+});
+
+/** `eager` no cabeçalho (carrega já, sem disputar prioridade com a imagem principal); `lazy` no rodapé. */
+export function LogoImage({ className, onDark = false, eager = false }: { className?: string; onDark?: boolean; eager?: boolean }) {
+  const load = { loading: eager ? "eager" : "lazy" } as const;
   return (
     <span className={`${s.logoImg} ${onDark ? s.logoOnDark : ""} ${className ?? ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/akiral-logo-light.png" alt="" width={947} height={405} className={s.logoLight} />
+      <img {...srcs("light")} alt="" width={80} height={34} decoding="async" className={s.logoLight} {...load} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/akiral-logo-dark.png" alt="" width={947} height={405} className={s.logoDark} />
+      <img {...srcs("dark")} alt="" width={80} height={34} decoding="async" className={s.logoDark} {...load} />
     </span>
   );
 }
@@ -18,7 +28,7 @@ export function LogoImage({ className, onDark = false }: { className?: string; o
 export function Logo({ href, label = "Akiral" }: { href: string; label?: string }) {
   return (
     <a href={href} aria-label={label} className={s.logo}>
-      <LogoImage />
+      <LogoImage eager />
     </a>
   );
 }

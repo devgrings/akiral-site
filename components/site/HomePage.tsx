@@ -37,17 +37,17 @@ export function HomePage({ locale }: { locale: Locale }) {
             </dl>
             <div className={s.heroCta}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
-              <Button href="#projetos" variant="secondary">{t.hero.secondary}</Button>
+              <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
             </div>
           </div>
           <HeroDevices
             desk={
-              <a href={caseHref(main.slug, locale)} className={s.deviceLink} aria-label={mainName}>
+              <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
                 <BrowserFrame src={main.images.desktop} alt={`${mainName}: ${main.summary[locale]}`} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
               </a>
             }
             phone={
-              <a href={caseHref(main.slug, locale)} className={s.deviceLink} aria-label={`${mainName}, ${t.case.mobile.toLowerCase()}`}>
+              <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
                 <PhoneFrame src={main.images.mobile} alt={`${mainName}: ${t.case.mobile}`} width={1000} height={2166} />
               </a>
             }
@@ -59,7 +59,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Projetos */}
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">
         <Container>
-          <SectionHeader id="titulo-projetos" label={t.projects.label} title={t.projects.title} description={t.projects.description} />
+          <SectionHeader id="titulo-projetos" title={t.projects.title} description={t.projects.description} />
           <ProjectsShowcase cases={cases} locale={locale} labels={{ ...t.projects, mobile: t.case.mobile, sample: t.case.sample }} />
           <div className={s.allLink}><TextLink href={href("work", locale)}>{t.projects.all}</TextLink></div>
         </Container>
@@ -68,7 +68,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* O que fazemos: cartões com imagem, pouco texto */}
       <section id="competencias" className={s.section} aria-labelledby="titulo-competencias">
         <Container>
-          <SectionHeader id="titulo-competencias" label={t.capabilities.label} title={t.capabilities.title} />
+          <SectionHeader id="titulo-competencias" title={t.capabilities.title} />
           <div className={s.caps}>
             {t.capabilities.items.map((c) => {
               const target = caseOf(c.target);
@@ -94,7 +94,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Como trabalhamos */}
       <section id="abordagem" className={`${s.section} ${s.tinted}`} aria-labelledby="titulo-abordagem">
         <Container>
-          <SectionHeader id="titulo-abordagem" label={t.approach.label} title={t.approach.title} description={t.approach.description} />
+          <SectionHeader id="titulo-abordagem" title={t.approach.title} description={t.approach.description} />
           <ApproachSteps phases={t.approach.phases} />
         </Container>
       </section>
@@ -104,11 +104,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         <Container>
           <div className={s.investGrid}>
             <div className={s.investText}>
-              <Caption>{t.startup.label}</Caption>
               <h2 id="titulo-investidores" className={s.investTitle}>{t.startup.title}</h2>
               <p className={s.ctaText}>{t.startup.text}</p>
               <div className={s.ctaActions}>
-                <Button href={href("invest", locale)} onDark>{t.startup.cta}</Button>
+                <Button href={href("invest", locale)} onDark icon="arrow">{t.startup.cta}</Button>
                 {config.calUrl && <Button href={config.calUrl} variant="secondary" onDark external>{t.contactCta.schedule}</Button>}
               </div>
             </div>
@@ -123,7 +122,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section id="perguntas" className={s.section} aria-labelledby="titulo-perguntas">
         <Container>
           <div className={s.faqGrid}>
-            <SectionHeader id="titulo-perguntas" label={t.faq.label} title={t.faq.title} />
+            <SectionHeader id="titulo-perguntas" title={t.faq.title} />
             <div className={s.faq}>
               {t.faq.items.map((f) => (
                 <details key={f.q} className={s.faqItem}>

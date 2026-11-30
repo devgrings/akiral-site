@@ -9,7 +9,18 @@ export function Container({ children, className }: { children: ReactNode; classN
 
 /* ── Button ─────────────────────────────────────────── */
 type Variant = "primary" | "secondary" | "ghost" | "accent";
-type BtnBase = { variant?: Variant; size?: "md" | "sm"; onDark?: boolean; children: ReactNode; className?: string };
+type Icon = "arrow" | "external" | "down" | "none";
+type BtnBase = { variant?: Variant; size?: "md" | "sm"; onDark?: boolean; icon?: Icon; children: ReactNode; className?: string };
+
+/** Ícones de 16px desenhados no traço do texto; o movimento no hover fica no CSS. */
+function BtnIcon({ kind }: { kind: Exclude<Icon, "none"> }) {
+  const d = kind === "external" ? "M4.5 11.5 11.5 4.5M5.5 4.5h6v6" : kind === "down" ? "M8 3.5v9M4 8.5l4 4 4-4" : "M3.5 8h9M8.5 4l4 4-4 4";
+  return (
+    <svg className={s.icon} data-kind={kind} viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d={d} />
+    </svg>
+  );
+}
 type AsLink = BtnBase & { href: string; external?: boolean } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className" | "children">;
 type AsButton = BtnBase & { href?: undefined } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
 
@@ -17,21 +28,30 @@ export function Button(props: AsLink | AsButton) {
   const { variant = "primary", size = "md", onDark, children, className } = props;
   const cls = cx(s.btn, s[variant], size === "sm" && s.sm, onDark && s.onDark, className);
   if (props.href !== undefined) {
-    const { href, external, variant: _v, size: _s, onDark: _d, className: _c, ...rest } = props as AsLink;
+    const { href, external, icon, variant: _v, size: _s, onDark: _d, className: _c, ...rest } = props as AsLink;
+    // link externo leva a seta diagonal, a não ser que o chamador escolha outro ícone
+    const kind = icon ?? (external ? "external" : "none");
     return (
       <a className={cls} href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})} {...rest}>
-        {children}
+        <span className={s.label}>{children}</span>
+        {kind !== "none" && <BtnIcon kind={kind} />}
       </a>
     );
   }
-  const { variant: _v, size: _s, onDark: _d, className: _c, type = "button", ...rest } = props as AsButton;
-  return <button className={cls} type={type} {...rest}>{children}</button>;
+  const { icon = "none", variant: _v, size: _s, onDark: _d, className: _c, type = "button", ...rest } = props as AsButton;
+  return (
+    <button className={cls} type={type} {...rest}>
+      <span className={s.label}>{children}</span>
+      {icon !== "none" && <BtnIcon kind={icon} />}
+    </button>
+  );
 }
 
 export function TextLink({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
   return (
     <a className={s.link} href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
       {children}
+      {external && <span className={s.linkExt} aria-hidden="true">↗</span>}
     </a>
   );
 }
@@ -56,11 +76,10 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <span className={s.eyebrow}><StatusDot />{children}</span>;
 }
 
-/* ── Legenda técnica "fig." ─────────────────────────── */
-export function Caption({ index, title, children, as: Tag = "p" }: { index?: string | number; title?: string; children?: ReactNode; as?: "p" | "span" | "h2" }) {
+/* ── Rótulo curto (tipo do projeto, nome de bloco, legenda) ── */
+export function Caption({ title, children, as: Tag = "p" }: { title?: string; children?: ReactNode; as?: "p" | "span" | "h2" }) {
   return (
     <Tag className={s.caption}>
-      {index !== undefined && <>fig. {String(index).padStart(2, "0")} — </>}
       {title && <b>{title}</b>}
       {title && children ? " · " : null}
       {children}
@@ -68,11 +87,10 @@ export function Caption({ index, title, children, as: Tag = "p" }: { index?: str
   );
 }
 
-/* ── Cabeçalho de seção ─────────────────────────────── */
-export function SectionHeader({ label, title, description, id }: { label: string; title: ReactNode; description?: ReactNode; id?: string }) {
+/* ── Cabeçalho de seção: título e, se houver, uma linha de apoio ── */
+export function SectionHeader({ title, description, id }: { title: ReactNode; description?: ReactNode; id?: string }) {
   return (
     <header className={s.sectionHeader}>
-      <span className={cx(s.shLabel, s.caption)}>{label}</span>
       <h2 className={s.shTitle} id={id}>{title}</h2>
       {description && <p className={s.shDesc}>{description}</p>}
     </header>

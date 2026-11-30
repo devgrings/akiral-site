@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { fontNames, fontRoles } from "@/content/font-lab";
 
 /**
- * Guarda as escolhas do laboratório de fontes (P19) para o Claude conferir e fixar no site.
+ * Guarda as escolhas do laboratório de fontes (P19) para depois fixar no site.
  * Só aceita nomes do catálogo; guarda em memória e num arquivo temporário do servidor.
  */
 export const dynamic = "force-dynamic";

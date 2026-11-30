@@ -100,7 +100,7 @@ export default function FontLab() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ names, theme: document.documentElement.dataset.theme, path: location.pathname, width: innerWidth }),
       });
-      setStatus(res.ok ? "Salvo. Avise o Claude que eu confiro e deixo fixo." : "Não consegui salvar. Tente de novo.");
+      setStatus(res.ok ? "Escolha salva." : "Não consegui salvar. Tente de novo.");
     } catch { setStatus("Sem conexão. Tente de novo."); }
   };
 

@@ -49,7 +49,7 @@ export function BrowserFrame({ url, src, alt, width = 1280, height = 800, priori
   return (
     <div className={s.browser}>
       <div className={s.browserBar} aria-hidden="true"><i /><i /><i />{url && <span>{url}</span>}</div>
-      <Image className={s.shot} src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 100vw, 60vw" priority={priority} />
+      <Image className={s.shot} src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 100vw, 60vw" priority={priority} fetchPriority={priority ? "high" : undefined} />
       {note && <SampleNote inBar>{note}</SampleNote>}
     </div>
   );

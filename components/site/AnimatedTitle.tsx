@@ -10,9 +10,10 @@ const scatter = [
 
 /**
  * Título do herói: as palavras sobem por trás de uma máscara; a palavra "manual" chega com as letras
- * tortas e fora do lugar e se alinha (o trabalho manual vira sistema); o ponto final acende em verde.
+ * tortas e fora do lugar e se alinha (o trabalho manual vira sistema). Ponto final só se o texto tiver.
  */
 export function AnimatedTitle({ text, messy = "manual", className, id }: { text: string; messy?: string; className?: string; id?: string }) {
+  const hasDot = /\.$/.test(text);
   const words = text.replace(/\.$/, "").split(" ");
   return (
     <h1 className={className} id={id} aria-label={text}>
@@ -29,7 +30,7 @@ export function AnimatedTitle({ text, messy = "manual", className, id }: { text:
             </span>
           ) : (
             <span className={s.word} style={style}>
-              <span>{w}{last && <span className={s.dot}>.</span>}</span>
+              <span>{w}{last && hasDot && <span className={s.dot}>.</span>}</span>
             </span>
           );
           return <Fragment key={i}>{node}{last ? null : " "}</Fragment>;

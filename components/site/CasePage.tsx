@@ -22,8 +22,8 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <Container>
         <header className={s.caseHead}>
           <div style={{ display: "grid", gap: "var(--ak-space-5)" }}>
-            <a className={s.back} href={href("work", locale)}>← {t.case.back}</a>
-            <Caption index={idx + 1}>{c.kind === "client" ? t.case.client : t.case.product}</Caption>
+            <a className={s.back} href={href("work", locale)}><span aria-hidden="true">←</span>{t.case.back}</a>
+            <Caption>{c.kind === "client" ? t.case.client : t.case.product}</Caption>
             <h1 className={s.pageTitle}>{name}</h1>
             <p className={s.pageLede}>{c.summary[locale]}</p>
             <div className={s.actions}>
