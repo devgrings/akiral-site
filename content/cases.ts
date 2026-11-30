@@ -64,7 +64,7 @@ export const cases: Case[] = [
       ],
     },
     stack: [WEB_APP, "Cloudflare Workers"],
-    images: { desktop: "/cases/discaai-desktop.jpg", mobile: "/cases/discaai-mobile.jpg" },
+    images: { desktop: "/cases/discaai-painel-desktop.jpg", mobile: "/cases/discaai-painel-mobile.jpg" },
   },
   {
     slug: "estudio-de-detalhamento",

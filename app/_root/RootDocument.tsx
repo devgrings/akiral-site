@@ -15,8 +15,8 @@ export const rootMetadata: Metadata = {
 
 export const rootViewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
-    { media: "(prefers-color-scheme: dark)", color: "#111418" },
+    { media: "(prefers-color-scheme: light)", color: "#0A0B0D" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0B0D" },
   ],
 };
 
@@ -26,8 +26,14 @@ export const rootViewport: Viewport = {
  */
 export function RootDocument({ lang, children }: { lang: "pt-BR" | "en"; children: ReactNode }) {
   return (
-    <html lang={lang} className={brandFontVars}>
+    <html lang={lang} className={brandFontVars} suppressHydrationWarning>
+      <head>
+        {/* Aplica o tema antes da primeira pintura (sem piscar). */}
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+      </head>
       <body>{children}</body>
     </html>
   );
 }
+
+const themeBoot = `(function(){try{var d=document.documentElement,t=localStorage.getItem('ak-theme');if(t!=='dark'&&t!=='light'){t='dark'}d.dataset.theme=t;if(/[?&]fontes\\b/.test(location.search))localStorage.setItem('ak-font-lab','1');var f=localStorage.getItem('ak-font-lab-roles');if(localStorage.getItem('ak-font-lab')==='1'&&f){var r=JSON.parse(f);for(var k in r){d.style.setProperty('--ak-font-'+k,r[k])}}}catch(e){}})();`;

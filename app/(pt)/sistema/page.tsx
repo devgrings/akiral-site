@@ -144,8 +144,8 @@ export default function DesignSystem() {
 
           <h3 className={s.h3}>Molduras (captura real)</h3>
           <div className={s.devices}>
-            <BrowserFrame src="/cases/discaai-desktop.jpg" alt="Tela de entrada do Discaaí" width={2880} height={1800} />
-            <PhoneFrame src="/cases/discaai-mobile.jpg" alt="Discaaí no celular" width={1000} height={2166} />
+            <BrowserFrame src="/cases/discaai-painel-desktop.jpg" alt="Painel do Discaaí" width={2880} height={1800} />
+            <PhoneFrame src="/cases/discaai-painel-mobile.jpg" alt="Discaaí no celular" width={1000} height={2166} />
           </div>
 
           <h3 className={s.h3}>Abas (teclado: ← → Home End)</h3>

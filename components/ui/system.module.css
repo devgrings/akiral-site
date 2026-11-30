@@ -27,11 +27,12 @@
 .logTime { color: var(--ak-neutral-400); margin-right: var(--ak-space-2); } /* 5,4:1 no painel 2 */
 .logOk { color: var(--ak-color-accent); }
 
-/* ── Molduras ──────────────────────────── */
-.browser { border-radius: var(--ak-radius-lg); overflow: hidden; border: 1px solid var(--ak-color-panel-border); background: #0b0d10; box-shadow: var(--ak-shadow-3); }
-.browserBar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--ak-color-panel-border); }
-.browserBar i { width: 9px; height: 9px; border-radius: 50%; background: #2f3640; }
-.browserBar span { margin-left: var(--ak-space-2); font: 400 11px/1 var(--ak-font-mono); color: var(--ak-color-on-panel-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ── Molduras ──────────────────────────
+   Janela escura discreta e celular de borda fina; funcionam nos dois temas. */
+.browser { border-radius: 14px; overflow: hidden; border: 1px solid #262c33; background: #0b0d10; box-shadow: var(--ak-shadow-3), inset 0 1px 0 rgb(255 255 255 / 0.06); }
+.browserBar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #121519; border-bottom: 1px solid #1f242a; }
+.browserBar i { width: 8px; height: 8px; border-radius: 50%; background: #2e353d; }
+.browserBar span { margin-left: var(--ak-space-2); font: 400 11px/1 var(--ak-font-mono); color: #8b929c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.phone { width: 100%; max-width: 180px; border-radius: 24px; border: 6px solid #23292f; overflow: hidden; background: #000; box-shadow: var(--ak-shadow-3); }
-.phone .shot { aspect-ratio: 9 / 16; }
+.phone { position: relative; width: 100%; max-width: 190px; border-radius: 30px; padding: 5px; background: linear-gradient(160deg, #3a4048, #15181c 40%, #2a2f36); box-shadow: var(--ak-shadow-3); }
+.phone .shot { aspect-ratio: 9 / 19.5; border-radius: 25px; background: #000; }

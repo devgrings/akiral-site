@@ -1,8 +1,8 @@
 .pageHead { padding: clamp(3rem, 2rem + 5vw, 6rem) 0 var(--ak-space-12); display: grid; gap: var(--ak-space-5); max-width: 62rem; }
-.pageTitle { font: 600 var(--ak-text-h1)/1 var(--ak-font-sans); letter-spacing: var(--ak-tracking-display); text-wrap: balance; }
+.pageTitle { font: 600 clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem)/0.98 var(--ak-font-display); letter-spacing: var(--ak-tracking-display); text-wrap: balance; }
 .pageLede { font-size: var(--ak-text-lead); color: var(--ak-color-text-2); max-width: 56ch; }
 .section { padding: var(--ak-space-16) 0; border-top: 1px solid var(--ak-color-border); }
-.h2 { font: 600 var(--ak-text-h3)/1.15 var(--ak-font-sans); letter-spacing: -0.03em; }
+.h2 { font: 600 var(--ak-text-h3)/1.15 var(--ak-font-heading); letter-spacing: -0.03em; }
 .muted { color: var(--ak-color-text-2); }
 
 /* ── Índice de projetos ────────────────── */
@@ -12,7 +12,7 @@
 .workShot:hover { transform: translateY(-3px); }
 .workShot:focus-visible { outline: none; box-shadow: var(--ak-ring); }
 .workInfo { display: grid; gap: var(--ak-space-3); align-content: start; }
-.workName { font: 600 var(--ak-text-h2)/1.05 var(--ak-font-sans); letter-spacing: var(--ak-tracking-heading); }
+.workName { font: 600 var(--ak-text-h2)/1.05 var(--ak-font-display); letter-spacing: var(--ak-tracking-heading); }
 .workName a { color: inherit; text-decoration: none; }
 .workName a:hover { color: var(--ak-color-accent-text); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--ak-space-3); margin-top: var(--ak-space-2); }
@@ -41,7 +41,7 @@
 .stackList { list-style: none; display: flex; flex-wrap: wrap; gap: var(--ak-space-2); }
 .stackList li { font: 400 var(--ak-text-mono)/1 var(--ak-font-mono); border: 1px solid var(--ak-color-border-strong); border-radius: var(--ak-radius-pill); padding: 7px 12px; color: var(--ak-color-text-2); }
 .next { display: flex; justify-content: space-between; align-items: center; gap: var(--ak-space-6); flex-wrap: wrap; }
-.nextName { font: 600 var(--ak-text-h2)/1 var(--ak-font-sans); letter-spacing: var(--ak-tracking-heading); color: inherit; text-decoration: none; }
+.nextName { font: 600 var(--ak-text-h2)/1 var(--ak-font-display); letter-spacing: var(--ak-tracking-heading); color: inherit; text-decoration: none; }
 .nextName:hover { color: var(--ak-color-accent-text); }
 
 /* ── Sobre ─────────────────────────────── */
@@ -81,7 +81,7 @@
 
 /* ── Texto legal / 404 ─────────────────── */
 .legal { max-width: 68ch; display: grid; gap: var(--ak-space-8); padding-bottom: var(--ak-space-section); }
-.legal h2 { font: 600 var(--ak-text-h3)/1.2 var(--ak-font-sans); letter-spacing: -0.02em; margin-bottom: var(--ak-space-2); }
+.legal h2 { font: 600 var(--ak-text-h3)/1.2 var(--ak-font-heading); letter-spacing: -0.02em; margin-bottom: var(--ak-space-2); }
 .legal p { color: var(--ak-color-text-2); }
 
 @media (max-width: 1000px) {
@@ -90,3 +90,16 @@
   .blocks, .builtGrid { grid-template-columns: 1fr; }
   .stage { padding: 0 var(--ak-space-8) var(--ak-space-8) 0; }
 }
+
+/* ── Entrada das páginas internas (ao carregar, não ligada à rolagem) ── */
+.pageHead > *, .caseHead > * > * { animation: pageIn 1s var(--ak-ease-out-expo) both; }
+.pageHead > *:nth-child(2), .caseHead > * > *:nth-child(2) { animation-delay: 80ms; }
+.pageHead > *:nth-child(3), .caseHead > * > *:nth-child(3) { animation-delay: 160ms; }
+.pageHead > *:nth-child(4), .caseHead > * > *:nth-child(4) { animation-delay: 240ms; }
+.pageHead > *:nth-child(5), .caseHead > * > *:nth-child(5) { animation-delay: 320ms; }
+.stage { animation: pageIn 1.3s 250ms var(--ak-ease-out-expo) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(18px); } }
+.workShot { transition: transform 900ms var(--ak-ease-out-expo), box-shadow 900ms var(--ak-ease-out-expo); }
+.workShot:hover { transform: translateY(-6px) scale(1.01); }
+.channel:hover { border-color: var(--ak-color-border-strong); transform: translateY(-2px); }
+.channel { transition: border-color var(--ak-dur-fast), transform 500ms var(--ak-ease-out-expo); }

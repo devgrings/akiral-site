@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Button, Container } from "@/components/ui/primitives";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import type { Dictionary } from "@/content/dictionary";
 import { href, homeAnchor, type Locale } from "@/lib/i18n";
 import { talkLink, whatsappUrl } from "@/content/config";
@@ -38,6 +39,7 @@ export function SiteHeader({ locale, nav, waMessage, altHref, current }: { local
             ))}
           </nav>
           <div className={s.actions}>
+            <ThemeToggle toDark={t.nav.toDark} toLight={t.nav.toLight} />
             <a className={s.lang} href={altHref} hrefLang={locale === "pt" ? "en" : "pt-BR"} aria-label={`${t.nav.switchTo} — ${t.nav.switchLabel}`}>{t.nav.switchTo}</a>
             <span className={s.ctaDesktop}><Button href={talk.href} external={talk.external} size="sm">{t.nav.cta}</Button></span>
             <button className={s.menuBtn} aria-expanded={open} aria-controls="menu-movel" onClick={() => setOpen((v) => !v)}>

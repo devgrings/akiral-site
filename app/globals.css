@@ -1,6 +1,6 @@
 /* Base global — usa apenas tokens --ak-* (app/styles/tokens.css). */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
 body {
   background: var(--ak-color-bg);
   color: var(--ak-color-text);
@@ -13,12 +13,22 @@ body {
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
-h1, h2, h3, h4 { font-weight: 600; }
+h1, h2 { font-family: var(--ak-font-display); font-weight: 600; }
+h3, h4 { font-family: var(--ak-font-heading); font-weight: 600; }
 main:focus { outline: none; }
 ::selection { background: var(--ak-color-accent); color: var(--ak-color-on-accent); }
 code { font-family: var(--ak-font-mono); font-size: 0.9em; }
 
+/* Transição suave entre páginas (View Transitions entre documentos; navegadores sem suporte ignoram). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Troca de tema: o novo tema se revela num círculo a partir do botão (ver ThemeToggle). */
+:root.ak-theme-switching::view-transition-old(root),
+:root.ak-theme-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  @view-transition { navigation: none; }
 }

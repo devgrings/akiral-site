@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/primitives";
-import { ApiceMark } from "./Logo";
+import { LogoImage } from "./Logo";
 import type { Dictionary } from "@/content/dictionary";
 import { config, whatsappUrl } from "@/content/config";
 import { href, homeAnchor, type Locale } from "@/lib/i18n";
@@ -12,9 +12,7 @@ export function SiteFooter({ locale, t, altHref }: { locale: Locale; t: Dictiona
       <Container>
         <div className={s.footGrid}>
           <div className={s.footBrand}>
-            <a href={home} style={{ display: "inline-flex", alignItems: "center", gap: 9, fontWeight: 600, fontSize: 21, letterSpacing: "-0.045em" }}>
-              <ApiceMark /> akiral
-            </a>
+            <a href={home} aria-label="Akiral" className={s.logo}><LogoImage onDark /></a>
             <p>{t.descriptor}</p>
           </div>
           <div>

@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import s from "./interactive.module.css";
 
 export type TabItem = { id: string; label: string; content: ReactNode };
@@ -11,6 +11,21 @@ export function Tabs({ items, label, onDark = false, index, onIndexChange }: { i
   const setActive = (i: number) => { onIndexChange?.(i); if (index === undefined) setInternal(i); };
   const base = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const list = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<CSSProperties>({ opacity: 0 });
+
+  // indicador que desliza até a aba ativa
+  useLayoutEffect(() => {
+    const place = () => {
+      const b = refs.current[active];
+      if (!b) return;
+      setPill({ opacity: 1, width: b.offsetWidth, height: b.offsetHeight, transform: `translate(${b.offsetLeft}px, ${b.offsetTop}px)` });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    if (list.current) ro.observe(list.current);
+    return () => ro.disconnect();
+  }, [active]);
 
   const focus = (i: number) => {
     const n = (i + items.length) % items.length;
@@ -28,7 +43,8 @@ export function Tabs({ items, label, onDark = false, index, onIndexChange }: { i
 
   return (
     <div>
-      <div role="tablist" aria-label={label} className={`${s.tablist} ${onDark ? s.onDark : ""}`} onKeyDown={onKey}>
+      <div ref={list} role="tablist" aria-label={label} className={`${s.tablist} ${onDark ? s.onDark : ""}`} onKeyDown={onKey}>
+        <span className={s.pill} style={pill} aria-hidden="true" />
         {items.map((t, i) => (
           <button
             key={t.id}
