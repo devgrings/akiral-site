@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { Button, Caption, Container, SectionHeader, TextLink } from "@/components/ui/primitives";
-import { BrowserFrame, PhoneFrame, SampleNote } from "@/components/ui/system";
+import { BrowserFrame, SampleNote } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
-import { HeroDevices } from "./HeroDevices";
+import { HeroScene } from "./HeroScene";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
 import { getDictionary } from "@/content/dictionary";
@@ -19,7 +19,6 @@ export function HomePage({ locale }: { locale: Locale }) {
   const caseOf = (target: string) => (target.startsWith("case:") ? getCase(target.slice(5)) : undefined);
   // Capa: o Discaaí, projeto principal (P14).
   const main = getCase("discaai")!;
-  const mainName = main.name[locale];
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
@@ -40,19 +39,13 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
             </div>
           </div>
-          <HeroDevices
-            desk={
-              <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
-                <BrowserFrame src={main.images.desktop} alt={`${mainName}: ${main.summary[locale]}`} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
-              </a>
-            }
-            phone={
-              <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
-                <PhoneFrame src={main.images.mobile} alt={`${mainName}: ${t.case.mobile}`} width={1000} height={2166} />
-              </a>
-            }
-            caption={<Caption as="span">{t.hero.caption}</Caption>}
-          />
+          {/* P24: no lugar das telas, a raposa da Akiral testando o Discaaí (animação em loop) */}
+          <figure className={s.heroWork}>
+            <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
+              <HeroScene labels={t.hero.scene} />
+            </a>
+            <figcaption className={s.heroCaption}><Caption as="span">{t.hero.caption}</Caption></figcaption>
+          </figure>
         </section>
       </Container>
 

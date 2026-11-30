@@ -44,17 +44,13 @@
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } }
 
 /* ── Telas da capa: notebook + celular, com profundidade ao mover o mouse ── */
-.heroWork { --px: 0; --py: 0; position: relative; padding: 0 var(--ak-space-12) var(--ak-space-12) 0; margin: 0; perspective: 1600px; }
-.heroDesk { transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 8px), 0) rotateX(calc(var(--py) * -2deg)) rotateY(calc(var(--px) * 2.4deg)); transition: transform 1100ms var(--ak-ease-out-expo); }
-.heroPhone { position: absolute; right: 0; bottom: var(--ak-space-6); width: clamp(110px, 15vw, 190px); transform: translate3d(calc(var(--px) * 22px), calc(var(--py) * 16px), 0); transition: transform 1100ms var(--ak-ease-out-expo); }
-.heroDesk .rise { animation: deviceRise 1.4s 350ms var(--ak-ease-out-expo) both; }
-.heroPhone .rise { animation: deviceRise 1.4s 650ms var(--ak-ease-out-expo) both, float 7s 2.2s ease-in-out infinite; }
+.heroWork { position: relative; margin: 0; }
 @keyframes deviceRise { from { opacity: 0; transform: translateY(60px) rotateX(10deg); } }
 @keyframes float { 50% { transform: translateY(-9px); } }
 .deviceLink { display: block; border-radius: var(--ak-radius-lg); }
 .deviceLink:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 4px; }
 .heroCaption > * { display: block; line-height: 1.45; }
-.heroCaption { margin-top: var(--ak-space-3); max-width: 60%; animation: fadeUp 1s 900ms var(--ak-ease-out-expo) both; }
+.heroCaption { margin-top: var(--ak-space-2); text-align: center; animation: fadeUp 1s 900ms var(--ak-ease-out-expo) both; }
 
 /* ── Vitrine de projetos (abas) ────────── */
 .showcase { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
@@ -171,5 +167,5 @@
   .heroCta > * { flex: 1 1 auto; justify-content: center; }
   .heroFacts { order: 2; margin-top: var(--ak-space-8); }
   .heroFacts > div { grid-template-columns: 1fr; gap: 2px; }
-  .heroWork { padding-right: var(--ak-space-6); }
+  .heroWork { margin-inline: -4%; }
 }
