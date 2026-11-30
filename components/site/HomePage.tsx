@@ -3,8 +3,6 @@ import { Button, Caption, Container, SectionHeader, TextLink } from "@/component
 import { BrowserFrame, SampleNote } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
-import { HeroScene } from "./HeroScene";
-import { HeroVideo } from "./HeroVideo";
 import { AkiWorkflow } from "./AkiWorkflow";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
@@ -25,11 +23,8 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
-      {/* Capa (P21/P24): texto à esquerda; à direita, o vídeo 3D da raposa (se houver) ou a animação */}
-      <div className={heroVideo ? s.heroWrap : undefined}>
-      {heroVideo && <HeroVideo src={heroVideo.src} webm={heroVideo.webm} poster={heroVideo.poster} />}
       <Container>
-        <section className={`${s.hero} ${heroVideo ? s.heroOverVideo : ""}`} aria-labelledby="titulo">
+        <section className={s.hero} aria-labelledby="titulo">
           <div className={s.heroText}>
             <p className={s.kicker}>{t.hero.kicker}</p>
             <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} />
@@ -42,20 +37,16 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className={s.heroCta}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
-              {heroVideo && <TextLink href="#aki-em-acao">{locale === "pt" ? "Veja a Aki em ação" : "See Aki in action"}</TextLink>}
             </div>
           </div>
-          {!heroVideo && (
           <figure className={s.heroWork}>
             <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
-              <HeroScene labels={t.hero.scene} />
+              <BrowserFrame src={main.images.desktop} alt={t.hero.caption} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
             </a>
             <figcaption className={s.heroCaption}><Caption as="span">{t.hero.caption}</Caption></figcaption>
           </figure>
-          )}
         </section>
       </Container>
-      </div>
 
       {/* Projetos */}
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">

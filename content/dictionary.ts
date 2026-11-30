@@ -31,7 +31,7 @@ const pt = {
       { label: "Para quem", text: "Empresas além das planilhas" },
     ],
     secondary: "Ver projetos",
-    caption: "A raposa da Akiral testando o Discaaí e as nossas automações",
+    caption: "Discaaí · Painel de vendas por telefone",
     scene: {
       aria: "Animação: a raposa da Akiral importa uma planilha no Discaaí, liga pelo WhatsApp, marca o contato como agendado, vê as automações rodarem e aprova.",
       file: "contatos.xlsx",
@@ -94,8 +94,9 @@ const pt = {
     items: [
       { q: "O que a Akiral faz?", a: "A Akiral é uma startup brasileira de software. Desenvolve produtos próprios, como o Discaaí, e projeta, constrói e mantém sites, sistemas e automações sob medida para empresas que cresceram além das planilhas." },
       { q: "O que é o Discaaí?", a: "É a plataforma de vendas por telefone da Akiral. Importa a planilha de contatos, organiza a fila de ligações, abre o WhatsApp em um clique e mostra num painel quanto as ligações trouxeram." },
-      { q: "Para que tipo de empresa a Akiral trabalha?", a: "Para empresas que dependem de tarefas manuais repetidas, como agendamento, cadastro, cobrança, relatórios e acompanhamento de vendas. Os projetos publicados vão de estética automotiva a software de vendas." },
-      { q: "Como funciona um projeto com a Akiral?", a: "Em quatro fases: entender a operação, projetar o sistema, construir em ciclos curtos validando com quem vai usar e evoluir depois do lançamento, com manutenção." },
+      { q: "Que tarefas vale a pena automatizar primeiro?", a: "Comece pelas tarefas repetidas que exigem copiar dados, conferir informações ou acionar outra pessoa. Agendamento, cadastro, cobrança e relatórios são bons pontos de partida." },
+      { q: "Posso manter os sistemas que já uso?", a: "A Akiral avalia quais ferramentas podem ser conectadas. Isso depende dos acessos e dos recursos de integração de cada sistema." },
+      { q: "O que preciso preparar para a primeira conversa?", a: "Traga um exemplo de uma tarefa que toma tempo e as ferramentas usadas para resolvê-la. A equipe mapeia o fluxo com você e identifica o que vale testar primeiro." },
       { q: "Como investir ou falar com os fundadores?", a: "Pela página Investir ou agendando uma conversa direto na agenda da Akiral. Também atendemos pelo WhatsApp." },
     ],
   },
@@ -244,7 +245,7 @@ const en: Dictionary = {
       { label: "Who it's for", text: "Companies past spreadsheets" },
     ],
     secondary: "See our work",
-    caption: "Akiral's fox testing Discaaí and our automations",
+    caption: "Discaaí · Phone sales dashboard",
     scene: {
       aria: "Animation: Akiral's fox imports a spreadsheet into Discaaí, calls on WhatsApp, marks the contact as booked, watches the automations run and approves.",
       file: "contacts.xlsx",
@@ -307,8 +308,9 @@ const en: Dictionary = {
     items: [
       { q: "What does Akiral do?", a: "Akiral is a Brazilian software startup. It builds its own products, such as Discaaí, and designs, builds and maintains custom websites, systems and automations for companies that have outgrown spreadsheets." },
       { q: "What is Discaaí?", a: "It is Akiral's phone sales platform. It imports the contact spreadsheet, organises the call queue, opens WhatsApp in one click and shows on a dashboard how much the calls brought in." },
-      { q: "What kind of company does Akiral work with?", a: "Companies that depend on repetitive manual tasks such as scheduling, data entry, billing, reports and sales follow-up. Published projects range from car detailing to sales software." },
-      { q: "How does a project with Akiral work?", a: "In four phases: understand the operation, design the system, build in short cycles validated with the people who will use it, and evolve it after launch with maintenance." },
+      { q: "Which tasks should I automate first?", a: "Start with repetitive tasks that involve copying data, checking details, or notifying someone. Scheduling, data entry, billing, and reporting are good starting points." },
+      { q: "Can I keep the systems I already use?", a: "Akiral assesses which tools can be connected. That depends on the access and integration options each system provides." },
+      { q: "What should I bring to the first conversation?", a: "Bring one example of a time-consuming task and the tools involved. The team maps the workflow with you and identifies what to test first." },
       { q: "How can I invest or talk to the founders?", a: "Through the Invest page or by booking a call directly in Akiral's calendar. We also answer on WhatsApp." },
     ],
   },
