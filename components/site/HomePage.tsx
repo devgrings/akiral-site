@@ -3,7 +3,7 @@ import { Button, Caption, Container, SectionHeader, TextLink } from "@/component
 import { BrowserFrame, PhoneFrame } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
-import { HeroStage } from "./HeroStage";
+import { HeroDevices } from "./HeroDevices";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
 import { getDictionary } from "@/content/dictionary";
@@ -17,44 +17,44 @@ export function HomePage({ locale }: { locale: Locale }) {
   const talk = talkLink(locale);
   const resolve = (target: string) => (target.startsWith("case:") ? caseHref(target.slice(5), locale) : target);
   const imageOf = (target: string) => getCase(target.slice(5))?.images.desktop;
-  // Capa: o Discaaí no centro (projeto principal, P14), um site de cliente ao fundo, o celular à frente.
+  // Capa: o Discaaí, projeto principal (P14).
   const main = getCase("discaai")!;
-  const side = getCase("garagem-com-agenda-online")!;
   const mainName = main.name[locale];
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
-      {/* Capa */}
-      <section className={s.hero} aria-labelledby="titulo">
-        <Container>
+      {/* Capa: modelo em duas colunas (P21) — texto à esquerda, Discaaí no notebook e no celular à direita */}
+      <Container>
+        <section className={s.hero} aria-labelledby="titulo">
           <div className={s.heroText}>
             <p className={s.kicker}>{t.hero.kicker}</p>
             <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} />
             <p className={s.heroLede}>{t.hero.lede}</p>
+            <dl className={s.heroFacts}>
+              {t.hero.facts.map((f) => (
+                <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>
+              ))}
+            </dl>
             <div className={s.heroCta}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href="#projetos" variant="secondary">{t.hero.secondary}</Button>
             </div>
           </div>
-        </Container>
-        <Container>
-          <HeroStage
-            back={<BrowserFrame src={side.images.desktop} alt="" width={2880} height={1800} />}
-            mid={
-              <a href={caseHref(main.slug, locale)} className={s.stageLink} aria-label={mainName}>
+          <HeroDevices
+            desk={
+              <a href={caseHref(main.slug, locale)} className={s.deviceLink} aria-label={mainName}>
                 <BrowserFrame src={main.images.desktop} alt={`${mainName}: ${main.summary[locale]}`} width={2880} height={1800} priority />
               </a>
             }
-            front={<PhoneFrame src={main.images.mobile} alt={`${mainName}: ${t.case.mobile}`} width={1000} height={2166} />}
+            phone={
+              <a href={caseHref(main.slug, locale)} className={s.deviceLink} aria-label={`${mainName}, ${t.case.mobile.toLowerCase()}`}>
+                <PhoneFrame src={main.images.mobile} alt={`${mainName}: ${t.case.mobile}`} width={1000} height={2166} />
+              </a>
+            }
             caption={<Caption as="span">{t.hero.caption}</Caption>}
           />
-          <dl className={s.facts}>
-            {t.hero.facts.map((f) => (
-              <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>
-            ))}
-          </dl>
-        </Container>
-      </section>
+        </section>
+      </Container>
 
       {/* Projetos */}
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">

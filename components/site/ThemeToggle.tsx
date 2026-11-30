@@ -7,8 +7,8 @@ type Theme = "light" | "dark";
 
 /** Alterna claro/escuro. O novo tema se revela num círculo a partir do botão (View Transitions). */
 export function ThemeToggle({ toDark, toLight }: { toDark: string; toLight: string }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  useEffect(() => { setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark"); }, []);
+  const [theme, setTheme] = useState<Theme>("light");
+  useEffect(() => { setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light"); }, []);
 
   const toggle = (e: MouseEvent<HTMLButtonElement>) => {
     const next: Theme = theme === "dark" ? "light" : "dark";

@@ -15,8 +15,8 @@ export const rootMetadata: Metadata = {
 
 export const rootViewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0A0B0D" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A0B0D" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F4F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#F5F4F1" },
   ],
 };
 
@@ -36,4 +36,4 @@ export function RootDocument({ lang, children }: { lang: "pt-BR" | "en"; childre
   );
 }
 
-const themeBoot = `(function(){try{var d=document.documentElement,t=localStorage.getItem('ak-theme');if(t!=='dark'&&t!=='light'){t='dark'}d.dataset.theme=t;if(/[?&]fontes\\b/.test(location.search))localStorage.setItem('ak-font-lab','1');var f=localStorage.getItem('ak-font-lab-roles');if(localStorage.getItem('ak-font-lab')==='1'&&f){var r=JSON.parse(f);for(var k in r){d.style.setProperty('--ak-font-'+k,r[k])}}}catch(e){}})();`;
+const themeBoot = `(function(){try{var d=document.documentElement,t=localStorage.getItem('ak-theme');if(t!=='dark'&&t!=='light'){t='light'}d.dataset.theme=t;if(/[?&]fontes\\b/.test(location.search))localStorage.setItem('ak-font-lab','1');var f=localStorage.getItem('ak-font-lab-roles');if(localStorage.getItem('ak-font-lab')==='1'&&f){var r=JSON.parse(f);for(var k in r){d.style.setProperty('--ak-font-'+k,r[k])}}}catch(e){}})();`;
