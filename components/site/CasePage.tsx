@@ -3,7 +3,7 @@ import { BrowserFrame, PhoneFrame } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ContactBand } from "./HomePage";
 import { getDictionary } from "@/content/dictionary";
-import { cases, type Case } from "@/content/cases";
+import { cases, stackOf, type Case } from "@/content/cases";
 import { talkLink } from "@/content/config";
 import { caseHref, href, type Locale } from "@/lib/i18n";
 import s from "./pages.module.css";
@@ -14,6 +14,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
   const next = cases[(idx + 1) % cases.length];
   const other = locale === "pt" ? "en" : "pt";
   const name = c.name[locale];
+  const stack = stackOf(c, locale);
   const talk = talkLink(locale);
 
   return (
@@ -34,7 +35,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
             <div><dt>{t.case.type}</dt><dd>{c.kind === "client" ? t.case.client : t.case.product}</dd></div>
             <div><dt>{t.case.segment}</dt><dd>{c.segment[locale]}</dd></div>
             {c.location && <div><dt>{t.case.location}</dt><dd>{c.location[locale]}</dd></div>}
-            <div><dt>{t.case.stack}</dt><dd>{c.stack.join(" · ")}</dd></div>
+            <div><dt>{t.case.stack}</dt><dd>{stack.join(" · ")}</dd></div>
           </dl>
         </header>
 
@@ -91,7 +92,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
         <Container>
           <div className={s.split}>
             <div className={s.splitLabel}><Caption as="h2">{t.case.stack}</Caption></div>
-            <div className={s.splitBody}><ul className={s.stackList}>{c.stack.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className={s.splitBody}><ul className={s.stackList}>{stack.map((x) => <li key={x}>{x}</li>)}</ul></div>
           </div>
         </Container>
       </section>

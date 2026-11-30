@@ -20,9 +20,14 @@ export type Case = {
   highlights: L[];
   built: { title: L; text: L }[];
   flow: { title: L; steps: L[] };
-  stack: string[];
+  /** Nomes de produto ficam como texto; termos genéricos levam tradução. */
+  stack: (string | L)[];
   images: { desktop: string; mobile: string };
 };
+
+const WEB_APP: L = { pt: "Aplicação web", en: "Web application" };
+const STATIC_SITE: L = { pt: "Site estático", en: "Static site" };
+const HTML_CSS_JS: L = { pt: "HTML, CSS e JavaScript", en: "HTML, CSS and JavaScript" };
 
 export const cases: Case[] = [
   {
@@ -58,7 +63,7 @@ export const cases: Case[] = [
         { pt: "Vê o dinheiro entrar", en: "Watch the money come in" },
       ],
     },
-    stack: ["Aplicação web", "Cloudflare Workers"],
+    stack: [WEB_APP, "Cloudflare Workers"],
     images: { desktop: "/cases/discaai-desktop.jpg", mobile: "/cases/discaai-mobile.jpg" },
   },
   {
@@ -94,7 +99,7 @@ export const cases: Case[] = [
         { pt: "Chama no WhatsApp com a mensagem pronta", en: "Messages on WhatsApp with a pre-filled text" },
       ],
     },
-    stack: ["Site estático", "Cloudflare Pages", "WhatsApp", "Google Maps"],
+    stack: [STATIC_SITE, "Cloudflare Pages", "WhatsApp", "Google Maps"],
     images: { desktop: "/cases/estudio-de-detalhamento-desktop.jpg", mobile: "/cases/estudio-de-detalhamento-mobile.jpg" },
   },
   {
@@ -131,7 +136,7 @@ export const cases: Case[] = [
         { pt: "Remarca ou cancela pelo link, se precisar", en: "Reschedules or cancels via the link if needed" },
       ],
     },
-    stack: ["Site estático", "Netlify", "Cal.com", "Google Maps", "WhatsApp"],
+    stack: [STATIC_SITE, "Netlify", "Cal.com", "Google Maps", "WhatsApp"],
     images: { desktop: "/cases/garagem-com-agenda-online-desktop.jpg", mobile: "/cases/garagem-com-agenda-online-mobile.jpg" },
   },
   {
@@ -168,9 +173,10 @@ export const cases: Case[] = [
         { pt: "Garagem avisa quando estiver pronto", en: "Garage notifies when it's ready" },
       ],
     },
-    stack: ["HTML, CSS e JavaScript", "Cloudflare Pages", "Cal.com", "Google Maps", "WhatsApp"],
+    stack: [HTML_CSS_JS, "Cloudflare Pages", "Cal.com", "Google Maps", "WhatsApp"],
     images: { desktop: "/cases/estetica-com-leva-e-traz-desktop.jpg", mobile: "/cases/estetica-com-leva-e-traz-mobile.jpg" },
   },
 ];
 
 export const getCase = (slug: string) => cases.find((c) => c.slug === slug);
+export const stackOf = (c: Case, locale: "pt" | "en") => c.stack.map((x) => (typeof x === "string" ? x : x[locale]));
