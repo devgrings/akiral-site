@@ -4,6 +4,7 @@ import { BrowserFrame, SampleNote } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { AkiWorkflow } from "./AkiWorkflow";
+import { AkiFilm } from "./AkiFilm";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
 import { getDictionary } from "@/content/dictionary";
@@ -20,6 +21,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   // Capa: o Discaaí, projeto principal (P14).
   const main = getCase("discaai")!;
   const heroVideo = config.heroVideo;
+  const film = config.heroFilm?.[locale];
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
@@ -39,12 +41,16 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
             </div>
           </div>
-          <figure className={s.heroWork}>
-            <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
-              <BrowserFrame src={main.images.desktop} alt={t.hero.caption} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
-            </a>
-            <figcaption className={s.heroCaption}><Caption as="span">{t.hero.caption}</Caption></figcaption>
-          </figure>
+          {film ? (
+            <div className={s.heroWork}><AkiFilm locale={locale} film={film} /></div>
+          ) : (
+            <figure className={s.heroWork}>
+              <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
+                <BrowserFrame src={main.images.desktop} alt={t.hero.caption} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
+              </a>
+              <figcaption className={s.heroCaption}><Caption as="span">{t.hero.caption}</Caption></figcaption>
+            </figure>
+          )}
         </section>
       </Container>
 

@@ -1,0 +1,53 @@
+/* Filme vertical da Aki na capa: moldura fosca, legendas desenhadas pela página e controles discretos */
+.film { margin: 0; display: grid; justify-items: center; gap: var(--ak-space-3); animation: filmIn 1.1s 250ms var(--ak-ease-standard) both; }
+@keyframes filmIn { from { opacity: 0; transform: translateY(24px); } }
+
+.frame {
+  position: relative; overflow: hidden; isolation: isolate;
+  /* retrato 720×1232: a altura manda, para caber na primeira dobra */
+  height: min(76vh, 660px); max-width: 100%; aspect-ratio: 720 / 1232;
+  border-radius: var(--ak-radius-xl); background: #efe6da;
+  box-shadow: var(--ak-shadow-3); border: 1px solid var(--ak-color-border);
+}
+.video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* legendas: faixa escura translúcida, legível sobre o cenário claro */
+.cue {
+  position: absolute; left: 6%; right: 6%; bottom: 76px; margin: 0;
+  padding: 0.55em 0.85em; border-radius: var(--ak-radius-md);
+  background: rgba(24, 16, 10, 0.74); color: #fff8f0;
+  font: 500 clamp(0.875rem, 0.8rem + 0.35vw, 1rem)/1.35 var(--ak-font-sans);
+  text-align: center; text-wrap: balance;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 220ms var(--ak-ease-standard), transform 220ms var(--ak-ease-standard);
+  pointer-events: none;
+}
+.cue[data-on] { opacity: 1; transform: none; }
+.who { display: block; font-size: 0.75em; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ak-color-accent); margin-bottom: 0.15em; }
+
+.controls { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: var(--ak-space-2); }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.45em; height: 44px; padding: 0 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--ak-radius-pill);
+  background: rgba(255, 250, 244, 0.86); color: #2a1a0e;
+  font: 600 0.9375rem/1 var(--ak-font-sans); cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(60, 35, 15, 0.18);
+  transition: transform var(--ak-dur-fast) var(--ak-ease-standard), background var(--ak-dur-fast) var(--ak-ease-standard);
+}
+.btn[aria-pressed="true"] { background: var(--ak-color-accent); color: var(--ak-color-on-accent); border-color: transparent; }
+.icon { width: 44px; padding: 0; justify-content: center; }
+@media (hover: hover) { .btn:hover { transform: translateY(-1px); background: #fff; } .btn[aria-pressed="true"]:hover { background: var(--ak-color-accent); filter: brightness(1.06); } }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 3px; }
+
+.caption { font-size: var(--ak-text-small); color: var(--ak-color-text-2); text-align: center; }
+
+@media (max-width: 1000px) {
+  .frame { height: auto; width: min(100%, 400px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film { animation: none; }
+  .cue { transition: none; }
+}
