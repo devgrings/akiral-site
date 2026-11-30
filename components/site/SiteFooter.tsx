@@ -31,7 +31,8 @@ export function SiteFooter({ locale, t, altHref }: { locale: Locale; t: Dictiona
             <ul className={s.footList}>
               <li><a href={whatsappUrl(t.contactCta.waMessage)} target="_blank" rel="noopener">WhatsApp {config.whatsapp.display}</a></li>
               {config.email && <li><a href={`mailto:${config.email}`}>{config.email}</a></li>}
-              <li><a href={href("contact", locale)}>{t.nav.cta}</a></li>
+              {config.calUrl && <li><a href={config.calUrl} target="_blank" rel="noopener">{t.contactCta.schedule}</a></li>}
+              <li><a href={href("contact", locale)}>{t.contact.label}</a></li>
             </ul>
           </div>
           <div>

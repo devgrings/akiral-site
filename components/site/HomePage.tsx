@@ -3,17 +3,18 @@ import { BrowserFrame, PhoneFrame } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { getDictionary } from "@/content/dictionary";
-import { cases, getCase, hostOf } from "@/content/cases";
-import { config, whatsappUrl } from "@/content/config";
+import { cases, getCase } from "@/content/cases";
+import { config, talkLink, whatsappUrl } from "@/content/config";
 import { caseHref, href, type Locale } from "@/lib/i18n";
 import s from "./home.module.css";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
+  const talk = talkLink(locale);
   const resolve = (target: string) => (target.startsWith("case:") ? caseHref(target.slice(5), locale) : target);
-  // Capa com trabalho real (sem simulações): desktop da Rotta Garage + celular da Garagem Clean Car.
-  const rotta = getCase("rotta-garage")!;
-  const cleancar = getCase("garagem-clean-car")!;
+  // Capa com trabalho real (sem simulações): o Discaaí, projeto principal (P14).
+  const main = getCase("discaai")!;
+  const mainName = main.name[locale];
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
@@ -25,16 +26,16 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h1 id="titulo" className={s.heroTitle}>{t.hero.title}</h1>
             <p className={s.heroLede}>{t.hero.lede}</p>
             <div className={s.heroCta}>
-              <Button href={href("contact", locale)}>{t.nav.cta}</Button>
+              <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href="#projetos" variant="secondary">{t.hero.secondary}</Button>
             </div>
           </div>
           <figure className={s.heroWork}>
-            <a href={caseHref(rotta.slug, locale)} className={s.heroDesk} aria-label={rotta.name}>
-              <BrowserFrame url={hostOf(rotta.url)} src={rotta.images.desktop} alt={`${rotta.name}: ${rotta.summary[locale]}`} width={2880} height={1800} priority />
+            <a href={caseHref(main.slug, locale)} className={s.heroDesk} aria-label={mainName}>
+              <BrowserFrame src={main.images.desktop} alt={`${mainName}: ${main.summary[locale]}`} width={2880} height={1800} priority />
             </a>
-            <a href={caseHref(cleancar.slug, locale)} className={s.heroPhone} aria-label={cleancar.name}>
-              <PhoneFrame src={cleancar.images.mobile} alt={`${cleancar.name}: ${cleancar.summary[locale]}`} width={1000} height={2166} />
+            <a href={caseHref(main.slug, locale)} className={s.heroPhone} aria-label={`${mainName}, ${t.case.mobile.toLowerCase()}`}>
+              <PhoneFrame src={main.images.mobile} alt={`${mainName}: ${t.case.mobile}`} width={1000} height={2166} />
             </a>
             <figcaption className={s.heroCaption}><Caption as="span">{t.hero.caption}</Caption></figcaption>
           </figure>
@@ -45,7 +46,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">
         <Container>
           <SectionHeader id="titulo-projetos" label={t.projects.label} title={t.projects.title} description={t.projects.description} />
-          <ProjectsShowcase cases={cases} locale={locale} labels={t.projects} />
+          <ProjectsShowcase cases={cases} locale={locale} labels={{ ...t.projects, mobile: t.case.mobile }} />
           <div className={s.allLink}><TextLink href={href("work", locale)}>{t.projects.all}</TextLink></div>
         </Container>
       </section>
@@ -113,8 +114,8 @@ export function ContactBand({ locale }: { locale: Locale }) {
           <div className={s.ctaSide}>
             <p className={s.ctaText}>{t.contactCta.text}</p>
             <div className={s.ctaActions}>
-              <Button href={whatsappUrl(t.contactCta.waMessage)} onDark external>{t.contactCta.whatsapp}</Button>
-              {config.calUrl && <Button href={config.calUrl} variant="secondary" onDark external>{t.contactCta.schedule}</Button>}
+              {config.calUrl && <Button href={config.calUrl} onDark external>{t.contactCta.schedule}</Button>}
+              <Button href={whatsappUrl(t.contactCta.waMessage)} variant={config.calUrl ? "secondary" : undefined} onDark external>{t.contactCta.whatsapp}</Button>
               {config.email && <Button href={`mailto:${config.email}`} variant="secondary" onDark>{t.contactCta.email}</Button>}
               <Button href={href("contact", locale)} variant="secondary" onDark>{t.contactCta.page}</Button>
             </div>

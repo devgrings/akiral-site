@@ -4,13 +4,14 @@ import { Button, Container } from "@/components/ui/primitives";
 import { Logo } from "./Logo";
 import type { Dictionary } from "@/content/dictionary";
 import { href, homeAnchor, type Locale } from "@/lib/i18n";
-import { whatsappUrl } from "@/content/config";
+import { talkLink, whatsappUrl } from "@/content/config";
 import s from "./layout.module.css";
 
 export function SiteHeader({ locale, nav, waMessage, altHref, current }: { locale: Locale; nav: Dictionary["nav"]; waMessage: string; altHref: string; current?: "work" | "about" | "contact" }) {
   const [open, setOpen] = useState(false);
   const t = { nav, contactCta: { waMessage } };
   const home = href("home", locale);
+  const talk = talkLink(locale);
   const links = [
     { key: "work", label: t.nav.work, to: href("work", locale) },
     { key: "capabilities", label: t.nav.capabilities, to: homeAnchor("competencias", locale) },
@@ -37,7 +38,7 @@ export function SiteHeader({ locale, nav, waMessage, altHref, current }: { local
           </nav>
           <div className={s.actions}>
             <a className={s.lang} href={altHref} hrefLang={locale === "pt" ? "en" : "pt-BR"} aria-label={`${t.nav.switchTo} — ${t.nav.switchLabel}`}>{t.nav.switchTo}</a>
-            <span className={s.ctaDesktop}><Button href={href("contact", locale)} size="sm">{t.nav.cta}</Button></span>
+            <span className={s.ctaDesktop}><Button href={talk.href} external={talk.external} size="sm">{t.nav.cta}</Button></span>
             <button className={s.menuBtn} aria-expanded={open} aria-controls="menu-movel" onClick={() => setOpen((v) => !v)}>
               {open ? t.nav.close : t.nav.menu}
             </button>
@@ -48,7 +49,7 @@ export function SiteHeader({ locale, nav, waMessage, altHref, current }: { local
             {links.map((l) => <li key={l.key}><a href={l.to} onClick={() => setOpen(false)}>{l.label}</a></li>)}
           </ul>
           <div className={s.panelActions}>
-            <Button href={href("contact", locale)}>{t.nav.cta}</Button>
+            <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
             <Button href={whatsappUrl(t.contactCta.waMessage)} variant="secondary" external>WhatsApp</Button>
           </div>
         </div>

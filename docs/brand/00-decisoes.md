@@ -17,6 +17,8 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 | P11 | Publicação autorizada pelo cliente: substituir o akiral.com antigo pelo novo site via GitHub → Hostinger | ✅ | 2026-11-29 |
 | P12 | **Site publicado** em akiral.com (deploy `6a4cd98`, Node 22, auto-deploy de `devgrings/akiral-site` main). Conta GitHub da Hostinger trocada de devHoff para devgrings por decisão do cliente | ✅ | 2026-11-29 |
 | P13 | **Sem "cara de IA"** (pedido do cliente): removidas as demonstrações de agente (capa e seção "Em funcionamento"), selos "Demonstração", ponto pulsante, nota de IA, ênfases em serifa itálica, numeração "01 —" nos rótulos, setas decorativas e travessões em série. Capa passa a mostrar trabalho real (Rotta Garage + Garagem Clean Car). Revisa I7 e o uso da serifa em I6 | ✅ | 2026-11-29 |
+| P14 | **Projetos de clientes anônimos** (pedido do cliente): sem nome real, sem link para o site, cidade trocada pelo estado; capturas refeitas com logotipo, nome e endereço desfocados ou removidos; URLs novas (`/projetos/estudio-de-detalhamento`, `/garagem-com-agenda-online`, `/estetica-com-leva-e-traz`), as antigas dão 404. **Discaaí passa a ser o projeto principal** (primeiro da lista e capa). Revisa F1 | ✅ | 2026-11-29 |
+| P15 | **"Fale com a gente" abre o Calendly** do antigo "Agendar demo" (`calendly.com/arthur-renck3/book-demo`), no topo, na capa e nos casos; a faixa de contato traz "Agendar conversa" como ação principal. Resolve L3 e substitui T3 (Cal.com) | ✅ | 2026-11-29 |
 | T7 | Build compatível com a Hostinger (glibc antiga, sem SWC nativo): `next.config.mjs` + `next build --webpack`; tokens de fonte com nomes de família diretos | ✅ | 2026-11-29 |
 | A2 | Efeito da troca de conta: **sulmotor.com ficou sem provedor Git** (site no ar, deploy automático do `devHoff/sulmotors` desligado). Reconectar exige ação do Arthur | ⏳ | 2026-11-29 |
 | T5 | Dois layouts raiz (`app/(pt)`, `app/(en)`) + `experimental.globalNotFound` para `<html lang>` correto | ✅ | 2026-11-29 |
@@ -89,7 +91,7 @@ Status: ✅ aprovado · 🟡 proposto (aguarda aprovação) · ⏳ pendente de i
 |---|---|---|
 | L1 | E-mail institucional | ⏳ |
 | L2 | CNPJ e endereço no rodapé | ⏳ |
-| L3 | Conta Cal.com da Akiral | ⏳ |
+| L3 | Agenda de conversas | ✅ Calendly (P15) |
 | L4 | Página de privacidade (LGPD) | ⏳ Marco 7 |
 
 ## Site antigo (akiral.com)

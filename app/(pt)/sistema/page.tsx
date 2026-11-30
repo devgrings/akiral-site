@@ -125,7 +125,7 @@ export default function DesignSystem() {
 
           <h3 className={s.h3}>Cabeçalho de seção e legenda</h3>
           <SectionHeader label="01 — Projetos" title={<>Projetos em produção, <Em>cada um com sua identidade.</Em></>} description="Capturas reais dos sistemas que construímos." />
-          <Caption index={2} title="Rotta Garage">agenda online integrada</Caption>
+          <Caption index={2} title="Garagem com agenda online">agenda online integrada</Caption>
 
           <h3 className={s.h3}>Cartões de sistema, conexão e execução</h3>
           <div className={s.grid2}>
@@ -144,15 +144,15 @@ export default function DesignSystem() {
 
           <h3 className={s.h3}>Molduras (captura real)</h3>
           <div className={s.devices}>
-            <BrowserFrame url="max-d5i.pages.dev" src="/cases/max-desktop.jpg" alt="Página inicial do site Max Estética Automotiva" width={2880} height={1800} />
-            <PhoneFrame src="/cases/max-mobile.jpg" alt="Versão mobile do site Max Estética Automotiva" width={1000} height={2166} />
+            <BrowserFrame src="/cases/discaai-desktop.jpg" alt="Tela de entrada do Discaaí" width={2880} height={1800} />
+            <PhoneFrame src="/cases/discaai-mobile.jpg" alt="Discaaí no celular" width={1000} height={2166} />
           </div>
 
           <h3 className={s.h3}>Abas (teclado: ← → Home End)</h3>
           <Tabs label="Projetos" items={[
-            { id: "max", label: "Max Estética", content: <p className={s.note}>Galeria filtrável e arquivo do Instagram.</p> },
-            { id: "rotta", label: "Rotta Garage", content: <p className={s.note}>Agenda online e horário ao vivo.</p> },
             { id: "discaai", label: "Discaaí", content: <p className={s.note}>Da planilha ao painel de receita.</p> },
+            { id: "estudio", label: "Estúdio de detalhamento", content: <p className={s.note}>Galeria filtrável e arquivo do Instagram.</p> },
+            { id: "garagem", label: "Garagem com agenda online", content: <p className={s.note}>Agenda online e horário ao vivo.</p> },
           ]} />
 
           <h3 className={s.h3}>Campos</h3>

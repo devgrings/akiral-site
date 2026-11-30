@@ -45,10 +45,10 @@ export function LogPanel({ title = "execução", meta = "demo", lines, visible }
 /* ── Molduras de dispositivo (sempre com captura real) ─ */
 type Shot = { src: string | StaticImageData; alt: string; width?: number; height?: number; priority?: boolean };
 
-export function BrowserFrame({ url, src, alt, width = 1280, height = 800, priority }: Shot & { url: string }) {
+export function BrowserFrame({ url, src, alt, width = 1280, height = 800, priority }: Shot & { url?: string }) {
   return (
     <div className={s.browser}>
-      <div className={s.browserBar} aria-hidden="true"><i /><i /><i /><span>{url}</span></div>
+      <div className={s.browserBar} aria-hidden="true"><i /><i /><i />{url && <span>{url}</span>}</div>
       <Image className={s.shot} src={src} alt={alt} width={width} height={height} sizes="(max-width: 900px) 100vw, 60vw" priority={priority} />
     </div>
   );

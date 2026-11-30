@@ -22,17 +22,17 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <div style={{ display: "grid", gap: "var(--ak-space-4)" }}>
             <Caption>{c.channels}</Caption>
             <div className={s.channels}>
+              {config.calUrl && (
+                <a className={s.channel} href={config.calUrl} target="_blank" rel="noopener">
+                  <span><strong>{t.contactCta.schedule}</strong><span className={s.muted}>{config.calLabel}</span></span><span aria-hidden="true">↗</span>
+                </a>
+              )}
               <a className={s.channel} href={wa} target="_blank" rel="noopener">
                 <span><strong>WhatsApp</strong><span className={s.muted}>{config.whatsapp.display}</span></span><span aria-hidden="true">↗</span>
               </a>
               {config.email && (
                 <a className={s.channel} href={`mailto:${config.email}`}>
                   <span><strong>{c.email}</strong><span className={s.muted}>{config.email}</span></span><span aria-hidden="true">→</span>
-                </a>
-              )}
-              {config.calUrl && (
-                <a className={s.channel} href={config.calUrl} target="_blank" rel="noopener">
-                  <span><strong>{t.contactCta.schedule}</strong><span className={s.muted}>Cal.com</span></span><span aria-hidden="true">↗</span>
                 </a>
               )}
             </div>

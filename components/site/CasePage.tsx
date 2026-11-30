@@ -3,7 +3,8 @@ import { BrowserFrame, PhoneFrame } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ContactBand } from "./HomePage";
 import { getDictionary } from "@/content/dictionary";
-import { cases, hostOf, type Case } from "@/content/cases";
+import { cases, type Case } from "@/content/cases";
+import { talkLink } from "@/content/config";
 import { caseHref, href, type Locale } from "@/lib/i18n";
 import s from "./pages.module.css";
 
@@ -12,6 +13,8 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
   const idx = cases.findIndex((x) => x.slug === c.slug);
   const next = cases[(idx + 1) % cases.length];
   const other = locale === "pt" ? "en" : "pt";
+  const name = c.name[locale];
+  const talk = talkLink(locale);
 
   return (
     <PageShell locale={locale} altHref={caseHref(c.slug, other)} current="work">
@@ -20,24 +23,24 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
           <div style={{ display: "grid", gap: "var(--ak-space-5)" }}>
             <a className={s.back} href={href("work", locale)}>← {t.case.back}</a>
             <Caption index={idx + 1}>{c.kind === "client" ? t.case.client : t.case.product}</Caption>
-            <h1 className={s.pageTitle}>{c.name}</h1>
+            <h1 className={s.pageTitle}>{name}</h1>
             <p className={s.pageLede}>{c.summary[locale]}</p>
             <div className={s.actions}>
-              <Button href={c.url} external>{t.case.live}</Button>
+              <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next}</Button>
             </div>
           </div>
           <dl className={s.facts}>
             <div><dt>{t.case.type}</dt><dd>{c.kind === "client" ? t.case.client : t.case.product}</dd></div>
             <div><dt>{t.case.segment}</dt><dd>{c.segment[locale]}</dd></div>
-            {c.location && <div><dt>{t.case.location}</dt><dd>{c.location}</dd></div>}
+            {c.location && <div><dt>{t.case.location}</dt><dd>{c.location[locale]}</dd></div>}
             <div><dt>{t.case.stack}</dt><dd>{c.stack.join(" · ")}</dd></div>
           </dl>
         </header>
 
         <div className={s.stage}>
-          <BrowserFrame url={hostOf(c.url)} src={c.images.desktop} alt={`${c.name} — ${c.summary[locale]}`} width={2880} height={1800} priority />
-          <div className={s.stagePhone}><PhoneFrame src={c.images.mobile} alt={`${c.name} — ${t.case.mobile}`} width={1000} height={2166} /></div>
+          <BrowserFrame src={c.images.desktop} alt={`${name}: ${c.summary[locale]}`} width={2880} height={1800} priority />
+          <div className={s.stagePhone}><PhoneFrame src={c.images.mobile} alt={`${name}: ${t.case.mobile}`} width={1000} height={2166} /></div>
         </div>
       </Container>
 
@@ -96,8 +99,8 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
       <section className={s.section}>
         <Container>
           <div className={s.next}>
-            <div><Caption as="h2">{t.case.next}</Caption><a className={s.nextName} href={caseHref(next.slug, locale)}>{next.name}</a></div>
-            <Button href={c.url} variant="secondary" external>{t.case.live}</Button>
+            <div><Caption as="h2">{t.case.next}</Caption><a className={s.nextName} href={caseHref(next.slug, locale)}>{next.name[locale]}</a></div>
+            <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next}</Button>
           </div>
         </Container>
       </section>
