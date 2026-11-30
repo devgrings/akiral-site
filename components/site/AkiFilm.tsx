@@ -26,6 +26,18 @@ function parseCue(raw: string): Cue {
   return m ? { who: m[1].trim(), text: m[2].replace(/<\/v>/g, "").trim() } : { who: "", text: raw.trim() };
 }
 
+const toSec = (s: string) => s.split(":").reduce((acc, p) => acc * 60 + parseFloat(p), 0);
+
+function parseVtt(txt: string) {
+  return txt.replace(/\r/g, "").split(/\n\n+/).flatMap((block) => {
+    const lines = block.split("\n");
+    const i = lines.findIndex((l) => l.includes("-->"));
+    if (i < 0) return [];
+    const [a, b] = lines[i].split("-->").map((x) => toSec(x.trim().split(/\s+/)[0]));
+    return [{ a, b, cue: parseCue(lines.slice(i + 1).join(" ")) }];
+  });
+}
+
 export function AkiFilm({ locale, film }: { locale: Locale; film: Film }) {
   const t = copy[locale];
   const video = useRef<HTMLVideoElement>(null);
@@ -45,13 +57,20 @@ export function AkiFilm({ locale, film }: { locale: Locale; film: Film }) {
     const auto = !reduce && !saveData;
     if (!auto) userPaused.current = true;
 
-    // legendas desenhadas pela página (a faixa nativa fica oculta, mas ativa)
+    // legendas desenhadas pela página a partir do próprio .vtt (não depende do tipo MIME que o servidor envia)
     const tt = track.current?.track;
-    const onCue = () => {
-      const active = tt?.activeCues?.[0] as VTTCue | undefined;
-      setCue(active ? parseCue(active.text) : null);
+    if (tt) tt.mode = "hidden";
+    let cues: { a: number; b: number; cue: Cue }[] = [];
+    let alive = true;
+    fetch(film.captions).then((r) => r.text()).then((txt) => { if (alive) cues = parseVtt(txt); }).catch(() => {});
+    let last: Cue | null = null;
+    const onTime = () => {
+      const now = v.currentTime;
+      const hit = cues.find((c) => now >= c.a && now < c.b)?.cue ?? null;
+      if (hit !== last) { last = hit; setCue(hit); }
     };
-    if (tt) { tt.mode = "hidden"; tt.addEventListener("cuechange", onCue); }
+    v.addEventListener("timeupdate", onTime);
+    v.addEventListener("seeked", onTime);
 
     // só toca enquanto estiver visível
     const io = new IntersectionObserver(([e]) => {
@@ -59,8 +78,8 @@ export function AkiFilm({ locale, film }: { locale: Locale; film: Film }) {
       else if (!v.paused) v.pause();
     }, { threshold: 0.25 });
     io.observe(v);
-    return () => { io.disconnect(); tt?.removeEventListener("cuechange", onCue); };
-  }, []);
+    return () => { alive = false; io.disconnect(); v.removeEventListener("timeupdate", onTime); v.removeEventListener("seeked", onTime); };
+  }, [film.captions]);
 
   function toggleSound() {
     const v = video.current;
