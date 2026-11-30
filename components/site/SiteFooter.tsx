@@ -24,6 +24,7 @@ export function SiteFooter({ locale, t, altHref }: { locale: Locale; t: Dictiona
               <li><a href={homeAnchor("competencias", locale)}>{t.nav.capabilities}</a></li>
               <li><a href={homeAnchor("abordagem", locale)}>{t.nav.approach}</a></li>
               <li><a href={href("about", locale)}>{t.nav.about}</a></li>
+              <li><a href={href("invest", locale)}>{t.nav.invest}</a></li>
             </ul>
           </div>
           <div>

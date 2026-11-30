@@ -7,7 +7,7 @@ import { href, homeAnchor, type Locale } from "@/lib/i18n";
 import { talkLink, whatsappUrl } from "@/content/config";
 import s from "./layout.module.css";
 
-export function SiteHeader({ locale, nav, waMessage, altHref, current }: { locale: Locale; nav: Dictionary["nav"]; waMessage: string; altHref: string; current?: "work" | "about" | "contact" }) {
+export function SiteHeader({ locale, nav, waMessage, altHref, current }: { locale: Locale; nav: Dictionary["nav"]; waMessage: string; altHref: string; current?: "work" | "about" | "contact" | "invest" }) {
   const [open, setOpen] = useState(false);
   const t = { nav, contactCta: { waMessage } };
   const home = href("home", locale);
@@ -17,6 +17,7 @@ export function SiteHeader({ locale, nav, waMessage, altHref, current }: { local
     { key: "capabilities", label: t.nav.capabilities, to: homeAnchor("competencias", locale) },
     { key: "approach", label: t.nav.approach, to: homeAnchor("abordagem", locale) },
     { key: "about", label: t.nav.about, to: href("about", locale) },
+    { key: "invest", label: t.nav.invest, to: href("invest", locale) },
   ];
 
   useEffect(() => {

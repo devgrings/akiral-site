@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import s from "./layout.module.css";
 
 /** Estrutura comum: link de pular, cabeçalho, conteúdo principal e rodapé. */
-export function PageShell({ locale, altHref, current, children }: { locale: Locale; altHref: string; current?: "work" | "about" | "contact"; children: ReactNode }) {
+export function PageShell({ locale, altHref, current, children }: { locale: Locale; altHref: string; current?: "work" | "about" | "contact" | "invest"; children: ReactNode }) {
   const t = getDictionary(locale);
   return (
     <>

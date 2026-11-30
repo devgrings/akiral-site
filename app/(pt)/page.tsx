@@ -1,6 +1,6 @@
 import { HomePage } from "@/components/site/HomePage";
 import { getDictionary } from "@/content/dictionary";
-import { organizationJsonLd, pageMeta } from "@/lib/seo";
+import { homeJsonLd, pageMeta } from "@/lib/seo";
 import { routes } from "@/lib/i18n";
 
 const t = getDictionary("pt");
@@ -9,7 +9,7 @@ export const metadata = pageMeta({ locale: "pt", title: t.meta.homeTitle, descri
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd("pt")) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd("pt")) }} />
       <HomePage locale="pt" />
     </>
   );

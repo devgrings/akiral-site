@@ -56,6 +56,25 @@ export function HomePage({ locale }: { locale: Locale }) {
         </Container>
       </section>
 
+      {/* Investidores */}
+      <section className={`${s.section} ${s.investBand}`} aria-labelledby="titulo-investidores">
+        <Container>
+          <div className={s.cta}>
+            <div>
+              <Caption>{t.startup.label}</Caption>
+              <h2 id="titulo-investidores" className={s.investTitle}>{t.startup.title}</h2>
+            </div>
+            <div className={s.ctaSide}>
+              <p className={s.ctaText}>{t.startup.text}</p>
+              <div className={s.ctaActions}>
+                <Button href={href("invest", locale)}>{t.startup.cta}</Button>
+                {config.calUrl && <Button href={config.calUrl} variant="secondary" external>{t.contactCta.schedule}</Button>}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* O que fazemos */}
       <section id="competencias" className={s.section} aria-labelledby="titulo-competencias">
         <Container>
@@ -99,6 +118,21 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className={s.teaserText}>{t.aboutTeaser.text}</p>
               <Button href={href("about", locale)} variant="secondary">{t.aboutTeaser.cta}</Button>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Perguntas frequentes (também em FAQPage JSON-LD, para buscadores e assistentes de IA) */}
+      <section id="perguntas" className={`${s.section} ${s.border}`} aria-labelledby="titulo-perguntas">
+        <Container>
+          <SectionHeader id="titulo-perguntas" label={t.faq.label} title={t.faq.title} />
+          <div className={s.faq}>
+            {t.faq.items.map((f, i) => (
+              <details key={f.q} className={s.faqItem} open={i === 0}>
+                <summary><h3>{f.q}</h3></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </Container>
       </section>

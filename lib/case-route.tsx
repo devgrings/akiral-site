@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CasePage } from "@/components/site/CasePage";
 import { cases, getCase } from "@/content/cases";
 import { config } from "@/content/config";
-import { pageMeta } from "./seo";
+import { pageMeta, productJsonLd } from "./seo";
 import { caseHref, type Locale } from "./i18n";
 
 /** Fábrica das rotas de estudo de caso, compartilhada por PT e EN. */
@@ -18,7 +18,7 @@ export function caseRoute(locale: Locale) {
     Page: async function Page({ params }: Props) {
       const c = getCase((await params).slug);
       if (!c) notFound();
-      const jsonLd = { "@context": "https://schema.org", "@type": "CreativeWork", name: c.name[locale], description: c.summary[locale], url: `${config.url}${caseHref(c.slug, locale)}`, creator: { "@type": "Organization", name: "Akiral" } };
+      const jsonLd = { ...productJsonLd(c, locale), creator: { "@type": "Organization", "@id": `${config.url}/#organizacao`, name: config.name, url: config.url } };
       return (
         <>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

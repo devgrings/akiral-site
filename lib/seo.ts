@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { alternates, type Locale } from "./i18n";
+import { alternates, caseHref, routes, type Locale } from "./i18n";
 import { config } from "@/content/config";
+import { getDictionary } from "@/content/dictionary";
+import { getCase, type Case } from "@/content/cases";
 
 /** Metadados padrão de uma página bilíngue (06-arquitetura.md §8). */
 export function pageMeta({ locale, title, description, paths }: { locale: Locale; title: string; description: string; paths: Record<Locale, string> }): Metadata {
@@ -22,12 +24,71 @@ export function pageMeta({ locale, title, description, paths }: { locale: Locale
   };
 }
 
-export const organizationJsonLd = (locale: Locale) => ({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: config.name,
-  url: config.url,
-  logo: `${config.url}/icon.svg`,
-  description: locale === "pt" ? "Engenharia digital aplicada." : "Applied digital engineering.",
-  contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: `+${config.whatsapp.number}`, availableLanguage: ["Portuguese", "English"] }],
-});
+const abs = (p: string) => `${config.url}${p === "/" ? "" : p}`;
+const ORG_ID = `${config.url}/#organizacao`;
+
+/**
+ * Dados estruturados da home (SEO e buscas com IA): organização, site, produto e perguntas frequentes,
+ * num único @graph com IDs estáveis para que buscadores e assistentes liguem as entidades.
+ */
+export function homeJsonLd(locale: Locale) {
+  const t = getDictionary(locale);
+  const product = getCase("discaai")!;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: config.name,
+        url: config.url,
+        logo: `${config.url}/icon.svg`,
+        slogan: t.hero.title,
+        description: t.meta.homeDescription,
+        areaServed: "BR",
+        knowsAbout: locale === "pt"
+          ? ["automação de processos", "desenvolvimento de software sob medida", "sites", "sistemas web", "software de vendas por telefone", "integração com WhatsApp"]
+          : ["process automation", "custom software development", "websites", "web systems", "phone sales software", "WhatsApp integration"],
+        founder: config.people.map((p) => ({
+          "@type": "Person",
+          name: p.name,
+          jobTitle: p.role[locale],
+          ...(p.linkedin ? { sameAs: [p.linkedin] } : {}),
+        })),
+        contactPoint: [
+          { "@type": "ContactPoint", contactType: "sales", telephone: `+${config.whatsapp.number}`, availableLanguage: ["Portuguese", "English"], ...(config.calUrl ? { url: config.calUrl } : {}) },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${config.url}/#site`,
+        url: config.url,
+        name: config.name,
+        inLanguage: locale === "pt" ? "pt-BR" : "en",
+        publisher: { "@id": ORG_ID },
+      },
+      productJsonLd(product, locale, false),
+      {
+        "@type": "FAQPage",
+        "@id": `${abs(routes.home[locale])}#perguntas`,
+        mainEntity: t.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
+}
+
+/** Produto próprio como SoftwareApplication; projetos de clientes como CreativeWork. */
+export function productJsonLd(c: Case, locale: Locale, withContext = true) {
+  const url = abs(caseHref(c.slug, locale));
+  const base = {
+    ...(withContext ? { "@context": "https://schema.org" } : {}),
+    name: c.name[locale],
+    description: c.summary[locale],
+    url,
+    image: `${config.url}${c.images.desktop}`,
+    inLanguage: locale === "pt" ? "pt-BR" : "en",
+  };
+  return c.kind === "product"
+    ? { ...base, "@type": "SoftwareApplication", "@id": `${url}#produto`, applicationCategory: "BusinessApplication", operatingSystem: "Web", publisher: { "@id": ORG_ID }, creator: { "@id": ORG_ID } }
+    : { ...base, "@type": "CreativeWork", "@id": `${url}#projeto`, creator: { "@id": ORG_ID }, genre: c.segment[locale] };
+}

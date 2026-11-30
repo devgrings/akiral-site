@@ -51,9 +51,19 @@
 .principles { list-style: none; display: grid; gap: 0; }
 .principles li { display: flex; gap: var(--ak-space-4); padding: var(--ak-space-4) 0; border-bottom: 1px solid var(--ak-color-border); font-size: var(--ak-text-lead); }
 .principles li::before { content: "—"; color: var(--ak-color-text-3); }
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--ak-grid-gap); }
-.person img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--ak-radius-lg); background: var(--ak-color-surface-sunken); }
-.person h3 { margin-top: var(--ak-space-3); font-weight: 600; }
+.people { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--ak-space-4); }
+.person { display: flex; align-items: center; gap: var(--ak-space-4); padding: var(--ak-space-5); background: var(--ak-color-surface); border: 1px solid var(--ak-color-border); border-radius: var(--ak-radius-lg); }
+.person img, .avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.avatar { display: grid; place-items: center; background: var(--ak-color-panel); color: var(--ak-color-accent); font: 600 1.125rem/1 var(--ak-font-sans); letter-spacing: -0.02em; }
+.person h3 { font-weight: 600; letter-spacing: -0.01em; }
+.personLink { display: inline-block; margin-top: var(--ak-space-1); font-size: var(--ak-text-small); font-weight: 500; color: var(--ak-color-accent-text); }
+
+/* ── Investir ──────────────────────────── */
+.stageList { display: grid; border-top: 1px solid var(--ak-color-text); }
+.stageList > div { display: grid; grid-template-columns: 12rem 1fr; gap: var(--ak-space-4); padding: var(--ak-space-4) 0; border-bottom: 1px solid var(--ak-color-border); align-items: baseline; }
+.stageList dt { font: 500 var(--ak-text-mono)/1.5 var(--ak-font-mono); letter-spacing: var(--ak-tracking-mono); text-transform: uppercase; color: var(--ak-color-text-2); }
+.stageList dd { font-size: var(--ak-text-lead); }
+@media (max-width: 640px) { .stageList > div { grid-template-columns: 1fr; gap: 2px; } }
 
 /* ── Contato ───────────────────────────── */
 .contactGrid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); padding-bottom: var(--ak-space-section); align-items: start; }

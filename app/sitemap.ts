@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entry(routes.home, 1),
     ...entry(routes.work, 0.9),
     ...cases.flatMap((c) => entry({ pt: caseHref(c.slug, "pt"), en: caseHref(c.slug, "en") }, 0.8)),
+    ...entry(routes.invest, 0.8),
     ...entry(routes.about, 0.7),
     ...entry(routes.contact, 0.7),
     ...entry(routes.privacy, 0.3),

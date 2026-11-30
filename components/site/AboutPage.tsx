@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { Caption, Container, TextLink } from "@/components/ui/primitives";
 import { PageShell } from "./PageShell";
 import { ContactBand } from "./HomePage";
+import { Founders } from "./Founders";
 import { getDictionary } from "@/content/dictionary";
 import { config } from "@/content/config";
 import { href, homeAnchor, type Locale } from "@/lib/i18n";
@@ -42,16 +42,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <Container>
             <div className={s.split}>
               <div className={s.splitLabel}><Caption as="h2">{a.peopleTitle}</Caption></div>
-              <div className={s.splitBody}>
-                <div className={s.people}>
-                  {config.people.map((p) => (
-                    <figure key={p.name} className={s.person}>
-                      <Image src={p.photo} alt={p.name} width={440} height={550} />
-                      <figcaption><h3>{p.name}</h3><p className={s.muted}>{p.role[locale]}</p></figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
+              <div className={s.splitBody}><Founders locale={locale} /></div>
             </div>
           </Container>
         </section>

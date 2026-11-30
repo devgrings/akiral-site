@@ -16,8 +16,11 @@ export const config = {
   calUrl: "https://calendly.com/arthur-renck3/book-demo" as string | null,
   calLabel: "Calendly",
   legal: null as { company: string; cnpj: string; city: string } | null, // L2
-  /** D4 — pessoas exibidas em Sobre. Vazio = seção oculta. */
-  people: [] as { name: string; role: { pt: string; en: string }; photo: string }[],
+  /** D4 — fundadores (Sobre e Investir). `linkedin`/`photo` null = não exibe link/foto (usa iniciais). */
+  people: [
+    { name: "Arthur Renck Hoffmann", role: { pt: "Cofundador", en: "Co-founder" }, linkedin: null, photo: null },
+    { name: "Luis Henrique Grings", role: { pt: "Cofundador", en: "Co-founder" }, linkedin: null, photo: null },
+  ] as { name: string; role: { pt: string; en: string }; linkedin: string | null; photo: string | null }[],
 } as const;
 
 export function whatsappUrl(message: string) {

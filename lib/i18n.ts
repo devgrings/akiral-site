@@ -7,6 +7,7 @@ export const routes = {
   work: { pt: "/projetos", en: "/en/work" },
   about: { pt: "/sobre", en: "/en/about" },
   contact: { pt: "/contato", en: "/en/contact" },
+  invest: { pt: "/investir", en: "/en/invest" },
   privacy: { pt: "/privacidade", en: "/en/privacy" },
 } as const;
 
