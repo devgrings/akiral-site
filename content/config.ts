@@ -12,9 +12,9 @@ export const config = {
     display: "+55 51 99884-1412",
   },
   email: null as string | null, // L1 — e-mail institucional
-  /** L3 — agenda de conversas (Calendly do "Agendar demo" do site antigo). */
-  calUrl: "https://calendly.com/arthur-renck3/book-demo" as string | null,
-  calLabel: "Calendly",
+  /** L3: agenda de conversas no Cal.com (substituiu o Calendly em 30/11/2026). */
+  calUrl: "https://cal.com/akiral-software/conversa" as string | null,
+  calLabel: "Cal.com",
   legal: null as { company: string; cnpj: string; city: string } | null, // L2
   /** D4 — fundadores (Sobre e Investir). `linkedin`/`photo` null = não exibe link/foto (usa iniciais). */
   people: [
