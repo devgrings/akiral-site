@@ -6,12 +6,12 @@ import type { Locale } from "@/lib/i18n";
  */
 const pt = {
   meta: {
-    homeTitle: "Akiral | Startup de software e automação de processos",
-    homeDescription: "A Akiral é uma startup brasileira de software. Criou o Discaaí, plataforma de vendas por telefone e WhatsApp, e desenvolve sites, sistemas e automações sob medida.",
+    homeTitle: "Automação de Processos e Software Sob Medida | Akiral",
+    homeDescription: "A Akiral desenvolve automações para empresas, integra sistemas e cria software sob medida para agendamento, cadastro, cobrança e relatórios.",
     investTitle: "Investir na Akiral | Startup de software",
     investDescription: "Conheça a proposta da Akiral para investidores: o Discaaí, plataforma de vendas por telefone e WhatsApp, o estágio do produto e os fundadores.",
-    workTitle: "Projetos | Akiral",
-    workDescription: "Sites e sistemas em uso, construídos pela Akiral para operações reais.",
+    workTitle: "Projetos de Software e Automação | Akiral",
+    workDescription: "Conheça o Discaaí, plataforma de vendas por telefone, e explore projetos de sites empresariais e agendamento online desenvolvidos pela Akiral.",
     aboutTitle: "Sobre | Akiral",
     aboutDescription: "Propósito, princípios e a forma de trabalhar da Akiral.",
     contactTitle: "Contato | Akiral",
@@ -24,7 +24,7 @@ const pt = {
   hero: {
     kicker: "Akiral · Startup de software",
     title: "Transformamos trabalho manual em sistemas",
-    lede: "Agendamento, cadastro, cobrança e relatórios rodando sozinhos. Software sob medida e um produto próprio, o Discaaí.",
+    lede: "Desenvolvemos software sob medida e integramos sistemas para automatizar agendamentos, cadastros, cobranças e relatórios.",
     facts: [
       { label: "O que fazemos", text: "Software, sistemas e automações" },
       { label: "Produto", text: "Discaaí, vendas por telefone" },
@@ -219,12 +219,12 @@ export type Dictionary = typeof pt;
 
 const en: Dictionary = {
   meta: {
-    homeTitle: "Akiral | Software and process automation startup",
-    homeDescription: "Akiral is a Brazilian software startup. It built Discaaí, a phone and WhatsApp sales platform, and develops custom websites, systems and automations.",
+    homeTitle: "Business Process Automation and Custom Software | Akiral",
+    homeDescription: "Akiral builds custom software and integrates business systems to automate scheduling, data entry, billing, and reporting.",
     investTitle: "Invest in Akiral | Software startup",
     investDescription: "Akiral for investors: Discaaí, a phone and WhatsApp sales platform, the product's stage and the founders.",
-    workTitle: "Work | Akiral",
-    workDescription: "Websites and systems in use, built by Akiral for real operations.",
+    workTitle: "Software and Automation Projects | Akiral",
+    workDescription: "Explore Discaaí, Akiral’s phone sales platform, alongside business websites and online booking projects.",
     aboutTitle: "About | Akiral",
     aboutDescription: "Akiral's purpose, principles and way of working.",
     contactTitle: "Contact | Akiral",
@@ -237,7 +237,7 @@ const en: Dictionary = {
   hero: {
     kicker: "Akiral · Software startup",
     title: "We turn manual work into systems",
-    lede: "Scheduling, data entry, billing and reports that run on their own. Custom software and our own product, Discaaí.",
+    lede: "We build custom software and connect business systems to automate scheduling, data entry, billing, and reporting.",
     facts: [
       { label: "What we do", text: "Software, systems and automations" },
       { label: "Product", text: "Discaaí, phone sales" },

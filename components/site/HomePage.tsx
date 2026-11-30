@@ -5,6 +5,7 @@ import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { HeroScene } from "./HeroScene";
 import { HeroVideo } from "./HeroVideo";
+import { AkiWorkflow } from "./AkiWorkflow";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
 import { getDictionary } from "@/content/dictionary";
@@ -41,6 +42,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className={s.heroCta}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
+              {heroVideo && <TextLink href="#aki-em-acao">{locale === "pt" ? "Veja a Aki em ação" : "See Aki in action"}</TextLink>}
             </div>
           </div>
           {!heroVideo && (
@@ -89,6 +91,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </Container>
       </section>
+
+      {heroVideo && (
+        <Container>
+          <AkiWorkflow locale={locale} src={heroVideo.src} poster={heroVideo.poster} />
+        </Container>
+      )}
 
       {/* Como trabalhamos */}
       <section id="abordagem" className={`${s.section} ${s.tinted}`} aria-labelledby="titulo-abordagem">

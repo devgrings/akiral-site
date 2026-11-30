@@ -42,7 +42,7 @@ export function homeJsonLd(locale: Locale) {
         "@id": ORG_ID,
         name: config.name,
         url: config.url,
-        logo: `${config.url}/icon.svg`,
+        logo: `${config.url}/brand/akiral-logo-dark.png`,
         slogan: t.hero.title,
         description: t.meta.homeDescription,
         areaServed: "BR",
