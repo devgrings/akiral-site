@@ -4,6 +4,7 @@ import { BrowserFrame, SampleNote } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { HeroScene } from "./HeroScene";
+import { HeroVideo } from "./HeroVideo";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
 import { getDictionary } from "@/content/dictionary";
@@ -19,12 +20,15 @@ export function HomePage({ locale }: { locale: Locale }) {
   const caseOf = (target: string) => (target.startsWith("case:") ? getCase(target.slice(5)) : undefined);
   // Capa: o Discaaí, projeto principal (P14).
   const main = getCase("discaai")!;
+  const heroVideo = config.heroVideo;
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
-      {/* Capa: modelo em duas colunas (P21) — texto à esquerda, Discaaí no notebook e no celular à direita */}
+      {/* Capa (P21/P24): texto à esquerda; à direita, o vídeo 3D da raposa (se houver) ou a animação */}
+      <div className={heroVideo ? s.heroWrap : undefined}>
+      {heroVideo && <HeroVideo src={heroVideo.src} webm={heroVideo.webm} poster={heroVideo.poster} />}
       <Container>
-        <section className={s.hero} aria-labelledby="titulo">
+        <section className={`${s.hero} ${heroVideo ? s.heroOverVideo : ""}`} aria-labelledby="titulo">
           <div className={s.heroText}>
             <p className={s.kicker}>{t.hero.kicker}</p>
             <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} />
@@ -39,15 +43,17 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
             </div>
           </div>
-          {/* P24: no lugar das telas, a raposa da Akiral testando o Discaaí (animação em loop) */}
+          {!heroVideo && (
           <figure className={s.heroWork}>
             <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
               <HeroScene labels={t.hero.scene} />
             </a>
             <figcaption className={s.heroCaption}><Caption as="span">{t.hero.caption}</Caption></figcaption>
           </figure>
+          )}
         </section>
       </Container>
+      </div>
 
       {/* Projetos */}
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">

@@ -49,6 +49,26 @@
 @keyframes float { 50% { transform: translateY(-9px); } }
 .deviceLink { display: block; border-radius: var(--ak-radius-lg); }
 .deviceLink:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 4px; }
+/* capa com vídeo 3D de fundo: o degradê usa a cor do fundo da página, então funciona nos dois temas */
+.heroWrap { position: relative; overflow: hidden; isolation: isolate; }
+.heroVideo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.heroVideoEl { width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; display: block; animation: fadeIn 1.2s 150ms var(--ak-ease-out-expo) both; }
+.heroVideo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, var(--ak-color-bg) 0%, var(--ak-color-bg) 34%, color-mix(in srgb, var(--ak-color-bg) 72%, transparent) 46%, transparent 66%),
+    linear-gradient(0deg, var(--ak-color-bg) 0%, transparent 22%),
+    linear-gradient(180deg, var(--ak-color-bg) 0%, transparent 14%);
+}
+.heroOverVideo { min-height: min(82vh, 780px); grid-template-columns: minmax(0, 0.95fr) 1fr; }
+@keyframes fadeIn { from { opacity: 0; } }
+@media (max-width: 900px) {
+  .heroVideo { position: relative; inset: auto; z-index: 0; aspect-ratio: 16 / 10; }
+  .heroVideoEl { object-position: 82% 50%; }
+  .heroVideo::after { background: linear-gradient(0deg, var(--ak-color-bg) 0%, transparent 40%), linear-gradient(180deg, var(--ak-color-bg) 0%, transparent 18%); }
+  .heroOverVideo { min-height: 0; margin-top: -12%; position: relative; }
+}
+@media (prefers-reduced-motion: reduce) { .heroVideoEl { animation: none; } }
 .heroCaption > * { display: block; line-height: 1.45; }
 .heroCaption { margin-top: var(--ak-space-2); text-align: center; animation: fadeUp 1s 900ms var(--ak-ease-out-expo) both; }
 

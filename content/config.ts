@@ -15,6 +15,12 @@ export const config = {
   /** L3: agenda de conversas no Cal.com (substituiu o Calendly em 30/11/2026). */
   calUrl: "https://cal.com/akiral-software/conversa" as string | null,
   calLabel: "Cal.com",
+  /**
+   * P24: vídeo 3D da raposa na capa (16:9, raposa à direita, espaço livre à esquerda).
+   * Coloque os arquivos em public/video/ e preencha aqui; enquanto for null, a capa usa a animação.
+   * Ex.: { src: "/video/akiral-raposa.mp4", webm: "/video/akiral-raposa.webm", poster: "/video/akiral-raposa.jpg" }
+   */
+  heroVideo: null as null | { src: string; poster: string; webm?: string },
   legal: null as { company: string; cnpj: string; city: string } | null, // L2
   /** D4 — fundadores (Sobre e Investir). `linkedin`/`photo` null = não exibe link/foto (usa iniciais). */
   people: [
