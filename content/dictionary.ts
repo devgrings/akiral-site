@@ -23,7 +23,12 @@ const pt = {
   hero: {
     kicker: "Akiral · Engenharia digital",
     title: "Transformamos trabalho manual em sistemas.",
-    lede: "Projetamos, construímos e mantemos sites, sistemas e automações sob medida para empresas que cresceram além das planilhas.",
+    lede: "Agendamento, cadastro, cobrança e relatórios que hoje dependem de alguém copiar, conferir e repassar viram sistemas que fazem isso sozinhos.",
+    facts: [
+      { label: "O que fazemos", text: "Sites, sistemas e automações sob medida." },
+      { label: "Para quem", text: "Empresas que cresceram além das planilhas." },
+      { label: "Como trabalhamos", text: "Do diagnóstico à manutenção, junto com você." },
+    ],
     secondary: "Ver projetos",
     caption: "Discaaí, software de vendas por telefone: fila de ligações, WhatsApp em um clique e painel de receita.",
   },
@@ -167,7 +172,12 @@ const en: Dictionary = {
   hero: {
     kicker: "Akiral · Digital engineering",
     title: "We turn manual work into systems.",
-    lede: "We design, build and maintain custom websites, systems and automations for companies that have outgrown spreadsheets.",
+    lede: "Scheduling, data entry, billing and reports that today depend on someone copying, checking and passing things on become systems that do it on their own.",
+    facts: [
+      { label: "What we do", text: "Custom websites, systems and automations." },
+      { label: "Who it's for", text: "Companies that have outgrown spreadsheets." },
+      { label: "How we work", text: "From diagnosis to maintenance, together with you." },
+    ],
     secondary: "See our work",
     caption: "Discaaí, phone sales software: call queue, one-click WhatsApp and a revenue dashboard.",
   },

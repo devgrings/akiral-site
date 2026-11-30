@@ -21,10 +21,15 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* Capa */}
       <Container>
         <section className={s.hero} aria-labelledby="titulo">
-          <div>
+          <div className={s.heroText}>
             <p className={s.kicker}>{t.hero.kicker}</p>
             <h1 id="titulo" className={s.heroTitle}>{t.hero.title}</h1>
             <p className={s.heroLede}>{t.hero.lede}</p>
+            <dl className={s.heroFacts}>
+              {t.hero.facts.map((f) => (
+                <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>
+              ))}
+            </dl>
             <div className={s.heroCta}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href="#projetos" variant="secondary">{t.hero.secondary}</Button>
