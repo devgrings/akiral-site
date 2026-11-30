@@ -1,7 +1,8 @@
 /* Base global — usa apenas tokens --ak-* (app/styles/tokens.css). */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
 body {
+  overflow-x: clip;
   background: var(--ak-color-bg);
   color: var(--ak-color-text);
   font-family: var(--ak-font-sans);
