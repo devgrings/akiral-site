@@ -20,7 +20,10 @@ export const config = {
    * Coloque os arquivos em public/video/ e preencha aqui; enquanto for null, a capa usa a animação.
    * Ex.: { src: "/video/akiral-raposa.mp4", webm: "/video/akiral-raposa.webm", poster: "/video/akiral-raposa.jpg" }
    */
-  heroVideo: null as null | { src: string; poster: string; webm?: string },
+  heroVideo: {
+    src: "/hero/aki.mp4",
+    poster: "/hero/aki.webp",
+  } as null | { src: string; poster: string; webm?: string },
   legal: null as { company: string; cnpj: string; city: string } | null, // L2
   /** D4 — fundadores (Sobre e Investir). `linkedin`/`photo` null = não exibe link/foto (usa iniciais). */
   people: [
