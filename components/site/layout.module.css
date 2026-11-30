@@ -4,7 +4,7 @@
 /* ── Logo (imagem original; versão clara no tema escuro, escura no tema claro) ── */
 .logo { display: inline-flex; align-items: center; color: inherit; text-decoration: none; border-radius: 6px; }
 .logo:focus-visible { outline: none; box-shadow: var(--ak-ring); }
-.logoImg { display: inline-block; height: 34px; aspect-ratio: 843 / 373; position: relative; }
+.logoImg { display: inline-block; height: 30px; aspect-ratio: 947 / 405; position: relative; }
 .logoImg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity var(--ak-dur-base); }
 .logoDark { opacity: 0; }
 :root[data-theme="light"] .logoImg:not(.logoOnDark) .logoLight { opacity: 0; }
@@ -64,7 +64,7 @@
 .footer a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ak-color-panel), 0 0 0 4px var(--ak-color-accent); border-radius: 2px; }
 .footGrid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--ak-grid-gap); }
 .footBrand { color: var(--ak-color-on-panel); display: grid; gap: var(--ak-space-3); align-content: start; }
-.footBrand .logoImg { height: 40px; }
+.footBrand .logoImg { height: 34px; }
 .footTitle { font: 500 var(--ak-text-small)/1.4 var(--ak-font-ui); color: var(--ak-color-on-panel-2); margin-bottom: var(--ak-space-3); }
 .footList { list-style: none; display: grid; gap: var(--ak-space-2); }
 .footBottom { display: flex; justify-content: space-between; gap: var(--ak-space-4); flex-wrap: wrap; margin-top: var(--ak-space-16); padding-top: var(--ak-space-6); border-top: 1px solid var(--ak-color-panel-border); }
