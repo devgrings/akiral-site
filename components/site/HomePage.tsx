@@ -94,11 +94,9 @@ export function HomePage({ locale }: { locale: Locale }) {
         </Container>
       </section>
 
-      {heroVideo && (
-        <Container>
-          <AkiWorkflow locale={locale} src={heroVideo.src} poster={heroVideo.poster} />
-        </Container>
-      )}
+      <Container>
+        <AkiWorkflow locale={locale} src={config.workflowVideo.src} poster={config.workflowVideo.poster} />
+      </Container>
 
       {/* Como trabalhamos */}
       <section id="abordagem" className={`${s.section} ${s.tinted}`} aria-labelledby="titulo-abordagem">
