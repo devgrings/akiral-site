@@ -11,6 +11,7 @@ export function AkiHelp({ locale, items, contact }: {
   contact: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [awake, setAwake] = useState(false);
   const [answer, setAnswer] = useState("");
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState(false);
@@ -49,28 +50,51 @@ export function AkiHelp({ locale, items, contact }: {
         ref={trigger}
         type="button"
         className={s.trigger}
+        data-awake={open || awake ? "" : undefined}
         aria-label={open ? (pt ? "Fechar ajuda da Aki" : "Close Aki’s help") : (pt ? "Acordar a Aki e ver dúvidas" : "Wake Aki and browse questions")}
         aria-expanded={open}
         aria-controls="aki-help"
         onClick={() => setOpen(!open)}
+        onFocus={() => setAwake(true)}
+        onBlur={() => setAwake(false)}
       >
-        <svg viewBox="0 0 104 70" aria-hidden="true">
-          <ellipse cx="54" cy="60" rx="44" ry="5" fill="#171214" opacity=".16" />
-          <path d="M29 49C29 31 48 27 61 32c13 3 22 12 21 23H27Z" fill="#df5318" />
-          <path d="M74 35c15-8 25 0 24 11-1 15-25 18-49 14-7-1-11-4-15-8 20 4 29-7 40-17Z" fill="#f26522" />
-          <path d="M35 52c8 2 13 0 19-2 1 5 6 8 10 11-13 0-24-2-29-9Z" fill="#fff0d9" />
-          <g className={s.head}>
-            <path d="m15 42 2-19 13 12 11-2 10-13 4 22c2 10-7 17-19 17-12 0-23-5-26-12Z" fill="#f27630" />
-            <path d="m19 28 8 9-8 2Zm31-2 2 13-9-4Z" fill="#72341b" />
-            <path d="M11 46c11 0 18 1 23 7 7-6 14-7 21-8-1 8-8 13-19 14-11 0-20-4-25-13Z" fill="#fff0d9" />
-            <path d="M24 46q3 3 7 0m9 0q3 3 6 0" stroke="#38231d" strokeWidth="1.8" strokeLinecap="round" fill="none" className={s.sleep} />
-            <g fill="#38231d" className={s.awake}><ellipse cx="28" cy="45" rx="2" ry="2.5" /><ellipse cx="43" cy="45" rx="2" ry="2.5" /></g>
-            <ellipse cx="35" cy="53" rx="2.5" ry="1.6" fill="#38231d" />
+        {/* A Aki dorme enroladinha na borda inferior da janela: a base do desenho é a linha y=70. */}
+        <svg viewBox="0 0 132 70" aria-hidden="true">
+          <g className={s.body}>
+            <path d="M36 70C36 45 55 30 79 30c24 0 40 16 40 40Z" fill="#e0581c" />
           </g>
+          {/* Rabo: volume redondo atrás das costas que desce pela frente do corpo até a ponta branca, sob o queixo. */}
+          <g className={s.tail}>
+            <path d="M90 34c10-6 28-6 36 4 6 8 4 22-4 28-4 3-10 4-16 4H58c8-4 16-10 22-18 6-8 8-14 10-18Z" fill="#f26a24" />
+            <path d="M58 70c5-2 10-5 14-9 3 3 6 6 7 9Z" fill="#fff4e6" />
+          </g>
+          {/* Pescoço e patinhas: ficam escondidos atrás da cabeça e aparecem quando ela levanta. */}
+          <path d="M30 70c1-14 11-24 24-26l10 26Z" fill="#e0581c" />
+          <path d="M16 70c0-3 2-5 5-5h5c3 0 5 2 5 5Zm19 0c0-3 2-5 5-5h5c3 0 5 2 5 5Z" fill="#fff4e6" />
+          <g className={s.head}>
+            <path d="M15 44 13 21c0-3 3-4 5-2l13 13Zm38 0 2-23c0-3-3-4-5-2L37 32Z" fill="#f07229" />
+            <path d="m18 38-1-12 9 8Zm32 0 1-12-9 8Z" fill="#8a3a1c" />
+            <path d="M12 54c0-14 10-23 22-23s22 9 22 23c0 10-10 16-22 16S12 64 12 54Z" fill="#f07229" />
+            <path d="M8 57c2 1 4 0 5-1 4-5 12-6 17-1l4 5 4-5c5-5 13-4 17 1 1 1 3 2 5 1-1 8-10 13-21 13h-10C18 70 9 65 8 57Z" fill="#fff4e6" />
+            <path d="M20 50q4 4 8 0m12 0q4 4 8 0" stroke="#3a241d" strokeWidth="2" strokeLinecap="round" fill="none" className={s.sleep} />
+            <g className={s.awake}>
+              <ellipse cx="24" cy="50" rx="2.8" ry="3.4" fill="#3a241d" />
+              <ellipse cx="44" cy="50" rx="2.8" ry="3.4" fill="#3a241d" />
+              <circle cx="25" cy="48.8" r=".9" fill="#fff" />
+              <circle cx="45" cy="48.8" r=".9" fill="#fff" />
+            </g>
+            <path d="M31.5 58.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1.3 2-2.5 2-2.5-1-2.5-2Z" fill="#3a241d" />
+            <g className={s.alert} strokeWidth="2.4" strokeLinecap="round">
+              <path d="M7 29 1 24" />
+              <path d="M34 24v-9" />
+              <path d="m61 29 6-5" />
+            </g>
+          </g>
+          {/* Área sensível da cabeça: fica fixa para o hover não piscar quando a cabeça levanta. */}
+          <circle className={s.hit} cx="34" cy="48" r="26" fill="transparent" onPointerEnter={() => setAwake(true)} onPointerLeave={() => setAwake(false)} />
         </svg>
-        <span>{pt ? "Pergunte à Aki" : "Ask Aki"}</span>
       </button>
-      <section id="aki-help" className={s.panel} aria-labelledby="aki-help-title" hidden={!open}>
+      <section id="aki-help" className={s.panel} aria-labelledby="aki-help-title" data-open={open ? "" : undefined} aria-hidden={!open} inert={!open}>
         <header>
           <h2 id="aki-help-title">{pt ? "Oi, eu sou a Aki" : "Hi, I’m Aki"}</h2>
           <button type="button" onClick={close} aria-label={pt ? "Fechar" : "Close"}>×</button>
