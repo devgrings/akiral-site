@@ -2,14 +2,14 @@ import { Caption, Container } from "@/components/ui/primitives";
 import { PageShell } from "./PageShell";
 import { ContactForm } from "./ContactForm";
 import { getDictionary } from "@/content/dictionary";
-import { config, whatsappUrl } from "@/content/config";
+import { config, mailUrl } from "@/content/config";
 import { href, type Locale } from "@/lib/i18n";
 import s from "./pages.module.css";
 
 export function ContactPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const c = t.contact;
-  const wa = whatsappUrl(t.contactCta.waMessage);
+  const mail = mailUrl(t.contactCta.mailSubject);
   return (
     <PageShell locale={locale} altHref={href("contact", locale === "pt" ? "en" : "pt")} current="contact">
       <Container>
@@ -27,17 +27,12 @@ export function ContactPage({ locale }: { locale: Locale }) {
                   <span><strong>{t.contactCta.schedule}</strong><span className={s.muted}>{config.calLabel}</span></span><span aria-hidden="true">↗</span>
                 </a>
               )}
-              <a className={s.channel} href={wa} target="_blank" rel="noopener">
-                <span><strong>WhatsApp</strong><span className={s.muted}>{config.whatsapp.display}</span></span><span aria-hidden="true">↗</span>
+              <a className={s.channel} href={mail}>
+                <span><strong>{c.email}</strong><span className={s.muted}>{config.email}</span></span><span aria-hidden="true">→</span>
               </a>
-              {config.email && (
-                <a className={s.channel} href={`mailto:${config.email}`}>
-                  <span><strong>{c.email}</strong><span className={s.muted}>{config.email}</span></span><span aria-hidden="true">→</span>
-                </a>
-              )}
             </div>
           </div>
-          <ContactForm t={c} whatsappHref={wa} privacyHref={href("privacy", locale)} />
+          <ContactForm t={c} mailHref={mail} mailLabel={config.email} privacyHref={href("privacy", locale)} />
         </div>
       </Container>
     </PageShell>

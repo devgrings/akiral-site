@@ -19,7 +19,7 @@ const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? "").tri
 /**
  * Envio do formulário de contato (D5).
  * Usa a API HTTP do Resend se RESEND_API_KEY, CONTACT_TO e CONTACT_FROM estiverem definidos;
- * caso contrário responde "not_configured" e a interface orienta para o WhatsApp.
+ * caso contrário responde "not_configured" e a interface orienta para o e-mail contato@akiral.com.
  */
 export async function sendContact(_prev: ContactState, form: FormData): Promise<ContactState> {
   // Campo isca: robôs preenchem, pessoas não veem.

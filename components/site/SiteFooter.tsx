@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/primitives";
 import { LogoImage } from "./Logo";
 import type { Dictionary } from "@/content/dictionary";
-import { config, whatsappUrl } from "@/content/config";
+import { config, mailUrl } from "@/content/config";
 import { href, homeAnchor, type Locale } from "@/lib/i18n";
 import s from "./layout.module.css";
 
@@ -28,8 +28,7 @@ export function SiteFooter({ locale, t, altHref }: { locale: Locale; t: Dictiona
           <div>
             <p className={s.footTitle}>{t.contact.channels}</p>
             <ul className={s.footList}>
-              <li><a href={whatsappUrl(t.contactCta.waMessage)} target="_blank" rel="noopener">WhatsApp {config.whatsapp.display}</a></li>
-              {config.email && <li><a href={`mailto:${config.email}`}>{config.email}</a></li>}
+              <li><a href={mailUrl(t.contactCta.mailSubject)}>{config.email}</a></li>
               {config.calUrl && <li><a href={config.calUrl} target="_blank" rel="noopener">{t.contactCta.schedule}</a></li>}
               <li><a href={href("contact", locale)}>{t.contact.label}</a></li>
             </ul>

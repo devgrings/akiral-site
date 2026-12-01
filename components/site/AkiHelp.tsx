@@ -84,7 +84,7 @@ export function AkiHelp({ locale, items, contact }: {
         </form>
         <h3>{pt ? "Perguntas frequentes" : "Frequently asked questions"}</h3>
         {items.map(({ q, a }) => <details key={q} name="aki-questions"><summary>{q}</summary><p>{a}</p></details>)}
-        <a href={contact}>{pt ? "Falar com a equipe no WhatsApp" : "Talk to the team on WhatsApp"}</a>
+        <a href={contact}>{pt ? "Falar com a equipe: contato@akiral.com" : "Email the team: contato@akiral.com"}</a>
       </section>
     </aside>
   );

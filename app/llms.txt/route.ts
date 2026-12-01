@@ -55,7 +55,7 @@ export function GET() {
     "",
     `- [Investir na Akiral](${abs(routes.invest.pt)}): ${pt.meta.investDescription}`,
     ...(config.calUrl ? [`- Agendar conversa: ${config.calUrl}`] : []),
-    `- WhatsApp: ${config.whatsapp.display}`,
+    `- E-mail (contato e suporte): ${config.email}`,
     `- [Contato](${abs(routes.contact.pt)})`,
     "",
     "## Páginas",

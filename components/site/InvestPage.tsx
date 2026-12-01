@@ -5,7 +5,7 @@ import { PageShell } from "./PageShell";
 import { Founders } from "./Founders";
 import { getDictionary } from "@/content/dictionary";
 import { getCase } from "@/content/cases";
-import { config, whatsappUrl } from "@/content/config";
+import { config, mailUrl } from "@/content/config";
 import { caseHref, href, type Locale } from "@/lib/i18n";
 import s from "./pages.module.css";
 import h from "./home.module.css";
@@ -15,12 +15,12 @@ export function InvestPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const v = t.invest;
   const product = getCase("discaai")!;
-  const wa = whatsappUrl(v.waMessage);
+  const mail = mailUrl(v.mailSubject);
 
   const Actions = ({ onDark = false }: { onDark?: boolean }) => (
     <div className={s.actions}>
       {config.calUrl && <Button href={config.calUrl} external onDark={onDark}>{v.schedule}</Button>}
-      <Button href={wa} variant="secondary" external onDark={onDark}>{v.whatsapp}</Button>
+      <Button href={mail} variant="secondary" onDark={onDark}>{v.emailCta}</Button>
     </div>
   );
 

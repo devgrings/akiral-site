@@ -6,7 +6,7 @@ import { sendContact, type ContactState } from "@/app/actions/contact";
 import type { Dictionary } from "@/content/dictionary";
 import s from "./pages.module.css";
 
-export function ContactForm({ t, whatsappHref, privacyHref }: { t: Dictionary["contact"]; whatsappHref: string; privacyHref: string }) {
+export function ContactForm({ t, mailHref, mailLabel, privacyHref }: { t: Dictionary["contact"]; mailHref: string; mailLabel: string; privacyHref: string }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
   const err = state.status === "invalid" ? state.fields : {};
   const v = "values" in state ? state.values : undefined;
@@ -27,7 +27,7 @@ export function ContactForm({ t, whatsappHref, privacyHref }: { t: Dictionary["c
       {state.status === "invalid" && <p className={`${s.formStatus} ${s.formErr}`} role="alert">{t.invalid}</p>}
       {state.status === "rate_limited" && <p className={s.formStatus} role="alert">{t.rateLimited}</p>}
       {(state.status === "not_configured" || state.status === "error") && (
-        <p className={s.formStatus} role="alert">{t.notConfigured} <a href={whatsappHref} target="_blank" rel="noopener">WhatsApp ↗</a></p>
+        <p className={s.formStatus} role="alert">{t.notConfigured} <a href={mailHref}>{mailLabel}</a></p>
       )}
 
       <div><Button type="submit" disabled={pending}>{pending ? t.sending : t.submit}</Button></div>

@@ -56,7 +56,7 @@ export function homeJsonLd(locale: Locale) {
           ...(p.linkedin ? { sameAs: [p.linkedin] } : {}),
         })),
         contactPoint: [
-          { "@type": "ContactPoint", contactType: "sales", telephone: `+${config.whatsapp.number}`, availableLanguage: ["Portuguese", "English"], ...(config.calUrl ? { url: config.calUrl } : {}) },
+          { "@type": "ContactPoint", contactType: "customer support", email: config.email, availableLanguage: ["Portuguese", "English"], ...(config.calUrl ? { url: config.calUrl } : {}) },
         ],
       },
       {

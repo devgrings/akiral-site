@@ -5,12 +5,12 @@ import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import type { Dictionary } from "@/content/dictionary";
 import { href, homeAnchor, type Locale } from "@/lib/i18n";
-import { talkLink, whatsappUrl } from "@/content/config";
+import { config, mailUrl, talkLink } from "@/content/config";
 import s from "./layout.module.css";
 
-export function SiteHeader({ locale, nav, waMessage, altHref, current }: { locale: Locale; nav: Dictionary["nav"]; waMessage: string; altHref: string; current?: "work" | "about" | "contact" | "invest" }) {
+export function SiteHeader({ locale, nav, mailSubject, altHref, current }: { locale: Locale; nav: Dictionary["nav"]; mailSubject: string; altHref: string; current?: "work" | "about" | "contact" | "invest" }) {
   const [open, setOpen] = useState(false);
-  const t = { nav, contactCta: { waMessage } };
+  const t = { nav };
   const home = href("home", locale);
   const talk = talkLink(locale);
   const links = [
@@ -53,7 +53,7 @@ export function SiteHeader({ locale, nav, waMessage, altHref, current }: { local
           </ul>
           <div className={s.panelActions}>
             <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
-            <Button href={whatsappUrl(t.contactCta.waMessage)} variant="secondary" external>WhatsApp</Button>
+            <Button href={mailUrl(mailSubject)} variant="secondary">{config.email}</Button>
           </div>
         </div>
       </Container>

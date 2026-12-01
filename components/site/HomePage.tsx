@@ -11,7 +11,7 @@ import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
 import { getDictionary } from "@/content/dictionary";
 import { cases, getCase } from "@/content/cases";
-import { config, talkLink, whatsappUrl } from "@/content/config";
+import { config, mailUrl, talkLink } from "@/content/config";
 import { caseHref, href, type Locale } from "@/lib/i18n";
 import s from "./home.module.css";
 
@@ -167,7 +167,7 @@ export function ContactBand({ locale }: { locale: Locale }) {
             <p className={s.ctaText}>{t.contactCta.text}</p>
             <div className={s.ctaActions}>
               {config.calUrl && <Button href={config.calUrl} onDark external>{t.contactCta.schedule}</Button>}
-              <Button href={whatsappUrl(t.contactCta.waMessage)} variant={config.calUrl ? "secondary" : undefined} onDark external>{t.contactCta.whatsapp}</Button>
+              <Button href={mailUrl(t.contactCta.mailSubject)} variant={config.calUrl ? "secondary" : undefined} onDark>{t.contactCta.email}</Button>
               <Button href={href("contact", locale)} variant="secondary" onDark>{t.contactCta.page}</Button>
             </div>
           </div>

@@ -7,11 +7,8 @@ import { href, type Locale } from "@/lib/i18n";
 export const config = {
   name: "Akiral",
   url: "https://akiral.com",
-  whatsapp: {
-    number: "5551998841412",
-    display: "+55 51 99884-1412",
-  },
-  email: null as string | null, // L1 — e-mail institucional
+  /** Canal único de contato, suporte e investidores. */
+  email: "contato@akiral.com",
   /** L3: agenda de conversas no Cal.com (substituiu o Calendly em 30/11/2026). */
   calUrl: "https://cal.com/akiral-software/conversa" as string | null,
   calLabel: "Cal.com",
@@ -33,8 +30,9 @@ export const config = {
   ] as { name: string; role: { pt: string; en: string }; linkedin: string | null; photo: string | null }[],
 } as const;
 
-export function whatsappUrl(message: string) {
-  return `https://wa.me/${config.whatsapp.number}?text=${encodeURIComponent(message)}`;
+/** Link mailto: para contato@akiral.com, com assunto pré-preenchido. */
+export function mailUrl(subject?: string) {
+  return `mailto:${config.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
 }
 
 /** Destino do "Fale com a gente": a agenda, se existir; senão a página de contato. */
