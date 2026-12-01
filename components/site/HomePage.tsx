@@ -3,6 +3,7 @@ import { Button, Caption, Container, SectionHeader, TextLink } from "@/component
 import { BrowserFrame, SampleNote } from "@/components/ui/system";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
+import { HeroVideo } from "./HeroVideo";
 import { AkiWorkflow } from "./AkiWorkflow";
 import { AkiFilm } from "./AkiFilm";
 import { AnimatedTitle } from "./AnimatedTitle";
@@ -25,8 +26,11 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
+      {/* Capa (P24): vídeo de fundo com degradê atrás do texto; sem vídeo, filme ou painel à direita */}
+      <div className={heroVideo ? s.heroWrap : undefined}>
+      {heroVideo && <HeroVideo src={heroVideo.src} webm={heroVideo.webm} poster={heroVideo.poster} />}
       <Container>
-        <section className={s.hero} aria-labelledby="titulo">
+        <section className={`${s.hero} ${heroVideo ? s.heroOverVideo : ""}`} aria-labelledby="titulo">
           <div className={s.heroText}>
             <p className={s.kicker}>{t.hero.kicker}</p>
             <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} />
@@ -41,7 +45,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
             </div>
           </div>
-          {film ? (
+          {heroVideo ? null : film ? (
             <div className={s.heroWork}><AkiFilm locale={locale} film={film} /></div>
           ) : (
             <figure className={s.heroWork}>
@@ -53,6 +57,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           )}
         </section>
       </Container>
+      </div>
 
       {/* Projetos */}
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">
