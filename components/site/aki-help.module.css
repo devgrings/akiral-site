@@ -98,3 +98,9 @@
 .chat button:disabled { opacity: .6; cursor: default; }
 .answer { font-size: .9rem; white-space: pre-wrap; }
 .panel h3 { font-size: 1rem; margin-bottom: .5rem; }
+
+/* Celular: a Aki fica menor no canto para não cobrir o conteúdo. */
+@media (max-width: 640px) {
+  .widget { width: 96px; right: max(12px, env(safe-area-inset-right)); }
+  .panel { transform-origin: calc(100% - 71px) 100%; }
+}

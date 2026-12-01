@@ -210,6 +210,7 @@
   .devices { padding-right: var(--ak-space-6); }
   /* celular: botão logo depois do texto e o resumo em seguida */
   .hero { padding-top: var(--ak-space-8); }
+  .kicker { display: none; }
   .heroLede { font-size: 1.0625rem; }
   .heroCta { order: 1; margin-top: var(--ak-space-6); }
   .heroCta > * { flex: 1 1 auto; justify-content: center; }
