@@ -1,16 +1,31 @@
-/* Barrinha de investidores (InvestorBar): a Aki espiando, tom leve, dá para fechar */
+/* Barrinha de investidores (InvestorBar): a Aki espiando, tom leve, sempre numa linha só */
 .bar {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; flex-wrap: wrap;
-  min-height: 40px; padding: .5rem 3rem;
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 40px; padding: .5rem 1rem;
   background: var(--ak-color-surface); color: var(--ak-color-text); border-bottom: 1px solid var(--ak-color-border);
-  font: 500 .875rem/1.35 var(--ak-font-ui); text-align: center;
+  font: 500 .875rem/1.35 var(--ak-font-ui); white-space: nowrap;
   animation: barIn 600ms var(--ak-ease-out-expo) both;
 }
 /* o viewBox corta só a cabeça (orelhas até o queixo), então o desenho fica centralizado na linha */
 .fox { width: 26px; height: 27px; flex: none; animation: peek 900ms 300ms var(--ak-ease-out-expo) both; }
-.link { color: var(--ak-color-accent-text); font-weight: 650; text-underline-offset: 3px; }
-.link:focus-visible, .close:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 2px; border-radius: 4px; }
-.close { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); min-width: 36px; min-height: 36px; border: 0; background: none; color: var(--ak-color-text-2); font-size: 1.25rem; cursor: pointer; }
+.link { display: inline-flex; align-items: center; flex: none; color: var(--ak-color-accent-text); font-weight: 650; text-underline-offset: 3px; }
+.link:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 2px; border-radius: 6px; }
+.arrow { display: none; width: 16px; height: 16px; }
 @keyframes barIn { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes peek { from { opacity: 0; transform: translateY(6px); } }
+
+/* celular: o "Bora conversar?" vira um quadradinho laranja com seta, para tudo caber numa linha */
+@media (max-width: 640px) {
+  /* a fonte encolhe com a tela só o suficiente para caber numa linha (o texto mede ~20× o tamanho da fonte; 96px são raposa, botão e espaços) */
+  .bar { gap: .5rem; padding-inline: .75rem; font-size: min(.8125rem, (100vw - 96px) / 20); }
+  .fox { width: 22px; height: 23px; }
+  .link {
+    justify-content: center; width: 28px; height: 28px; border-radius: 8px;
+    background: var(--ak-color-btn); color: var(--ak-color-on-btn); text-decoration: none;
+    transition: transform 200ms var(--ak-ease-out-expo);
+  }
+  .link:active { transform: scale(.94); }
+  .linkText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .arrow { display: block; }
+}
 @media (prefers-reduced-motion: reduce) { .bar, .fox { animation: none; } }

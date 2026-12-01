@@ -1,13 +1,13 @@
-"use client";
-import { useState } from "react";
 import { href, type Locale } from "@/lib/i18n";
 import s from "./investor-bar.module.css";
 
-/** Barrinha entre o cabeçalho e a capa: a Aki espiando e chamando investidores. Dá para fechar. */
+/**
+ * Barrinha entre o cabeçalho e a capa: a Aki espiando e chamando investidores.
+ * No desktop o convite é o link "Bora conversar?"; no celular vira um quadradinho com seta, para caber numa linha.
+ */
 export function InvestorBar({ locale }: { locale: Locale }) {
-  const [closed, setClosed] = useState(false);
   const pt = locale === "pt";
-  if (closed) return null;
+  const cta = pt ? "Bora conversar?" : "Let’s talk?";
 
   return (
     <div className={s.bar}>
@@ -21,8 +21,12 @@ export function InvestorBar({ locale }: { locale: Locale }) {
         <path d="M31.5 58.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1.3 2-2.5 2-2.5-1-2.5-2Z" fill="#3a241d" />
       </svg>
       <span>{pt ? <>Psiu, a Aki está procurando <strong>investidores</strong>.</> : <>Psst, Aki is looking for <strong>investors</strong>.</>}</span>
-      <a className={s.link} href={href("invest", locale)}>{pt ? "Bora conversar?" : "Let’s talk?"}</a>
-      <button type="button" className={s.close} onClick={() => setClosed(true)} aria-label={pt ? "Fechar aviso" : "Close notice"}>×</button>
+      <a className={s.link} href={href("invest", locale)} aria-label={cta}>
+        <span className={s.linkText}>{cta}</span>
+        <svg className={s.arrow} viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
     </div>
   );
 }
