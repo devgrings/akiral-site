@@ -1,0 +1,16 @@
+/* Barrinha de investidores (InvestorBar): a Aki espiando, tom leve, dá para fechar */
+.bar {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; flex-wrap: wrap;
+  min-height: 40px; padding: .5rem 3rem;
+  background: var(--ak-color-surface); color: var(--ak-color-text); border-bottom: 1px solid var(--ak-color-border);
+  font: 500 .875rem/1.35 var(--ak-font-ui); text-align: center;
+  animation: barIn 600ms var(--ak-ease-out-expo) both;
+}
+/* o viewBox corta só a cabeça (orelhas até o queixo), então o desenho fica centralizado na linha */
+.fox { width: 26px; height: 27px; flex: none; animation: peek 900ms 300ms var(--ak-ease-out-expo) both; }
+.link { color: var(--ak-color-accent-text); font-weight: 650; text-underline-offset: 3px; }
+.link:focus-visible, .close:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 2px; border-radius: 4px; }
+.close { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); min-width: 36px; min-height: 36px; border: 0; background: none; color: var(--ak-color-text-2); font-size: 1.25rem; cursor: pointer; }
+@keyframes barIn { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes peek { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .bar, .fox { animation: none; } }

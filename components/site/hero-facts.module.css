@@ -1,0 +1,26 @@
+/* Resumo deitado da capa (HeroFacts): pares "rótulo: resposta" lado a lado, centralizados, com um fio vertical entre eles */
+.facts {
+  display: flex; flex-wrap: nowrap; justify-content: center; align-items: center;
+  max-width: 100%; margin: 0; text-align: center;
+  animation: fadeUp 1s 600ms var(--ak-ease-out-expo) both;
+}
+.item { display: flex; align-items: baseline; gap: .4rem; padding-inline: 1.15rem; white-space: nowrap; }
+.item + .item { border-left: 1px solid var(--ak-color-border-strong); }
+.item dt { font: 500 .8125rem/1.4 var(--ak-font-ui); color: var(--ak-color-text-2); }
+.item dt::after { content: ":"; }
+.item dd { margin: 0; font: 500 .9375rem/1.4 var(--ak-font-sans); color: var(--ak-color-text); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
+
+/* telas menores, onde os três pares não cabem numa linha: um par por linha, centralizado, sem divisórias */
+@media (max-width: 1080px) {
+  .facts { flex-direction: column; gap: .6rem; }
+  .item { flex-wrap: wrap; justify-content: center; padding-inline: 0; white-space: normal; }
+  .item + .item { border-left: 0; }
+}
+/* celular: em todos os pares o rótulo vai em cima e a resposta embaixo, para nenhum quebrar diferente */
+@media (max-width: 640px) {
+  .facts { gap: .85rem; }
+  .item { flex-direction: column; align-items: center; gap: 1px; }
+  .item dt::after { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { .facts { animation: none; } }

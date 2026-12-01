@@ -57,26 +57,44 @@
 @media (prefers-reduced-motion: reduce) { .heroDesk .rise, .heroPhone .rise { animation: none; } .heroDesk, .heroPhone { transition: none; } }
 .deviceLink { display: block; border-radius: var(--ak-radius-lg); }
 .deviceLink:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 4px; }
-/* capa com vídeo 3D de fundo: o degradê usa a cor do fundo da página, então funciona nos dois temas */
+/* capa com vídeo: um painel 16:9 à direita do texto, separado da página por uma costura em ponto cruz */
 .heroWrap { position: relative; overflow: hidden; isolation: isolate; }
-/* o vídeo começa em --hero-video-left para a ação cair à direita, longe do texto; a faixa à esquerda é o próprio fundo */
-.heroVideo { --hero-video-left: 22%; position: absolute; inset: 0 0 0 var(--hero-video-left); z-index: -1; pointer-events: none; }
-.heroVideoEl { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; animation: fadeIn 1.2s 150ms var(--ak-ease-out-expo) both; }
+/*
+ * O vídeo aparece inteiro, sem corte: o painel tem a proporção do próprio vídeo (16:9), começa em
+ * 49% da largura (logo depois da coluna do texto), vai até a borda direita da tela e começa na mesma
+ * altura do título (--hero-video-top, medido no HeroVideo). A coluna de X fica costurada na beirada esquerda: o vídeo começa na ponta esquerda dos X.
+ */
+.heroVideo {
+  --stitch-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='2.4'%3E%3Cpath d='M2.3 6.2l10 10m0-10l-10 10' stroke='rgba(23,18,20,.22)'/%3E%3Cpath d='M1.5 5l10 10m0-10l-10 10' stroke='%23f26522'/%3E%3C/g%3E%3C/svg%3E");
+  --stitch-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='2.4'%3E%3Cpath d='M5.8 2.7l10 10m0-10l-10 10' stroke='rgba(23,18,20,.22)'/%3E%3Cpath d='M5 1.5l10 10m0-10l-10 10' stroke='%23f26522'/%3E%3C/g%3E%3C/svg%3E");
+  position: absolute; top: var(--hero-video-top, 0); right: 0; left: 49%; aspect-ratio: 16 / 9;
+  z-index: -1; pointer-events: none;
+}
+.heroVideoEl { width: 100%; height: 100%; object-fit: cover; display: block; animation: fadeIn 1.2s 150ms var(--ak-ease-out-expo) both; }
+/* coluna de X: no bloco de 14 px o desenho vai de 1,5 a 11,5 px, então a ponta esquerda dele cai na beirada do vídeo */
 .heroVideo::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, var(--ak-color-bg) 0%, var(--ak-color-bg) 18%, color-mix(in srgb, var(--ak-color-bg) 72%, transparent) 32%, transparent 52%),
-    linear-gradient(0deg, var(--ak-color-bg) 0%, transparent 22%),
-    linear-gradient(180deg, var(--ak-color-bg) 0%, transparent 14%);
+  content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 14px;
+  background: var(--stitch-y) 0 4px / 14px 20px repeat-y;
+  animation: fadeIn 1.2s 150ms var(--ak-ease-out-expo) both;
 }
-.heroOverVideo { min-height: min(82vh, 780px); grid-template-columns: minmax(0, 0.95fr) 1fr; }
+/* o texto fica no topo: a altura da capa vem do vídeo + resumo à direita */
+.heroOverVideo { grid-template-columns: minmax(0, 0.95fr) 1fr; align-items: start; }
+/* o espaçador reserva a altura do vídeo na coluna da direita; embaixo vêm o divisor e o resumo, centralizados */
+.heroVideoSpace { height: var(--hero-video-space, 0); }
+/* o resumo fica no meio da faixa entre o divisor e o fim da capa: a mesma distância (--hero-below) dos dois lados */
+.heroOverVideo { --hero-below: var(--ak-space-12); padding-bottom: var(--hero-below); }
+.heroBelow { grid-column: 1 / -1; display: grid; justify-items: center; gap: var(--hero-below); }
+/* divisor: um fio que aparece no meio e some nas pontas */
+.heroDivider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--ak-color-border-strong) 50%, transparent); }
 @keyframes fadeIn { from { opacity: 0; } }
-@media (max-width: 900px) {
-  .heroVideo { position: relative; inset: auto; z-index: 0; aspect-ratio: 16 / 10; }
-  .heroVideoEl { object-position: 82% 50%; }
-  .heroVideo::after { background: linear-gradient(0deg, var(--ak-color-bg) 0%, transparent 40%), linear-gradient(180deg, var(--ak-color-bg) 0%, transparent 18%); }
-  .heroOverVideo { min-height: 0; margin-top: -12%; position: relative; }
+/* em telas de uma coluna o vídeo fica inteiro em cima do texto, e a costura vai na beirada de baixo dele */
+@media (max-width: 1000px) {
+  .heroVideo { position: relative; top: auto; left: auto; z-index: 0; }
+  .heroVideo::after { top: auto; left: 0; right: 0; bottom: -2.5px; width: auto; height: 14px; background: var(--stitch-x) 4px 0 / 20px 14px repeat-x; }
+  .heroOverVideo { min-height: 0; position: relative; }
+  .heroVideoSpace { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .heroVideo::after { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .heroVideoEl { animation: none; } }
 .heroCaption > * { display: block; line-height: 1.45; }
 .heroCaption { margin-top: var(--ak-space-2); text-align: center; animation: fadeUp 1s 900ms var(--ak-ease-out-expo) both; }

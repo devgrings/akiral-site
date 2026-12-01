@@ -5,6 +5,8 @@ import { HeroDevices } from "./HeroDevices";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { HeroVideo } from "./HeroVideo";
+import { InvestorBar } from "./InvestorBar";
+import { HeroFacts } from "./HeroFacts";
 import { AkiWorkflow } from "./AkiWorkflow";
 import { AkiFilm } from "./AkiFilm";
 import { AnimatedTitle } from "./AnimatedTitle";
@@ -25,8 +27,17 @@ export function HomePage({ locale }: { locale: Locale }) {
   const heroVideo = config.heroVideo;
   const film = config.heroFilm?.[locale];
 
+  const facts = (
+    <dl className={s.heroFacts}>
+      {t.hero.facts.map((f) => (
+        <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>
+      ))}
+    </dl>
+  );
+
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
+      <InvestorBar locale={locale} />
       {/* Capa: vídeo de fundo (heroVideo) ou filme (heroFilm) se configurados; senão, telas do Discaaí no notebook e no celular */}
       <div className={heroVideo ? s.heroWrap : undefined}>
       {heroVideo && <HeroVideo src={heroVideo.src} webm={heroVideo.webm} poster={heroVideo.poster} />}
@@ -36,17 +47,22 @@ export function HomePage({ locale }: { locale: Locale }) {
             <p className={s.kicker}>{t.hero.kicker}</p>
             <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} />
             <p className={s.heroLede}>{t.hero.lede}</p>
-            <dl className={s.heroFacts}>
-              {t.hero.facts.map((f) => (
-                <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>
-              ))}
-            </dl>
             <div className={s.heroCta}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
             </div>
+            {!heroVideo && facts}
           </div>
-          {heroVideo ? null : film ? (
+          {/* com o vídeo: a coluna da direita reserva a altura dele, e o resumo vai embaixo, centralizado, depois de um divisor */}
+          {heroVideo ? (
+            <>
+              <div className={s.heroVideoSpace} data-hero-video-space aria-hidden="true" />
+              <div className={s.heroBelow}>
+                <div className={s.heroDivider} role="presentation" />
+                <HeroFacts items={t.hero.facts} />
+              </div>
+            </>
+          ) : film ? (
             <div className={s.heroWork}><AkiFilm locale={locale} film={film} /></div>
           ) : (
             <HeroDevices
