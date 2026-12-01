@@ -13,11 +13,15 @@ export const config = {
   calUrl: "https://cal.com/akiral-software/conversa" as string | null,
   calLabel: "Cal.com",
   /**
-   * P24: vídeo 3D da raposa na capa (16:9, raposa à direita, espaço livre à esquerda).
-   * Coloque os arquivos em public/video/ e preencha aqui; enquanto for null, a capa usa a animação.
-   * Ex.: { src: "/video/akiral-raposa.mp4", webm: "/video/akiral-raposa.webm", poster: "/video/akiral-raposa.jpg" }
+   * Vídeo de fundo da capa (16:9, em loop, sem som): vendedora ligando pelo Discaaí, caminhoneiro
+   * atendendo, dono de estética automotiva confirmando o agendamento e fim do dia. A ação fica à direita;
+   * o degradê cobre a esquerda, onde está o texto. null = capa com as telas do Discaaí.
    */
-  heroVideo: null as null | { src: string; poster: string; webm?: string },
+  heroVideo: {
+    src: "/hero/capa-loop.mp4",
+    webm: "/hero/capa-loop.webm",
+    poster: "/hero/capa-loop.webp",
+  } as null | { src: string; poster: string; webm?: string },
   /** Vídeo da seção "Acompanhe a Aki" (capítulos em 0 s, 2,5 s e 5 s sincronizados com este arquivo). */
   workflowVideo: { src: "/hero/aki.mp4", poster: "/hero/aki.webp" },
   /** P25: filme vertical da Aki na capa (storyboard em 3 cenas, vozes PT/EN, legendas WebVTT). */
