@@ -47,6 +47,14 @@
 .heroWork { position: relative; margin: 0; }
 @keyframes deviceRise { from { opacity: 0; transform: translateY(60px) rotateX(10deg); } }
 @keyframes float { 50% { transform: translateY(-9px); } }
+/* Capa com as telas do Discaaí (notebook + celular), P21 */
+.heroDevices { --px: 0; --py: 0; padding: 0 var(--ak-space-12) var(--ak-space-12) 0; perspective: 1600px; }
+.heroDesk { transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 8px), 0) rotateX(calc(var(--py) * -2deg)) rotateY(calc(var(--px) * 2.4deg)); transition: transform 1100ms var(--ak-ease-out-expo); }
+.heroPhone { position: absolute; right: 0; bottom: var(--ak-space-6); width: clamp(110px, 15vw, 190px); transform: translate3d(calc(var(--px) * 22px), calc(var(--py) * 16px), 0); transition: transform 1100ms var(--ak-ease-out-expo); }
+.heroDesk .rise { animation: deviceRise 1.4s 350ms var(--ak-ease-out-expo) both; }
+.heroPhone .rise { animation: deviceRise 1.4s 650ms var(--ak-ease-out-expo) both, float 7s 2.2s ease-in-out infinite; }
+.heroDevices .heroCaption { text-align: left; max-width: 60%; }
+@media (prefers-reduced-motion: reduce) { .heroDesk .rise, .heroPhone .rise { animation: none; } .heroDesk, .heroPhone { transition: none; } }
 .deviceLink { display: block; border-radius: var(--ak-radius-lg); }
 .deviceLink:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 4px; }
 /* capa com vídeo 3D de fundo: o degradê usa a cor do fundo da página, então funciona nos dois temas */
@@ -188,4 +196,5 @@
   .heroFacts { order: 2; margin-top: var(--ak-space-8); }
   .heroFacts > div { grid-template-columns: 1fr; gap: 2px; }
   .heroWork { margin-inline: -4%; }
+  .heroDevices { padding-right: var(--ak-space-6); }
 }

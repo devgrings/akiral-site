@@ -20,17 +20,11 @@ export const config = {
    * Coloque os arquivos em public/video/ e preencha aqui; enquanto for null, a capa usa a animação.
    * Ex.: { src: "/video/akiral-raposa.mp4", webm: "/video/akiral-raposa.webm", poster: "/video/akiral-raposa.jpg" }
    */
-  heroVideo: {
-    src: "/hero/aki-fluxo.mp4",
-    poster: "/hero/aki-fluxo.webp",
-  } as null | { src: string; poster: string; webm?: string },
+  heroVideo: null as null | { src: string; poster: string; webm?: string },
   /** Vídeo da seção "Acompanhe a Aki" (capítulos em 0 s, 2,5 s e 5 s sincronizados com este arquivo). */
   workflowVideo: { src: "/hero/aki.mp4", poster: "/hero/aki.webp" },
   /** P25: filme vertical da Aki na capa (storyboard em 3 cenas, vozes PT/EN, legendas WebVTT). */
-  heroFilm: {
-    pt: { src: "/hero/aki-filme-pt.mp4", poster: "/hero/aki-filme-pt.webp", captions: "/hero/aki-filme-pt.vtt" },
-    en: { src: "/hero/aki-filme-en.mp4", poster: "/hero/aki-filme-en.webp", captions: "/hero/aki-filme-en.vtt" },
-  } as null | Record<"pt" | "en", { src: string; poster: string; captions: string }>,
+  heroFilm: null as null | Record<"pt" | "en", { src: string; poster: string; captions: string }>,
   legal: null as { company: string; cnpj: string; city: string } | null, // L2
   /** D4 — fundadores (Sobre e Investir). `linkedin`/`photo` null = não exibe link/foto (usa iniciais). */
   people: [

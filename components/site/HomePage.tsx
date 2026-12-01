@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button, Caption, Container, SectionHeader, TextLink } from "@/components/ui/primitives";
-import { BrowserFrame, SampleNote } from "@/components/ui/system";
+import { BrowserFrame, PhoneFrame, SampleNote } from "@/components/ui/system";
+import { HeroDevices } from "./HeroDevices";
 import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { HeroVideo } from "./HeroVideo";
@@ -26,7 +27,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
-      {/* Capa (P24): vídeo de fundo com degradê atrás do texto; sem vídeo, filme ou painel à direita */}
+      {/* Capa: vídeo de fundo (heroVideo) ou filme (heroFilm) se configurados; senão, telas do Discaaí no notebook e no celular */}
       <div className={heroVideo ? s.heroWrap : undefined}>
       {heroVideo && <HeroVideo src={heroVideo.src} webm={heroVideo.webm} poster={heroVideo.poster} />}
       <Container>
@@ -48,12 +49,19 @@ export function HomePage({ locale }: { locale: Locale }) {
           {heroVideo ? null : film ? (
             <div className={s.heroWork}><AkiFilm locale={locale} film={film} /></div>
           ) : (
-            <figure className={s.heroWork}>
-              <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
-                <BrowserFrame src={main.images.desktop} alt={t.hero.caption} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
-              </a>
-              <figcaption className={s.heroCaption}><Caption as="span">{t.hero.caption}</Caption></figcaption>
-            </figure>
+            <HeroDevices
+              desk={
+                <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
+                  <BrowserFrame src={main.images.desktop} alt={`${main.name[locale]}: ${main.summary[locale]}`} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
+                </a>
+              }
+              phone={
+                <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
+                  <PhoneFrame src={main.images.mobile} alt={`${main.name[locale]}: ${t.case.mobile}`} width={1000} height={2166} />
+                </a>
+              }
+              caption={<Caption as="span">{t.hero.caption}</Caption>}
+            />
           )}
         </section>
       </Container>
