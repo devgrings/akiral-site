@@ -7,7 +7,6 @@ import { ProjectsShowcase } from "./ProjectsShowcase";
 import { HeroVideo } from "./HeroVideo";
 import { InvestorBar } from "./InvestorBar";
 import { HeroFacts } from "./HeroFacts";
-import { AkiWorkflow } from "./AkiWorkflow";
 import { AkiFilm } from "./AkiFilm";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
@@ -45,7 +44,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className={`${s.hero} ${heroVideo ? s.heroOverVideo : ""}`} aria-labelledby="titulo">
           <div className={s.heroText}>
             <p className={s.kicker}>{t.hero.kicker}</p>
-            <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} />
+            <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} messy={t.hero.messy} />
             <p className={s.heroLede}>{t.hero.lede}</p>
             <div className={s.heroCta}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
@@ -117,10 +116,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </Container>
       </section>
-
-      <Container>
-        <AkiWorkflow locale={locale} src={config.workflowVideo.src} poster={config.workflowVideo.poster} />
-      </Container>
 
       {/* Como trabalhamos */}
       <section id="abordagem" className={`${s.section} ${s.tinted}`} aria-labelledby="titulo-abordagem">

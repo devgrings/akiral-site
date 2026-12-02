@@ -24,6 +24,7 @@ const pt = {
   hero: {
     kicker: "Akiral · Sites para estética automotiva",
     title: "Site que agenda por você",
+    messy: "agenda",
     lede: "O cliente escolhe o serviço, vê o orçamento e marca o horário direto no site. Ou chama você no WhatsApp. Você só lava.",
     facts: [
       { label: "O que fazemos", text: "Sites com agenda automática" },
@@ -237,6 +238,7 @@ const en: Dictionary = {
   hero: {
     kicker: "Akiral · Websites for car care",
     title: "A website that books for you",
+    messy: "books",
     lede: "Customers pick a service, see the quote and book a time right on the site. Or message you on WhatsApp. You just wash.",
     facts: [
       { label: "What we do", text: "Websites with automatic booking" },

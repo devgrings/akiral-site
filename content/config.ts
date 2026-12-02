@@ -22,8 +22,6 @@ export const config = {
     webm: "/hero/capa-loop.webm",
     poster: "/hero/capa-loop.webp",
   } as null | { src: string; poster: string; webm?: string },
-  /** Vídeo da seção "Acompanhe a Aki" (capítulos em 0 s, 2,5 s e 5 s sincronizados com este arquivo). */
-  workflowVideo: { src: "/hero/aki.mp4", poster: "/hero/aki.webp" },
   /** P25: filme vertical da Aki na capa (storyboard em 3 cenas, vozes PT/EN, legendas WebVTT). */
   heroFilm: null as null | Record<"pt" | "en", { src: string; poster: string; captions: string }>,
   legal: null as { company: string; cnpj: string; city: string } | null, // L2
