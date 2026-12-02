@@ -37,90 +37,6 @@ const HTML_CSS_JS: L = { pt: "HTML, CSS e JavaScript", en: "HTML, CSS and JavaSc
 
 export const cases: Case[] = [
   {
-    slug: "discaai",
-    name: { pt: "Discaaí", en: "Discaaí" },
-    kind: "product",
-    segment: { pt: "Software · vendas por telefone", en: "Software · phone sales" },
-    location: null,
-    summary: {
-      pt: "Da planilha ao fechamento: fila inteligente, WhatsApp em um clique e painel de receita.",
-      en: "From spreadsheet to close: smart queue, one-click WhatsApp and a revenue dashboard.",
-    },
-    context: {
-      pt: "Plataforma para times de vendas que trabalham por ligação. Substitui a planilha de contatos por uma fila organizada e mostra, num painel, quanto as ligações trouxeram.",
-      en: "A platform for sales teams that work the phones. It replaces the contact spreadsheet with an organised queue and shows, on a dashboard, how much the calls brought in.",
-    },
-    highlights: [
-      { pt: "Importação de planilhas", en: "Spreadsheet import" },
-      { pt: "Fila de ligações", en: "Call queue" },
-      { pt: "Painel de receita", en: "Revenue dashboard" },
-    ],
-    built: [
-      { title: { pt: "Importação", en: "Import" }, text: { pt: "A lista de contatos entra a partir da planilha que o time já usa.", en: "The contact list comes in from the spreadsheet the team already uses." } },
-      { title: { pt: "Fila inteligente", en: "Smart queue" }, text: { pt: "Os contatos viram uma fila de ligações organizada.", en: "Contacts become an organised call queue." } },
-      { title: { pt: "WhatsApp em um clique", en: "One-click WhatsApp" }, text: { pt: "Contato pelo WhatsApp direto da fila.", en: "WhatsApp contact straight from the queue." } },
-      { title: { pt: "Painel de receita", en: "Revenue dashboard" }, text: { pt: "Um painel que mostra quanto entrou.", en: "A dashboard that shows how much came in." } },
-    ],
-    flow: {
-      title: { pt: "Os três passos do produto", en: "The product's three steps" },
-      steps: [
-        { pt: "Importa a planilha", en: "Import the spreadsheet" },
-        { pt: "Liga pelo WhatsApp", en: "Call via WhatsApp" },
-        { pt: "Vê o dinheiro entrar", en: "Watch the money come in" },
-      ],
-    },
-    stack: [WEB_APP, "Cloudflare Workers"],
-    // P22: telas reais do produto preenchidas com dados de exemplo só na captura (nada gravado na conta).
-    images: { desktop: "/cases/discaai-exemplo-painel-desktop.jpg", mobile: "/cases/discaai-exemplo-discar-mobile.jpg" },
-    sampleData: true,
-    site: "https://discaai-site.arthur-renck3x.workers.dev/",
-    gallery: [
-      {
-        src: "/cases/discaai-exemplo-discar-desktop.jpg",
-        caption: {
-          pt: "Tela de ligação: a fila à esquerda, o contato e o resultado no centro, o roteiro com o nome do contato à direita.",
-          en: "Calling screen: the queue on the left, the contact and outcome in the middle, the script with the contact's name on the right.",
-        },
-      },
-    ],
-  },
-  {
-    slug: "estudio-de-detalhamento",
-    name: { pt: "Estúdio de detalhamento", en: "Detailing studio" },
-    kind: "client",
-    segment: { pt: "Estética automotiva", en: "Car detailing" },
-    location: { pt: "Paraná", en: "Paraná, Brazil" },
-    summary: {
-      pt: "Site e catálogo de trabalhos para um estúdio de detalhamento automotivo.",
-      en: "Website and work catalogue for a car detailing studio.",
-    },
-    context: {
-      pt: "Estúdio de detalhamento no Paraná que trabalha com polimento, vitrificação cerâmica, PPF e higienização interna, com produtos alemães. O acervo de trabalhos vem de anos de posts no Instagram do estúdio.",
-      en: "A detailing studio in southern Brazil offering paint correction, ceramic coating, PPF and interior cleaning with German products. Its body of work comes from years of the studio's Instagram posts.",
-    },
-    highlights: [
-      { pt: "Galeria filtrável · 64 carros", en: "Filterable gallery · 64 cars" },
-      { pt: "Arquivo do Instagram · 517 fotos", en: "Instagram archive · 517 photos" },
-      { pt: "WhatsApp com mensagem pronta", en: "WhatsApp with pre-filled message" },
-    ],
-    built: [
-      { title: { pt: "Catálogo de trabalhos filtrável", en: "Filterable work catalogue" }, text: { pt: "64 carros organizados por serviço (polimento, vitrificação, PPF, interior e clássicos), cada um com suas fotos e o que foi feito.", en: "64 cars organised by service (paint correction, coating, PPF, interior and classics), each with its photos and the work done." } },
-      { title: { pt: "Arquivo 2019–2023", en: "2019–2023 archive" }, text: { pt: "Uma foto de cada post antigo, 517 no total, navegáveis por ano.", en: "One photo from each older post, 517 in total, browsable by year." } },
-      { title: { pt: "Seção de clássicos", en: "Classic cars section" }, text: { pt: "Página dedicada a carros antigos, com casos reais como um Fusca 1961 e uma Kombi 1974.", en: "A dedicated section for vintage cars, with real cases such as a 1961 Beetle and a 1974 VW Bus." } },
-      { title: { pt: "Contato direto", en: "Direct contact" }, text: { pt: "Botões de WhatsApp com mensagens prontas para agendar ou pedir orçamento, avaliações do Google e mapa.", en: "WhatsApp buttons with pre-filled messages to book or request a quote, Google reviews and map." } },
-    ],
-    flow: {
-      title: { pt: "Do Instagram ao orçamento", en: "From Instagram to quote" },
-      steps: [
-        { pt: "Visitante filtra os trabalhos pelo serviço", en: "Visitor filters work by service" },
-        { pt: "Abre um carro e vê fotos e o que foi feito", en: "Opens a car to see photos and the work done" },
-        { pt: "Chama no WhatsApp com a mensagem pronta", en: "Messages on WhatsApp with a pre-filled text" },
-      ],
-    },
-    stack: [STATIC_SITE, "Cloudflare Pages", "WhatsApp", "Google Maps"],
-    images: { desktop: "/cases/estudio-de-detalhamento-desktop.jpg", mobile: "/cases/estudio-de-detalhamento-mobile.jpg" },
-  },
-  {
     slug: "garagem-com-agenda-online",
     name: { pt: "Garagem com agenda online", en: "Garage with online booking" },
     kind: "client",
@@ -193,6 +109,90 @@ export const cases: Case[] = [
     },
     stack: [HTML_CSS_JS, "Cloudflare Pages", "Cal.com", "Google Maps", "WhatsApp"],
     images: { desktop: "/cases/estetica-com-leva-e-traz-desktop.jpg", mobile: "/cases/estetica-com-leva-e-traz-mobile.jpg" },
+  },
+  {
+    slug: "estudio-de-detalhamento",
+    name: { pt: "Estúdio de detalhamento", en: "Detailing studio" },
+    kind: "client",
+    segment: { pt: "Estética automotiva", en: "Car detailing" },
+    location: { pt: "Paraná", en: "Paraná, Brazil" },
+    summary: {
+      pt: "Site e catálogo de trabalhos para um estúdio de detalhamento automotivo.",
+      en: "Website and work catalogue for a car detailing studio.",
+    },
+    context: {
+      pt: "Estúdio de detalhamento no Paraná que trabalha com polimento, vitrificação cerâmica, PPF e higienização interna, com produtos alemães. O acervo de trabalhos vem de anos de posts no Instagram do estúdio.",
+      en: "A detailing studio in southern Brazil offering paint correction, ceramic coating, PPF and interior cleaning with German products. Its body of work comes from years of the studio's Instagram posts.",
+    },
+    highlights: [
+      { pt: "Galeria filtrável · 64 carros", en: "Filterable gallery · 64 cars" },
+      { pt: "Arquivo do Instagram · 517 fotos", en: "Instagram archive · 517 photos" },
+      { pt: "WhatsApp com mensagem pronta", en: "WhatsApp with pre-filled message" },
+    ],
+    built: [
+      { title: { pt: "Catálogo de trabalhos filtrável", en: "Filterable work catalogue" }, text: { pt: "64 carros organizados por serviço (polimento, vitrificação, PPF, interior e clássicos), cada um com suas fotos e o que foi feito.", en: "64 cars organised by service (paint correction, coating, PPF, interior and classics), each with its photos and the work done." } },
+      { title: { pt: "Arquivo 2019–2023", en: "2019–2023 archive" }, text: { pt: "Uma foto de cada post antigo, 517 no total, navegáveis por ano.", en: "One photo from each older post, 517 in total, browsable by year." } },
+      { title: { pt: "Seção de clássicos", en: "Classic cars section" }, text: { pt: "Página dedicada a carros antigos, com casos reais como um Fusca 1961 e uma Kombi 1974.", en: "A dedicated section for vintage cars, with real cases such as a 1961 Beetle and a 1974 VW Bus." } },
+      { title: { pt: "Contato direto", en: "Direct contact" }, text: { pt: "Botões de WhatsApp com mensagens prontas para agendar ou pedir orçamento, avaliações do Google e mapa.", en: "WhatsApp buttons with pre-filled messages to book or request a quote, Google reviews and map." } },
+    ],
+    flow: {
+      title: { pt: "Do Instagram ao orçamento", en: "From Instagram to quote" },
+      steps: [
+        { pt: "Visitante filtra os trabalhos pelo serviço", en: "Visitor filters work by service" },
+        { pt: "Abre um carro e vê fotos e o que foi feito", en: "Opens a car to see photos and the work done" },
+        { pt: "Chama no WhatsApp com a mensagem pronta", en: "Messages on WhatsApp with a pre-filled text" },
+      ],
+    },
+    stack: [STATIC_SITE, "Cloudflare Pages", "WhatsApp", "Google Maps"],
+    images: { desktop: "/cases/estudio-de-detalhamento-desktop.jpg", mobile: "/cases/estudio-de-detalhamento-mobile.jpg" },
+  },
+  {
+    slug: "discaai",
+    name: { pt: "Discaaí", en: "Discaaí" },
+    kind: "product",
+    segment: { pt: "Software · vendas por telefone", en: "Software · phone sales" },
+    location: null,
+    summary: {
+      pt: "Da planilha ao fechamento: fila inteligente, WhatsApp em um clique e painel de receita.",
+      en: "From spreadsheet to close: smart queue, one-click WhatsApp and a revenue dashboard.",
+    },
+    context: {
+      pt: "Plataforma para times de vendas que trabalham por ligação. Substitui a planilha de contatos por uma fila organizada e mostra, num painel, quanto as ligações trouxeram.",
+      en: "A platform for sales teams that work the phones. It replaces the contact spreadsheet with an organised queue and shows, on a dashboard, how much the calls brought in.",
+    },
+    highlights: [
+      { pt: "Importação de planilhas", en: "Spreadsheet import" },
+      { pt: "Fila de ligações", en: "Call queue" },
+      { pt: "Painel de receita", en: "Revenue dashboard" },
+    ],
+    built: [
+      { title: { pt: "Importação", en: "Import" }, text: { pt: "A lista de contatos entra a partir da planilha que o time já usa.", en: "The contact list comes in from the spreadsheet the team already uses." } },
+      { title: { pt: "Fila inteligente", en: "Smart queue" }, text: { pt: "Os contatos viram uma fila de ligações organizada.", en: "Contacts become an organised call queue." } },
+      { title: { pt: "WhatsApp em um clique", en: "One-click WhatsApp" }, text: { pt: "Contato pelo WhatsApp direto da fila.", en: "WhatsApp contact straight from the queue." } },
+      { title: { pt: "Painel de receita", en: "Revenue dashboard" }, text: { pt: "Um painel que mostra quanto entrou.", en: "A dashboard that shows how much came in." } },
+    ],
+    flow: {
+      title: { pt: "Os três passos do produto", en: "The product's three steps" },
+      steps: [
+        { pt: "Importa a planilha", en: "Import the spreadsheet" },
+        { pt: "Liga pelo WhatsApp", en: "Call via WhatsApp" },
+        { pt: "Vê o dinheiro entrar", en: "Watch the money come in" },
+      ],
+    },
+    stack: [WEB_APP, "Cloudflare Workers"],
+    // P22: telas reais do produto preenchidas com dados de exemplo só na captura (nada gravado na conta).
+    images: { desktop: "/cases/discaai-exemplo-painel-desktop.jpg", mobile: "/cases/discaai-exemplo-discar-mobile.jpg" },
+    sampleData: true,
+    site: "https://discaai-site.arthur-renck3x.workers.dev/",
+    gallery: [
+      {
+        src: "/cases/discaai-exemplo-discar-desktop.jpg",
+        caption: {
+          pt: "Tela de ligação: a fila à esquerda, o contato e o resultado no centro, o roteiro com o nome do contato à direita.",
+          en: "Calling screen: the queue on the left, the contact and outcome in the middle, the script with the contact's name on the right.",
+        },
+      },
+    ],
   },
 ];
 

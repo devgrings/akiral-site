@@ -3,7 +3,7 @@ import { Button, Caption, Container, SectionHeader, TextLink } from "@/component
 import { BrowserFrame, PhoneFrame, SampleNote } from "@/components/ui/system";
 import { HeroDevices } from "./HeroDevices";
 import { PageShell } from "./PageShell";
-import { ProjectsShowcase } from "./ProjectsShowcase";
+import { ProjectsGrid } from "./ProjectsGrid";
 import { HeroVideo } from "./HeroVideo";
 import { InvestorBar } from "./InvestorBar";
 import { AkiFilm } from "./AkiFilm";
@@ -79,7 +79,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">
         <Container>
           <SectionHeader id="titulo-projetos" title={t.projects.title} description={t.projects.description} />
-          <ProjectsShowcase cases={cases} locale={locale} labels={{ ...t.projects, mobile: t.case.mobile, sample: t.case.sample }} />
+          <ProjectsGrid cases={cases} locale={locale} labels={{ ...t.projects, sample: t.case.sample }} />
           <div className={s.allLink}><TextLink href={href("work", locale)}>{t.projects.all}</TextLink></div>
         </Container>
       </section>
