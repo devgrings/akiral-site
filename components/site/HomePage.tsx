@@ -6,7 +6,6 @@ import { PageShell } from "./PageShell";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { HeroVideo } from "./HeroVideo";
 import { InvestorBar } from "./InvestorBar";
-import { HeroFacts } from "./HeroFacts";
 import { AkiFilm } from "./AkiFilm";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
@@ -50,17 +49,11 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
               <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
             </div>
-            {!heroVideo && facts}
+            {facts}
           </div>
-          {/* com o vídeo: a coluna da direita reserva a altura dele, e o resumo vai embaixo, centralizado, depois de um divisor */}
+          {/* com o vídeo: a coluna da direita reserva a altura dele, e o resumo fica na coluna do texto, alinhado ao vídeo */}
           {heroVideo ? (
-            <>
-              <div className={s.heroVideoSpace} data-hero-video-space aria-hidden="true" />
-              <div className={s.heroBelow}>
-                <div className={s.heroDivider} role="presentation" />
-                <HeroFacts items={t.hero.facts} />
-              </div>
-            </>
+            <div className={s.heroVideoSpace} data-hero-video-space aria-hidden="true" />
           ) : film ? (
             <div className={s.heroWork}><AkiFilm locale={locale} film={film} /></div>
           ) : (
