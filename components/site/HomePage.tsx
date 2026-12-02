@@ -6,6 +6,7 @@ import { PageShell } from "./PageShell";
 import { ProjectsGrid } from "./ProjectsGrid";
 import { HeroVideo } from "./HeroVideo";
 import { InvestorBar } from "./InvestorBar";
+import { AkiWorkflow } from "./AkiWorkflow";
 import { AkiFilm } from "./AkiFilm";
 import { AnimatedTitle } from "./AnimatedTitle";
 import { ApproachSteps } from "./ApproachSteps";
@@ -109,6 +110,10 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </Container>
       </section>
+
+      <Container>
+        <AkiWorkflow locale={locale} />
+      </Container>
 
       {/* Como trabalhamos */}
       <section id="abordagem" className={`${s.section} ${s.tinted}`} aria-labelledby="titulo-abordagem">

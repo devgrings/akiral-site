@@ -1,25 +1,267 @@
-.section { padding-block: clamp(4rem, 9vw, 8rem); }
-.intro { max-width: 58ch; margin-block: 1rem 2rem; }
-.experience { border: 1px solid var(--ak-color-border, #aaa); border-radius: 1.5rem; overflow: hidden; }
-.controls { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem; background: var(--ak-color-bg); }
-.controls button {
-  min-height: 44px;
-  padding: .5rem 1rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ak-color-text);
-  cursor: pointer;
-  font: inherit;
+/* "Acompanhe a Aki": palco que gruda abaixo do cabeçalho enquanto a rolagem avança pelas 5 etapas,
+   seguido do antes e depois. Tudo em HTML/SVG: nítido, leve e com tema escuro. */
+.section { padding-block: var(--ak-space-section); scroll-margin-top: 4rem; }
+
+/* Cada etapa ocupa ~60% da altura da janela de rolagem. */
+.track { position: relative; height: calc(5 * 60svh + 100svh - 4rem); margin-top: var(--ak-space-4); }
+.pin {
+  position: sticky;
+  top: 4rem;
+  height: calc(100svh - 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
 }
-.controls button[aria-pressed="true"] { background: var(--ak-color-btn); color: var(--ak-color-on-btn); border-color: transparent; }
-.controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.scene { display: grid; grid-template-columns: 2fr 3fr; grid-template-areas: "detail video"; background: #f5f4f1; color: #111214; }
-.scene video { grid-area: video; display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 85% center; }
-.detail { grid-area: detail; padding: clamp(1.25rem, 4vw, 3rem); align-self: center; }
-.detail p { margin-top: .8rem; }
-.result { color: #a8400f; font-weight: 650; }
-@media (max-width: 680px) {
-  .scene { grid-template-columns: 1fr; grid-template-areas: "video" "detail"; }
-  .scene video { aspect-ratio: 16 / 9; height: auto; }
+
+/* ── Etapas ─────────────────────────────────────────── */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.steps li { position: relative; padding: .7rem 0 .7rem 1.4rem; border-left: 2px solid var(--ak-color-border); transition: border-color var(--ak-dur-base); }
+.steps li::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--ak-color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 500ms var(--ak-ease-out-expo);
+}
+.steps li[data-active]::before, .steps li[data-done]::before { transform: scaleY(1); }
+.steps button {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ak-color-text-3);
+  font: 600 var(--ak-text-lead)/1.3 var(--ak-font-heading);
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--ak-dur-base);
+}
+.steps button:hover, .steps li[data-done] button { color: var(--ak-color-text-2); }
+.steps li[data-active] button { color: var(--ak-color-text); }
+.steps button:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 4px; border-radius: 4px; }
+.num { font: 500 var(--ak-text-mono)/1 var(--ak-font-mono); color: var(--ak-color-text-3); }
+.steps li[data-active] .num { color: var(--ak-color-accent-text); }
+.stepBody { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ak-ease-out-expo); }
+.stepBody p { min-height: 0; overflow: hidden; margin: 0; padding-left: 2.05rem; color: var(--ak-color-text-2); max-width: 44ch; }
+.steps li[data-active] .stepBody { grid-template-rows: 1fr; }
+.steps li[data-active] .stepBody p { padding-top: .45rem; }
+
+/* ── Palco ──────────────────────────────────────────── */
+.stage {
+  position: relative;
+  height: min(29rem, calc(100svh - 4rem - 3rem));
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.25rem 1.25rem 6.25rem;
+  border: 1px solid var(--ak-color-border);
+  border-radius: var(--ak-radius-xl);
+  background: var(--ak-stage);
+  overflow: hidden;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.stage::after { /* linha onde a Aki se apoia */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--ak-color-accent);
+  opacity: .9;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ak-color-border);
+  border-radius: var(--ak-radius-lg);
+  background: var(--ak-color-surface);
+  box-shadow: var(--ak-shadow-2);
+  transition: transform 500ms var(--ak-ease-out-expo), opacity var(--ak-dur-base), box-shadow var(--ak-dur-base);
+}
+.chat { height: auto; }
+.chat .thread { min-height: 9rem; }
+.cardHead { display: flex; align-items: center; gap: .6rem; padding: .65rem .8rem; border-bottom: 1px solid var(--ak-color-border); }
+.who { display: grid; line-height: 1.2; }
+.who b { font: 600 .82rem/1.2 var(--ak-font-ui); color: var(--ak-color-text); }
+.who small { font: 400 .68rem/1.3 var(--ak-font-mono); color: var(--ak-color-text-3); }
+.avatar {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ak-color-accent-subtle);
+  color: var(--ak-color-accent-text);
+  font: 700 .78rem/1 var(--ak-font-ui);
+}
+.calIcon { width: 28px; height: 28px; flex: none; border-radius: 8px; background: var(--ak-color-accent-subtle); position: relative; }
+.calIcon::before { content: ""; position: absolute; inset: 8px 7px 7px; border: 1.6px solid var(--ak-color-accent-text); border-top-width: 3.5px; border-radius: 3px; }
+
+/* Conversa */
+.thread { flex: 1; display: flex; flex-direction: column; gap: .55rem; padding: .8rem; background: var(--ak-color-surface-sunken); overflow: hidden; }
+.bubble { max-width: 90%; padding: .5rem .7rem .4rem; border-radius: 14px; color: var(--ak-color-text); }
+.in { align-self: flex-start; background: var(--ak-color-surface); border: 1px solid var(--ak-color-border); border-bottom-left-radius: 4px; }
+.out { align-self: flex-end; background: var(--ak-color-accent); color: var(--ak-color-on-accent); border-bottom-right-radius: 4px; }
+.time { display: block; margin-top: .15rem; font: 400 .62rem/1 var(--ak-font-mono); text-align: right; opacity: .65; }
+.bubble mark { background: none; color: inherit; border-radius: 3px; box-shadow: inset 0 0 0 transparent; transition: box-shadow 400ms var(--ak-ease-out-expo), color 400ms; }
+.bubble[data-read] mark { box-shadow: inset 0 -0.55em 0 color-mix(in srgb, var(--ak-color-accent) 35%, transparent); }
+.typing { display: flex; gap: 4px; padding: .7rem .8rem; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ak-color-text-3); animation: dot 1.1s ease-in-out infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+.read { display: grid; gap: .3rem; }
+.read > span { font: 500 .62rem/1 var(--ak-font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ak-color-text-3); }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.chips span {
+  padding: .2rem .5rem;
+  border: 1px solid color-mix(in srgb, var(--ak-color-accent) 55%, transparent);
+  border-radius: var(--ak-radius-pill);
+  background: var(--ak-color-surface);
+  color: var(--ak-color-accent-text);
+  font: 500 .68rem/1.3 var(--ak-font-mono);
+}
+.system { align-self: center; padding: .25rem .6rem; border-radius: var(--ak-radius-pill); background: var(--ak-color-surface); color: var(--ak-color-text-2); font: 500 .66rem/1.3 var(--ak-font-mono); }
+
+/* Agenda */
+.grid { display: grid; grid-template-columns: 2.6rem repeat(3, minmax(0, 1fr)); gap: 4px; padding: .7rem; }
+.day { padding-bottom: .15rem; font: 600 .7rem/1 var(--ak-font-ui); text-align: center; color: var(--ak-color-text-2); transition: color var(--ak-dur-base); }
+.day[data-hot] { color: var(--ak-color-accent-text); }
+.hour { align-self: center; font: 400 .64rem/1 var(--ak-font-mono); color: var(--ak-color-text-3); }
+.cell {
+  position: relative;
+  min-height: 2.5rem;
+  display: grid;
+  place-items: center;
+  padding: .2rem;
+  border-radius: 7px;
+  font: 500 .62rem/1.15 var(--ak-font-ui);
+  text-align: center;
+  overflow: hidden;
+  transition: background var(--ak-dur-base), box-shadow var(--ak-dur-base), color var(--ak-dur-base);
+}
+.cell[data-state="busy"] {
+  color: var(--ak-color-text-3);
+  background: repeating-linear-gradient(135deg, var(--ak-color-surface-sunken) 0 6px, color-mix(in srgb, var(--ak-color-surface-sunken) 55%, var(--ak-color-border)) 6px 7px);
+}
+.cell[data-state="free"] { box-shadow: inset 0 0 0 1px var(--ak-color-border); }
+.cell[data-col][data-state="busy"] { color: var(--ak-color-text-2); }
+.cell[data-col][data-state="free"] { background: var(--ak-color-accent-subtle); }
+.cell[data-state="checking"] { color: var(--ak-color-accent-text); background: var(--ak-color-accent-subtle); box-shadow: inset 0 0 0 1.5px var(--ak-color-accent); animation: pulse 1.2s ease-in-out infinite; }
+.cell[data-state="booked"] { background: var(--ak-color-accent); color: var(--ak-color-on-accent); box-shadow: none; }
+.cell[data-state="booked"] b { font-weight: 650; }
+.saved {
+  margin: 0 .7rem .7rem;
+  padding: .4rem .6rem;
+  border-radius: 8px;
+  background: var(--ak-color-surface-sunken);
+  color: var(--ak-color-text-2);
+  font: 500 .66rem/1.2 var(--ak-font-mono);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--ak-dur-base), transform 400ms var(--ak-ease-spring);
+}
+.saved[data-on] { opacity: 1; transform: none; }
+
+/* A Aki espia por cima da borda de baixo e vai até o cartão da etapa. */
+.aki {
+  position: absolute;
+  left: var(--x);
+  bottom: 4px;
+  width: 84px;
+  transform: translateX(-50%);
+  transition: left 900ms var(--ak-ease-spring);
+  z-index: 3;
+}
+.akiSvg { display: block; width: 100%; height: auto; overflow: visible; }
+.akiHead { transform-origin: 34px 68px; animation: bob 3.2s ease-in-out infinite; }
+.eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+.say {
+  position: absolute;
+  bottom: 44px;
+  left: calc(100% - 4px);
+  padding: .4rem .7rem;
+  border-radius: 12px 12px 12px 3px;
+  background: var(--ak-color-text);
+  color: var(--ak-color-bg);
+  font: 600 .74rem/1.2 var(--ak-font-ui);
+  white-space: nowrap;
+  box-shadow: var(--ak-shadow-2);
+  animation: say 420ms var(--ak-ease-spring) both;
+  transform-origin: 0 100%;
+}
+.aki[data-side="left"] .say { left: auto; right: calc(100% - 4px); border-radius: 12px 12px 3px 12px; transform-origin: 100% 100%; }
+
+/* Entrada de cada peça nova (mensagens, chips, agendamento). */
+.pop { animation: pop 460ms var(--ak-ease-spring) both; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+@keyframes say { from { opacity: 0; transform: scale(.6); } }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes pulse { 50% { box-shadow: inset 0 0 0 1.5px var(--ak-color-accent), 0 0 0 4px var(--ak-color-accent-subtle); } }
+@keyframes bob { 50% { transform: translateY(-2px) rotate(-2deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+
+/* ── Antes e depois ─────────────────────────────────── */
+.compare { margin-top: clamp(3rem, 7vw, 6rem); }
+.compare h3 { font: 600 var(--ak-text-h3)/var(--ak-leading-snug) var(--ak-font-heading); letter-spacing: var(--ak-tracking-heading); margin: 0 0 var(--ak-space-6); }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ak-grid-gap); }
+.before, .after { padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--ak-radius-xl); }
+.before { border: 1px solid var(--ak-color-border); background: var(--ak-color-surface-sunken); }
+.after { background: var(--ak-color-panel); color: var(--ak-color-on-panel); border: 1px solid color-mix(in srgb, var(--ak-color-accent) 55%, var(--ak-color-panel-border)); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--ak-color-accent) 45%, transparent); }
+.kicker { margin: 0; font: 500 var(--ak-text-mono)/1 var(--ak-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ak-color-text-3); }
+.after .kicker { color: var(--ak-color-accent); }
+.big { display: flex; align-items: baseline; gap: .6rem; margin: .9rem 0 .3rem; font: 600 clamp(3rem, 2rem + 4vw, 4.75rem)/1 var(--ak-font-display); letter-spacing: var(--ak-tracking-display); color: var(--ak-color-text-2); }
+.after .big { color: var(--ak-color-accent); }
+.big small { font: 500 var(--ak-text-small)/1.2 var(--ak-font-ui); letter-spacing: 0; color: var(--ak-color-text-2); }
+.after .big small { color: var(--ak-color-on-panel-2); }
+.replyAt { margin: 0 0 1.25rem; font-weight: 600; }
+.before ol, .after ol { list-style: none; margin: 0; padding: 1rem 0 0; display: grid; gap: .55rem; border-top: 1px solid var(--ak-color-border); counter-reset: item; }
+.after ol { border-color: var(--ak-color-panel-border); }
+.before li, .after li { display: flex; gap: .7rem; align-items: baseline; font-size: var(--ak-text-small); color: var(--ak-color-text-2); }
+.after li { color: var(--ak-color-on-panel); }
+.before li::before { counter-increment: item; content: counter(item); flex: none; width: 1.4rem; font: 500 var(--ak-text-mono)/1 var(--ak-font-mono); color: var(--ak-color-text-3); }
+.after li::before { content: "✓"; flex: none; width: 1.4rem; color: var(--ak-color-accent); font-weight: 700; }
+.note { margin-top: var(--ak-space-4); font-size: var(--ak-text-small); color: var(--ak-color-text-3); }
+
+/* ── Celular: texto da etapa no topo e os dois cartões empilhados, o da etapa na frente ── */
+@media (max-width: 900px) {
+  .track { height: calc(5 * 55svh + 100svh - 4rem); }
+  .pin { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: 1rem; padding-block: 1rem; }
+  .steps li { display: none; border-left: 0; padding: 0; }
+  .steps li::before { display: none; }
+  .steps li[data-active] { display: block; }
+  .steps button { font-size: 1.05rem; }
+  .stepBody p { padding-left: 0; font-size: .92rem; }
+  .steps li[data-active] .stepBody p { padding-top: .3rem; }
+  .stage { height: auto; min-height: min(100%, 30rem); max-height: 100%; align-self: start; grid-template-columns: 1fr; grid-template-areas: "card"; padding: 1rem 1rem 5rem; }
+  .card { grid-area: card; }
+  .chat { height: auto; max-height: 100%; margin-right: 10%; }
+  .agenda { margin: 3rem 0 0 10%; }
+  .stage[data-focus="chat"] .agenda, .stage[data-focus="agenda"] .chat { opacity: .45; transform: scale(.94); box-shadow: none; z-index: 0; }
+  .stage[data-focus="chat"] .chat, .stage[data-focus="agenda"] .agenda { z-index: 1; }
+  .aki { left: 16%; width: 66px; }
+  .say { bottom: 34px; }
+  .aki[data-side="left"] .say { left: calc(100% - 4px); right: auto; border-radius: 12px 12px 12px 3px; transform-origin: 0 100%; }
+  .columns { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop, .say, .typing i, .akiHead, .eyes, .cell[data-state="checking"] { animation: none; }
+  .aki, .card, .stepBody, .steps li::before, .saved { transition: none; }
 }
