@@ -115,6 +115,9 @@
 
 /* ── O que fazemos: cartões com imagem ─── */
 .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ak-grid-gap); }
+.projGrid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--ak-grid-gap); }
+.projGrid > li { display: flex; }
+.projGrid > li > .cap { flex: 1; }
 .cap {
   display: flex; flex-direction: column; overflow: hidden; color: inherit; text-decoration: none;
   background: var(--ak-color-surface); border: 1px solid var(--ak-color-border); border-radius: 26px;
@@ -204,6 +207,7 @@
 }
 @media (max-width: 760px) {
   .caps { grid-template-columns: 1fr; }
+  .projGrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .steps { grid-template-columns: 1fr; }
