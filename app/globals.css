@@ -1,6 +1,11 @@
 /* Base global — usa apenas tokens --ak-* (app/styles/tokens.css). */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
+/*
+ * Escala fluida: até 1280 px de largura a fonte raiz é a do navegador (16 px); acima disso ela cresce na
+ * proporção da tela (1,25vw = 16 px em 1280 px), até o dobro. Como o layout é medido em rem, um monitor
+ * 1920 ou 2560 vê a mesma composição de um notebook 1280 (texto à esquerda, vídeo na metade direita), só maior.
+ */
+html { font-size: min(max(100%, 1.25vw), 200%); overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
 body {
   overflow-x: clip;
   background: var(--ak-color-bg);

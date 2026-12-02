@@ -4,7 +4,7 @@
 /* ── Logo (imagem original; versão clara no tema escuro, escura no tema claro) ── */
 .logo { display: inline-flex; align-items: center; color: inherit; text-decoration: none; border-radius: 6px; }
 .logo:focus-visible { outline: none; box-shadow: var(--ak-ring); }
-.logoImg { display: inline-block; height: 30px; aspect-ratio: 947 / 405; position: relative; }
+.logoImg { display: inline-block; height: 1.875rem; aspect-ratio: 947 / 405; position: relative; }
 .logoImg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity var(--ak-dur-base); }
 .logoDark { opacity: 0; }
 :root[data-theme="light"] .logoImg:not(.logoOnDark) .logoLight { opacity: 0; }
@@ -14,7 +14,7 @@
 
 /* ── Cabeçalho ─────────────────────────── */
 .header { position: sticky; top: 0; z-index: var(--ak-z-nav); background: var(--ak-color-glass); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); border-bottom: 1px solid color-mix(in srgb, var(--ak-color-border) 70%, transparent); }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--ak-space-6); height: 64px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--ak-space-6); height: 4rem; }
 .nav { display: flex; align-items: center; gap: var(--ak-space-1); font: 450 0.9375rem/1 var(--ak-font-ui); }
 .nav a { position: relative; color: var(--ak-color-text-2); text-decoration: none; padding: 8px 12px; border-radius: var(--ak-radius-pill); transition: color var(--ak-dur-fast), background-color var(--ak-dur-base) var(--ak-ease-out-expo); }
 .nav a:hover { color: var(--ak-color-text); background: var(--ak-color-surface-sunken); }
@@ -24,13 +24,13 @@
 .nav a:active { transform: scale(0.97); }
 .nav a:focus-visible, .lang:focus-visible, .menuBtn:focus-visible, .themeBtn:focus-visible { outline: none; box-shadow: var(--ak-ring); }
 .actions { display: flex; align-items: center; gap: var(--ak-space-2); }
-.lang { font: 600 0.75rem/1 var(--ak-font-ui); letter-spacing: 0.02em; color: var(--ak-color-text-2); text-decoration: none; height: 36px; min-width: 36px; display: inline-grid; place-items: center; border: 1px solid var(--ak-color-border); border-radius: var(--ak-radius-pill); }
+.lang { font: 600 0.75rem/1 var(--ak-font-ui); letter-spacing: 0.02em; color: var(--ak-color-text-2); text-decoration: none; height: 2.25rem; min-width: 2.25rem; display: inline-grid; place-items: center; border: 1px solid var(--ak-color-border); border-radius: var(--ak-radius-pill); }
 .lang:hover { color: var(--ak-color-text); border-color: var(--ak-color-border-strong); }
-.menuBtn { display: none; background: none; border: 1px solid var(--ak-color-border); border-radius: var(--ak-radius-pill); height: 36px; padding: 0 var(--ak-space-4); font: 500 var(--ak-text-small)/1 var(--ak-font-ui); color: var(--ak-color-text); cursor: pointer; }
+.menuBtn { display: none; background: none; border: 1px solid var(--ak-color-border); border-radius: var(--ak-radius-pill); height: 2.25rem; padding: 0 var(--ak-space-4); font: 500 var(--ak-text-small)/1 var(--ak-font-ui); color: var(--ak-color-text); cursor: pointer; }
 .panel { display: none; }
 
 /* botão de tema: o sol vira lua (o "mordisco" desliza sobre o sol) */
-.themeBtn { width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--ak-color-border); background: transparent; color: var(--ak-color-text); cursor: pointer; transition: border-color var(--ak-dur-fast), transform var(--ak-dur-base) var(--ak-ease-spring); }
+.themeBtn { width: 2.25rem; height: 2.25rem; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--ak-color-border); background: transparent; color: var(--ak-color-text); cursor: pointer; transition: border-color var(--ak-dur-fast), transform var(--ak-dur-base) var(--ak-ease-spring); }
 .themeBtn:hover { border-color: var(--ak-color-border-strong); }
 .themeBtn:active { transform: scale(0.92); }
 .themeIcon { overflow: visible; }
@@ -64,7 +64,7 @@
 .footer a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ak-color-panel), 0 0 0 4px var(--ak-color-accent); border-radius: 2px; }
 .footGrid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--ak-grid-gap); }
 .footBrand { color: var(--ak-color-on-panel); display: grid; gap: var(--ak-space-3); align-content: start; }
-.footBrand .logoImg { height: 34px; }
+.footBrand .logoImg { height: 2.125rem; }
 .footTitle { font: 500 var(--ak-text-small)/1.4 var(--ak-font-ui); color: var(--ak-color-on-panel-2); margin-bottom: var(--ak-space-3); }
 .footList { list-style: none; display: grid; gap: var(--ak-space-2); }
 .footBottom { display: flex; justify-content: space-between; gap: var(--ak-space-4); flex-wrap: wrap; margin-top: var(--ak-space-16); padding-top: var(--ak-space-6); border-top: 1px solid var(--ak-color-panel-border); }

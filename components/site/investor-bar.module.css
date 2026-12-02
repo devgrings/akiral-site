@@ -1,13 +1,13 @@
 /* Barrinha de investidores (InvestorBar): a Aki espiando, tom leve, sempre numa linha só */
 .bar {
   display: flex; align-items: center; justify-content: center; gap: .6rem;
-  min-height: 40px; padding: .5rem 1rem;
+  min-height: 2.5rem; padding: .5rem 1rem;
   background: var(--ak-color-surface); color: var(--ak-color-text); border-bottom: 1px solid var(--ak-color-border);
   font: 500 .875rem/1.35 var(--ak-font-ui); white-space: nowrap;
   animation: barIn 600ms var(--ak-ease-out-expo) both;
 }
 /* o viewBox corta só a cabeça (orelhas até o queixo), então o desenho fica centralizado na linha */
-.fox { width: 26px; height: 27px; flex: none; animation: peek 900ms 300ms var(--ak-ease-out-expo) both; }
+.fox { width: 1.625rem; height: 1.6875rem; flex: none; animation: peek 900ms 300ms var(--ak-ease-out-expo) both; }
 .link { display: inline-flex; align-items: center; flex: none; color: var(--ak-color-accent-text); font-weight: 650; text-underline-offset: 3px; }
 .link:focus-visible { outline: 2px solid var(--ak-color-focus); outline-offset: 2px; border-radius: 6px; }
 .arrow { display: none; width: 16px; height: 16px; }

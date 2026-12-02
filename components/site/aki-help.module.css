@@ -3,7 +3,7 @@
   right: max(20px, env(safe-area-inset-right));
   bottom: 0;
   z-index: 50;
-  width: 136px;
+  width: 8.5rem;
   pointer-events: none;
 }
 /* Sem caixa: o botão é só a raposa, e apenas a cabeça recebe o clique. */

@@ -109,7 +109,7 @@
   --ak-space-section: clamp(5rem, 3.6rem + 6vw, 8rem);
 
   /* ── Layout ──────────────────────────────────────── */
-  --ak-container: 1240px;
+  --ak-container: 77.5rem; /* 1240px na escala base; cresce junto com a fonte raiz em telas largas */
   --ak-gutter: clamp(1.25rem, 0.8rem + 1.9vw, 2.5rem);
   --ak-grid-gap: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
   /* breakpoints (documentação; media queries usam valores literais): 640 · 900 · 1200 */

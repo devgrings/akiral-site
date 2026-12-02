@@ -1,5 +1,5 @@
 /* ── Seções ────────────────────────────── */
-.section { padding: var(--ak-space-section) 0; scroll-margin-top: 64px; }
+.section { padding: var(--ak-space-section) 0; scroll-margin-top: 4rem; }
 .tinted { background: var(--ak-color-surface-sunken); }
 /* contexto escuro: redefine os tokens semânticos */
 .dark {
@@ -191,7 +191,8 @@
 .ctaActions { display: flex; flex-wrap: wrap; gap: var(--ak-space-3); }
 
 /* notebooks de tela baixa */
-@media (min-width: 1001px) and (max-height: 860px) {
+/* acima de 1280 px tudo escala com a largura, então "tela baixa" vira proporção: altura menor que 860 na escala de 1280 */
+@media (min-width: 1001px) and (max-width: 1280px) and (max-height: 860px), (min-width: 1281px) and (min-aspect-ratio: 64 / 43) {
   .hero { padding-top: var(--ak-space-8); }
   .heroLede { margin-top: var(--ak-space-4); }
   .heroFacts { margin-top: var(--ak-space-5); }
