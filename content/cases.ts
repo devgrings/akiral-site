@@ -23,8 +23,6 @@ export type Case = {
   /** Nomes de produto ficam como texto; termos genéricos levam tradução. */
   stack: (string | L)[];
   images: { desktop: string; mobile: string };
-  /** Só no produto próprio: site público do produto (P22). Clientes nunca levam link (P14). */
-  site?: string;
   /** As telas mostram dados de exemplo, não números reais; o site sinaliza isso (P22, F3). */
   sampleData?: boolean;
   /** Telas extras na página do projeto. */
@@ -183,7 +181,6 @@ export const cases: Case[] = [
     // P22: telas reais do produto preenchidas com dados de exemplo só na captura (nada gravado na conta).
     images: { desktop: "/cases/discaai-exemplo-painel-desktop.jpg", mobile: "/cases/discaai-exemplo-discar-mobile.jpg" },
     sampleData: true,
-    site: "https://discaai-site.arthur-renck3x.workers.dev/",
     gallery: [
       {
         src: "/cases/discaai-exemplo-discar-desktop.jpg",

@@ -5,6 +5,7 @@ import { getDictionary } from "@/content/dictionary";
 import { config, mailUrl } from "@/content/config";
 import { href, type Locale } from "@/lib/i18n";
 import s from "./pages.module.css";
+import x from "./startup.module.css";
 
 export function ContactPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -14,7 +15,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
     <PageShell locale={locale} altHref={href("contact", locale === "pt" ? "en" : "pt")} current="contact">
       <Container>
         <header className={s.pageHead}>
-          <Caption>{c.label}</Caption>
+          <p className={x.kicker}><span className={x.kickerLine} aria-hidden="true" />{c.label}</p>
           <h1 className={s.pageTitle}>{c.title}</h1>
           <p className={s.pageLede}>{c.lede}</p>
         </header>

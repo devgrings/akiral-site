@@ -3,10 +3,11 @@ import { Button, Caption, Container } from "@/components/ui/primitives";
 import { PageShell } from "@/components/site/PageShell";
 import { getDictionary } from "@/content/dictionary";
 import { href } from "@/lib/i18n";
-import { RootDocument } from "./_root/RootDocument";
+import { RootDocument, rootMetadata } from "./_root/RootDocument";
 import s from "@/components/site/pages.module.css";
 
-export const metadata: Metadata = { title: "404 — Akiral", robots: { index: false } };
+// rootMetadata traz o metadataBase: sem ele, a imagem social do 404 saía com http://localhost:3000 (auditoria de SEO)
+export const metadata: Metadata = { ...rootMetadata, title: "404 — Akiral", robots: { index: false } };
 
 /** 404 global (há dois layouts raiz). Português com atalho para o inglês. */
 export default function GlobalNotFound() {

@@ -1,10 +1,13 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import { askAki } from "@/app/actions/aki";
+import { useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import s from "./aki-help.module.css";
 
+/**
+ * A Aki dorme no canto da tela e acorda com o mouse. Ao clicar, abre as perguntas frequentes
+ * e o contato da equipe (o chat com IA foi retirado em 12/2026).
+ */
 export function AkiHelp({ locale, items, contact }: {
   locale: Locale;
   items: readonly { q: string; a: string }[];
@@ -12,9 +15,6 @@ export function AkiHelp({ locale, items, contact }: {
 }) {
   const [open, setOpen] = useState(false);
   const [awake, setAwake] = useState(false);
-  const [answer, setAnswer] = useState("");
-  const [question, setQuestion] = useState("");
-  const [pending, setPending] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const pt = locale === "pt";
 
@@ -22,25 +22,6 @@ export function AkiHelp({ locale, items, contact }: {
     setOpen(false);
     trigger.current?.focus();
   }
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending || !question.trim()) return;
-    setPending(true);
-    setAnswer("");
-    try {
-      const result = await askAki(question, locale);
-      if (result.status === "ok") setAnswer(result.answer);
-      else if (result.status === "limited") setAnswer(pt ? "Muitas perguntas agora. Tente de novo em alguns minutos." : "Too many requests right now. Please try again in a few minutes.");
-      else setAnswer(unavailable);
-    } catch {
-      setAnswer(unavailable);
-    } finally {
-      setPending(false);
-    }
-  }
-
-  const unavailable = pt ? "A conversa está indisponível no momento. Você pode consultar as perguntas abaixo ou falar com a equipe." : "Chat is unavailable right now. You can browse the questions below or contact the team.";
 
   return (
     <aside className={s.widget} aria-label={pt ? "Ajuda da Akiral" : "Akiral help"} onKeyDown={(event) => {
@@ -99,13 +80,6 @@ export function AkiHelp({ locale, items, contact }: {
           <h2 id="aki-help-title">{pt ? "Oi, eu sou a Aki" : "Hi, I’m Aki"}</h2>
           <button type="button" onClick={close} aria-label={pt ? "Fechar" : "Close"}>×</button>
         </header>
-        <form className={s.chat} onSubmit={submit}>
-          <label htmlFor="aki-question">{pt ? "Converse com a Aki · Assistente de IA" : "Chat with Aki · AI assistant"}</label>
-          <textarea id="aki-question" rows={2} maxLength={600} required value={question} onChange={(event) => setQuestion(event.target.value)} aria-describedby="aki-chat-note" />
-          <small id="aki-chat-note">{pt ? "A pergunta é processada pela OpenAI. Evite enviar dados pessoais." : "OpenAI processes your question. Please avoid sharing personal data."}</small>
-          <button type="submit" disabled={pending || !question.trim()}>{pt ? "Enviar pergunta" : "Send question"}</button>
-          <div className={s.answer} role="status">{pending ? (pt ? "A Aki está preparando a resposta…" : "Aki is preparing a reply…") : answer}</div>
-        </form>
         <h3>{pt ? "Perguntas frequentes" : "Frequently asked questions"}</h3>
         {items.map(({ q, a }) => <details key={q} name="aki-questions"><summary>{q}</summary><p>{a}</p></details>)}
         <a href={contact}>{pt ? "Falar com a equipe: contato@akiral.com" : "Email the team: contato@akiral.com"}</a>

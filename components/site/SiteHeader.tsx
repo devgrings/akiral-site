@@ -30,6 +30,7 @@ export function SiteHeader({ locale, nav, mailSubject, altHref, current }: { loc
 
   return (
     <header className={s.header}>
+      <span className={s.progress} aria-hidden="true" />
       <Container>
         <div className={s.bar}>
           <Logo href={home} />
