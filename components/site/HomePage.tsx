@@ -13,6 +13,8 @@ import { ApproachPipeline } from "./ApproachPipeline";
 import { InvestOrbit } from "./InvestOrbit";
 import { StackMarquee } from "./StackMarquee";
 import { RevealObserver } from "./fx/RevealObserver";
+import { SectionMark } from "./SectionMark";
+import { SectionRail } from "./SectionRail";
 import { getDictionary } from "@/content/dictionary";
 import { cases, getCase } from "@/content/cases";
 import { config, mailUrl, talkLink } from "@/content/config";
@@ -20,13 +22,15 @@ import { caseHref, href, type Locale } from "@/lib/i18n";
 import s from "./home.module.css";
 import x from "./startup.module.css";
 
-/** Cabeçalho de seção: rótulo em mono com número, título grande e descrição. */
+/** Cabeçalho de seção: o fio numerado marca a troca de seção; depois, título e descrição. */
 function Head({ n, label, title, text, id }: { n: string; label: string; title: ReactNode; text?: string; id: string }) {
   return (
-    <header className={x.head} data-reveal>
-      <span className={x.eyebrow}><b>{n}</b> {label}</span>
-      <h2 id={id} className={x.headTitle}>{title}</h2>
-      {text && <p className={x.headText}>{text}</p>}
+    <header className={x.head}>
+      <SectionMark n={n} label={label} />
+      <div className={x.headBody} data-reveal style={{ "--d": 1 } as CSSProperties}>
+        <h2 id={id} className={x.headTitle}>{title}</h2>
+        {text && <p className={x.headText}>{text}</p>}
+      </div>
     </header>
   );
 }
@@ -49,6 +53,16 @@ export function HomePage({ locale }: { locale: Locale }) {
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
       <RevealObserver />
+      <SectionRail
+        label={locale === "pt" ? "Seções da página" : "Page sections"}
+        items={[
+          { id: "projetos", label: t.projects.label },
+          { id: "competencias", label: t.capabilities.label },
+          { id: "abordagem", label: t.approach.label },
+          { id: "investidores", label: t.startup.label },
+          { id: "perguntas", label: t.faq.label },
+        ]}
+      />
       <InvestorBar locale={locale} />
       {/* Capa: apresentação da empresa, com o vídeo da Aki à direita e a grade de fundo */}
       <div className={`${heroVideo ? s.heroWrap : ""} ${x.heroBg}`}>
@@ -58,7 +72,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Container>
         <section className={`${s.hero} ${heroVideo ? s.heroOverVideo : ""}`} aria-labelledby="titulo">
           <div className={s.heroText}>
-            <p className={x.pill}><span className={x.pillDot} />{t.hero.kicker}</p>
+            <p className={x.kicker}><span className={x.kickerLine} aria-hidden="true" />{t.hero.kicker}</p>
             <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} messy={t.hero.messy} />
             <p className={s.heroLede}>{t.hero.lede}</p>
             <div className={s.heroCta}>
@@ -109,11 +123,11 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Investidores */}
-      <section className={`${s.section} ${s.dark} ${x.investSec}`} aria-labelledby="titulo-investidores">
+      <section id="investidores" className={`${s.section} ${s.dark} ${x.investSec}`} aria-labelledby="titulo-investidores">
         <Container>
           <div className={x.investGrid}>
-            <div className={x.investText} data-reveal>
-              <span className={x.eyebrow}><b>04</b> {t.startup.label}</span>
+            <div className={x.investText}>
+              <SectionMark n="04" label={t.startup.label} />
               <h2 id="titulo-investidores" className={x.investTitle}>{t.startup.title}</h2>
               <p className={x.investP}>{t.startup.text}</p>
               <div className={s.ctaActions}>

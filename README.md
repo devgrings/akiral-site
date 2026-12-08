@@ -10,7 +10,7 @@ Site da [Akiral](https://akiral.com), estúdio de software de Santa Catarina que
 
 - **Bilíngue (PT/EN)** com rotas próprias por idioma (`app/(pt)` e `app/(en)`) e textos centralizados em `content/dictionary.ts`
 - **Capa em vídeo** com tema claro e escuro, legendas WebVTT e fallback em imagem
-- **Aki**, assistente do site, via Server Action que chama a API da OpenAI só no servidor, com limite de uso
+- **Aki**, a raposa do site: acorda com o mouse e abre as perguntas frequentes e o contato da equipe
 - **Projetos (cases)** gerados a partir de `content/cases.ts`, com páginas e Open Graph próprios
 - **SEO**: sitemap, robots, dados estruturados (schema.org), imagem Open Graph dinâmica e `llms.txt`
 - **Design system** próprio em CSS Modules e tokens (`app/styles/tokens.css`), sem framework de UI
@@ -19,7 +19,7 @@ Site da [Akiral](https://akiral.com), estúdio de software de Santa Catarina que
 
 ```bash
 npm install
-cp .env.example .env.local   # opcional: formulário (Resend) e assistente (OpenAI)
+cp .env.example .env.local   # opcional: formulário (Resend)
 npm run dev
 ```
 

@@ -3,6 +3,7 @@ import { PageShell } from "./PageShell";
 import { ContactBand } from "./HomePage";
 import { ProjectsGrid } from "./ProjectsGrid";
 import { RevealObserver } from "./fx/RevealObserver";
+import { SectionMark } from "./SectionMark";
 import { getDictionary } from "@/content/dictionary";
 import { cases } from "@/content/cases";
 import { href, type Locale } from "@/lib/i18n";
@@ -19,7 +20,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
       <section className={`${h.dark} ${x.tech}`}>
         <Container>
           <header className={s.pageHead}>
-            <span className={x.eyebrow}><b>{String(cases.length).padStart(2, "0")}</b> {t.projects.label}</span>
+            <SectionMark n={String(cases.length).padStart(2, "0")} label={t.projects.label} />
             <h1 className={s.pageTitle}>{t.work.title}</h1>
             <p className={s.pageLede}>{t.work.description}</p>
           </header>

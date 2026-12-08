@@ -96,7 +96,7 @@ export function Capabilities({ cap }: { cap: Cap }) {
         <li key={c.title} className={x.capCard} data-reveal style={{ "--d": i } as CSSProperties}>
           <div className={x.capViz}>{visuals[i]}</div>
           <div className={x.capInfo}>
-            <span className={x.eyebrow}>{String(i + 1).padStart(2, "0")} · {c.kicker}</span>
+            <span className={x.eyebrow}><b>{String(i + 1).padStart(2, "0")}</b>{c.kicker}</span>
             <h3 className={x.capH}>{c.title}</h3>
             <p className={x.capP}>{c.text}</p>
             <ul className={x.capTags}>{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>

@@ -90,13 +90,6 @@
 .panel details { border-top: 1px solid var(--ak-color-border); }
 .panel summary { cursor: pointer; padding-block: .65rem; font-weight: 600; }
 .panel a { display: inline-block; margin-top: .65rem; color: var(--ak-color-accent-text); }
-.chat { display: grid; gap: .5rem; margin-bottom: .85rem; }
-.chat label { font-weight: 600; font-size: .88rem; }
-.chat textarea { width: 100%; padding: .65rem; border: 1px solid var(--ak-color-border-strong); border-radius: .65rem; background: var(--ak-color-bg); resize: vertical; font-size: 1rem; }
-.chat small { font-size: .75rem; color: var(--ak-color-text-2); }
-.chat button { justify-self: start; padding-inline: .85rem; border-radius: 999px; background: var(--ak-color-btn); color: var(--ak-color-on-btn); font-size: .85rem; font-weight: 650; }
-.chat button:disabled { opacity: .6; cursor: default; }
-.answer { font-size: .9rem; white-space: pre-wrap; }
 .panel h3 { font-size: 1rem; margin-bottom: .5rem; }
 
 /* Celular: a Aki fica menor no canto para não cobrir o conteúdo. */

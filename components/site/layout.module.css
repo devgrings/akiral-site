@@ -69,3 +69,10 @@
 .footList { list-style: none; display: grid; gap: var(--ak-space-2); }
 .footBottom { display: flex; justify-content: space-between; gap: var(--ak-space-4); flex-wrap: wrap; margin-top: var(--ak-space-16); padding-top: var(--ak-space-6); border-top: 1px solid var(--ak-color-panel-border); }
 @media (max-width: 900px) { .footGrid { grid-template-columns: 1fr 1fr; } .footBrand { grid-column: 1 / -1; } }
+
+/* Barra de leitura: um fio laranja na base do cabeçalho que acompanha a rolagem (CSS puro; sem suporte, não aparece). */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ak-color-accent); transform-origin: left; transform: scaleX(0); animation: readProgress linear both; animation-timeline: scroll(root); pointer-events: none; }
+}
+@keyframes readProgress { to { transform: scaleX(1); } }
