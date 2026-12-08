@@ -38,7 +38,6 @@ app/            rotas (App Router), actions, SEO e estilos globais
 components/     componentes do site e primitivas de UI
 content/        textos, configuração e cases
 lib/            i18n, SEO e utilitários
-docs/brand/     decisões de marca, identidade e design system
 explorations/   estudos visuais da identidade
 public/         logos, imagens dos cases e vídeos da capa
 ```
