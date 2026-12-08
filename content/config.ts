@@ -1,8 +1,7 @@
 import { href, type Locale } from "@/lib/i18n";
 
 /**
- * Dados institucionais. Itens `null` ficam ocultos no site até serem confirmados
- * (ver docs/brand/00-decisoes.md — L1–L3, D4, D5).
+ * Dados institucionais. Itens `null` ficam ocultos no site até serem confirmados.
  */
 export const config = {
   name: "Akiral",
