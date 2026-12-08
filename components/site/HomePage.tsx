@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { Button, Caption, Container, SectionHeader, TextLink } from "@/components/ui/primitives";
-import { BrowserFrame, PhoneFrame, SampleNote } from "@/components/ui/system";
+import type { CSSProperties, ReactNode } from "react";
+import { Button, Container } from "@/components/ui/primitives";
+import { BrowserFrame, PhoneFrame } from "@/components/ui/system";
 import { HeroDevices } from "./HeroDevices";
 import { PageShell } from "./PageShell";
 import { ProjectsGrid } from "./ProjectsGrid";
@@ -8,131 +8,120 @@ import { HeroVideo } from "./HeroVideo";
 import { InvestorBar } from "./InvestorBar";
 import { AkiFilm } from "./AkiFilm";
 import { AnimatedTitle } from "./AnimatedTitle";
-import { ApproachSteps } from "./ApproachSteps";
+import { Capabilities } from "./Capabilities";
+import { ApproachPipeline } from "./ApproachPipeline";
+import { InvestOrbit } from "./InvestOrbit";
+import { StackMarquee } from "./StackMarquee";
+import { RevealObserver } from "./fx/RevealObserver";
 import { getDictionary } from "@/content/dictionary";
 import { cases, getCase } from "@/content/cases";
 import { config, mailUrl, talkLink } from "@/content/config";
 import { caseHref, href, type Locale } from "@/lib/i18n";
 import s from "./home.module.css";
+import x from "./startup.module.css";
+
+/** Cabeçalho de seção: rótulo em mono com número, título grande e descrição. */
+function Head({ n, label, title, text, id }: { n: string; label: string; title: ReactNode; text?: string; id: string }) {
+  return (
+    <header className={x.head} data-reveal>
+      <span className={x.eyebrow}><b>{n}</b> {label}</span>
+      <h2 id={id} className={x.headTitle}>{title}</h2>
+      {text && <p className={x.headText}>{text}</p>}
+    </header>
+  );
+}
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const talk = talkLink(locale);
-  const resolve = (target: string) => (target.startsWith("case:") ? caseHref(target.slice(5), locale) : target);
-  const caseOf = (target: string) => (target.startsWith("case:") ? getCase(target.slice(5)) : undefined);
-  // Capa: o Discaaí, projeto principal (P14).
   const main = getCase("discaai")!;
   const heroVideo = config.heroVideo;
   const film = config.heroFilm?.[locale];
 
-  const facts = (
-    <dl className={s.heroFacts}>
-      {t.hero.facts.map((f) => (
-        <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>
+  const stats = (
+    <dl className={x.stats}>
+      {t.hero.stats.map((f, i) => (
+        <div key={f.label} style={{ "--i": i } as CSSProperties}><dt>{f.value}</dt><dd>{f.label}</dd></div>
       ))}
     </dl>
   );
 
   return (
     <PageShell locale={locale} altHref={href("home", locale === "pt" ? "en" : "pt")}>
+      <RevealObserver />
       <InvestorBar locale={locale} />
-      {/* Capa: vídeo de fundo (heroVideo) ou filme (heroFilm) se configurados; senão, telas do Discaaí no notebook e no celular */}
-      <div className={heroVideo ? s.heroWrap : undefined}>
+      {/* Capa: apresentação da empresa, com o vídeo da Aki à direita e a grade de fundo */}
+      <div className={`${heroVideo ? s.heroWrap : ""} ${x.heroBg}`}>
+      <span className={x.heroGrid} aria-hidden="true" />
+      <span className={x.heroAurora} aria-hidden="true" />
       {heroVideo && <HeroVideo src={heroVideo.src} webm={heroVideo.webm} poster={heroVideo.poster} />}
       <Container>
         <section className={`${s.hero} ${heroVideo ? s.heroOverVideo : ""}`} aria-labelledby="titulo">
           <div className={s.heroText}>
-            <p className={s.kicker}>{t.hero.kicker}</p>
+            <p className={x.pill}><span className={x.pillDot} />{t.hero.kicker}</p>
             <AnimatedTitle id="titulo" className={s.heroTitle} text={t.hero.title} messy={t.hero.messy} />
             <p className={s.heroLede}>{t.hero.lede}</p>
             <div className={s.heroCta}>
-              <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
-              <Button href="#projetos" variant="secondary" icon="down">{t.hero.secondary}</Button>
+              <Button href="#projetos" icon="down">{t.hero.secondary}</Button>
+              <Button href={talk.href} external={talk.external} variant="secondary">{t.nav.cta}</Button>
             </div>
-            {facts}
+            {stats}
           </div>
-          {/* com o vídeo: a coluna da direita reserva a altura dele, e o resumo fica na coluna do texto, alinhado ao vídeo */}
           {heroVideo ? (
             <div className={s.heroVideoSpace} data-hero-video-space aria-hidden="true" />
           ) : film ? (
             <div className={s.heroWork}><AkiFilm locale={locale} film={film} /></div>
           ) : (
             <HeroDevices
-              desk={
-                <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
-                  <BrowserFrame src={main.images.desktop} alt={`${main.name[locale]}: ${main.summary[locale]}`} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} />
-                </a>
-              }
-              phone={
-                <a href={caseHref(main.slug, locale)} className={s.deviceLink}>
-                  <PhoneFrame src={main.images.mobile} alt={`${main.name[locale]}: ${t.case.mobile}`} width={1000} height={2166} />
-                </a>
-              }
-              caption={<Caption as="span">{t.hero.caption}</Caption>}
+              desk={<a href={caseHref(main.slug, locale)} className={s.deviceLink}><BrowserFrame src={main.images.desktop} alt={`${main.name[locale]}: ${main.summary[locale]}`} width={2880} height={1800} priority note={main.sampleData ? t.case.sample : undefined} /></a>}
+              phone={<a href={caseHref(main.slug, locale)} className={s.deviceLink}><PhoneFrame src={main.images.mobile} alt={`${main.name[locale]}: ${t.case.mobile}`} width={1000} height={2166} /></a>}
+              caption={null}
             />
           )}
         </section>
       </Container>
       </div>
+      <StackMarquee locale={locale} />
 
-      {/* Projetos */}
-      <section id="projetos" className={`${s.section} ${s.dark}`} aria-labelledby="titulo-projetos">
+      {/* Portfólio */}
+      <section id="projetos" className={`${s.section} ${s.dark} ${x.tech}`} aria-labelledby="titulo-projetos">
         <Container>
-          <SectionHeader id="titulo-projetos" title={t.projects.title} description={t.projects.description} />
+          <Head n="01" label={t.projects.label} id="titulo-projetos" title={t.projects.title} text={t.projects.description} />
           <ProjectsGrid cases={cases} locale={locale} labels={{ ...t.projects, sample: t.case.sample }} />
-          <div className={s.allLink}><TextLink href={href("work", locale)}>{t.projects.all}</TextLink></div>
+          <div className={x.allLink} data-reveal><Button href={href("work", locale)} variant="secondary" onDark icon="arrow">{t.projects.all}</Button></div>
         </Container>
       </section>
 
-      {/* O que fazemos: cartões com imagem, pouco texto */}
-      <section id="competencias" className={s.section} aria-labelledby="titulo-competencias">
+      {/* O que fazemos: cada frente com sua animação */}
+      <section id="competencias" className={`${s.section} ${x.techLight}`} aria-labelledby="titulo-competencias">
         <Container>
-          <SectionHeader id="titulo-competencias" title={t.capabilities.title} />
-          <div className={s.caps}>
-            {t.capabilities.items.map((c) => {
-              const target = caseOf(c.target);
-              return (
-                <a key={c.title} href={resolve(c.target)} className={s.cap}>
-                  <div className={s.capMedia}>
-                    {target && <Image src={target.images.desktop} alt="" width={2880} height={1800} sizes="(max-width: 900px) 100vw, 33vw" />}
-                    {target?.sampleData && <SampleNote>{t.case.sample}</SampleNote>}
-                  </div>
-                  <div className={s.capBody}>
-                    <span className={s.capKicker}>{c.kicker}</span>
-                    <h3 className={s.capTitle}>{c.title}</h3>
-                    <p className={s.capText}>{c.text}</p>
-                    <span className={s.capMore}>{c.proof}</span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+          <Head n="02" label={t.capabilities.label} id="titulo-competencias" title={t.capabilities.title} text={t.capabilities.description} />
+          <Capabilities cap={t.capabilities} />
         </Container>
       </section>
 
-      {/* Como trabalhamos */}
-      <section id="abordagem" className={`${s.section} ${s.tinted}`} aria-labelledby="titulo-abordagem">
+      {/* Como trabalhamos: processo rodando no terminal */}
+      <section id="abordagem" className={`${s.section} ${s.dark} ${x.tech}`} aria-labelledby="titulo-abordagem">
         <Container>
-          <SectionHeader id="titulo-abordagem" title={t.approach.title} description={t.approach.description} />
-          <ApproachSteps phases={t.approach.phases} />
+          <Head n="03" label={t.approach.label} id="titulo-abordagem" title={t.approach.title} text={t.approach.description} />
+          <div data-reveal><ApproachPipeline a={t.approach} /></div>
         </Container>
       </section>
 
       {/* Investidores */}
-      <section className={`${s.section} ${s.dark} ${s.invest}`} aria-labelledby="titulo-investidores">
+      <section className={`${s.section} ${s.dark} ${x.investSec}`} aria-labelledby="titulo-investidores">
         <Container>
-          <div className={s.investGrid}>
-            <div className={s.investText}>
-              <h2 id="titulo-investidores" className={s.investTitle}>{t.startup.title}</h2>
-              <p className={s.ctaText}>{t.startup.text}</p>
+          <div className={x.investGrid}>
+            <div className={x.investText} data-reveal>
+              <span className={x.eyebrow}><b>04</b> {t.startup.label}</span>
+              <h2 id="titulo-investidores" className={x.investTitle}>{t.startup.title}</h2>
+              <p className={x.investP}>{t.startup.text}</p>
               <div className={s.ctaActions}>
                 <Button href={href("invest", locale)} onDark icon="arrow">{t.startup.cta}</Button>
                 {config.calUrl && <Button href={config.calUrl} variant="secondary" onDark external>{t.contactCta.schedule}</Button>}
               </div>
             </div>
-            <a href={href("invest", locale)} className={s.investVisual} tabIndex={-1} aria-hidden="true">
-              <BrowserFrame src={main.images.desktop} alt="" width={2880} height={1800} note={main.sampleData ? t.case.sample : undefined} />
-            </a>
+            <div data-reveal style={{ "--d": 2 } as CSSProperties}><InvestOrbit labels={t.startup.orbit} /></div>
           </div>
         </Container>
       </section>
@@ -141,8 +130,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section id="perguntas" className={s.section} aria-labelledby="titulo-perguntas">
         <Container>
           <div className={s.faqGrid}>
-            <SectionHeader id="titulo-perguntas" title={t.faq.title} />
-            <div className={s.faq}>
+            <Head n="05" label={t.faq.label} id="titulo-perguntas" title={t.faq.title} />
+            <div className={s.faq} data-reveal>
               {t.faq.items.map((f) => (
                 <details key={f.q} className={s.faqItem}>
                   <summary><h3>{f.q}</h3></summary>
@@ -163,7 +152,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 export function ContactBand({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
-    <section className={`${s.section} ${s.dark} ${s.contact}`} aria-labelledby="titulo-contato">
+    <section className={`${s.section} ${s.dark} ${s.contact} ${x.contactGlow}`} aria-labelledby="titulo-contato">
       <Container>
         <div className={s.cta}>
           <h2 id="titulo-contato" className={s.ctaTitle}>{t.contactCta.title}</h2>

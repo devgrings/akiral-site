@@ -13,7 +13,7 @@ export function caseRoute(locale: Locale) {
     generateMetadata: async ({ params }: Props) => {
       const c = getCase((await params).slug);
       if (!c) return {};
-      return pageMeta({ locale, title: `${c.name[locale]} | Akiral`, description: c.summary[locale], paths: { pt: caseHref(c.slug, "pt"), en: caseHref(c.slug, "en") } });
+      return pageMeta({ locale, title: `${c.name[locale]} | Akiral`, description: c.summary[locale], paths: { pt: caseHref(c.slug, "pt"), en: caseHref(c.slug, "en") }, image: { url: `/og/${locale}/${c.slug}`, alt: c.name[locale] } });
     },
     Page: async function Page({ params }: Props) {
       const c = getCase((await params).slug);

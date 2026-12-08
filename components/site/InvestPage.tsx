@@ -66,7 +66,6 @@ export function InvestPage({ locale }: { locale: Locale }) {
         </ol>
         <div className={s.links}>
           <TextLink href={caseHref(product.slug, locale)}>{v.solutionLink}</TextLink>
-          {product.site && <TextLink href={product.site} external>{`${t.case.visit} ${product.name[locale]}`}</TextLink>}
         </div>
       </Row>
       <Row title={v.marketTitle}><p className={s.prose}>{v.market}</p></Row>

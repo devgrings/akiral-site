@@ -28,9 +28,7 @@ export function CasePage({ c, locale }: { c: Case; locale: Locale }) {
             <p className={s.pageLede}>{c.summary[locale]}</p>
             <div className={s.actions}>
               <Button href={talk.href} external={talk.external}>{t.nav.cta}</Button>
-              {c.site
-                ? <Button href={c.site} variant="secondary" external>{`${t.case.visit} ${name}`}</Button>
-                : <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next}</Button>}
+              <Button href={caseHref(next.slug, locale)} variant="secondary">{t.case.next}</Button>
             </div>
           </div>
           <dl className={s.facts}>

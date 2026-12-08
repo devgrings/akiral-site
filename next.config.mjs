@@ -21,6 +21,12 @@ const nextConfig = {
     inlineCss: true,
   },
   images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2592000 },
+  // www.akiral.com servia as mesmas páginas com 200: redireciona tudo para o domínio sem www (auditoria de SEO)
+  async redirects() {
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "www[.]akiral[.]com" }], destination: "https://akiral.com/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

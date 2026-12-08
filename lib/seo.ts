@@ -5,7 +5,9 @@ import { getDictionary } from "@/content/dictionary";
 import { getCase, type Case } from "@/content/cases";
 
 /** Metadados padrão de uma página bilíngue (06-arquitetura.md §8). */
-export function pageMeta({ locale, title, description, paths }: { locale: Locale; title: string; description: string; paths: Record<Locale, string> }): Metadata {
+export function pageMeta({ locale, title, description, paths, image }: { locale: Locale; title: string; description: string; paths: Record<Locale, string>; image?: { url: string; alt: string } }): Metadata {
+  // imagem própria quando a página tem uma (projetos); senão, o card institucional
+  const social = image ?? { url: "/opengraph-image", alt: title };
   return {
     title,
     description,
@@ -18,9 +20,9 @@ export function pageMeta({ locale, title, description, paths }: { locale: Locale
       url: paths[locale],
       title,
       description,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
+      images: [{ ...social, width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title, description, images: [social] },
   };
 }
 
@@ -89,6 +91,6 @@ export function productJsonLd(c: Case, locale: Locale, withContext = true) {
     inLanguage: locale === "pt" ? "pt-BR" : "en",
   };
   return c.kind === "product"
-    ? { ...base, "@type": "SoftwareApplication", "@id": `${url}#produto`, applicationCategory: "BusinessApplication", operatingSystem: "Web", publisher: { "@id": ORG_ID }, creator: { "@id": ORG_ID }, ...(c.site ? { sameAs: [c.site] } : {}) }
+    ? { ...base, "@type": "SoftwareApplication", "@id": `${url}#produto`, applicationCategory: "BusinessApplication", operatingSystem: "Web", publisher: { "@id": ORG_ID }, creator: { "@id": ORG_ID } }
     : { ...base, "@type": "CreativeWork", "@id": `${url}#projeto`, creator: { "@id": ORG_ID }, genre: c.segment[locale] };
 }
